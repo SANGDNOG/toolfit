@@ -17,7 +17,7 @@ from starlette.types import Receive, Scope, Send
 
 from . import service
 from .data import DataError, load_catalog
-from .models import Catalog, InputError
+from .models import MAX_LOOKUP_LENGTH, MAX_PROFILE_CODE_LENGTH, Catalog, InputError
 
 
 TOOLS = (
@@ -51,6 +51,7 @@ TOOLS = (
                 },
                 "profile_code": {
                     "type": "string",
+                    "maxLength": MAX_PROFILE_CODE_LENGTH,
                     "description": (
                         "사용자가 입력한 한 줄 답변(예: 1a 2bc 3a)이나 이전 응답의 프로필 코드를 그대로 보냅니다. "
                         "공백, 쉼표, 마침표, 세미콜론으로 나눌 수 있습니다. answers와 함께 보낼 수 없습니다."
@@ -78,10 +79,12 @@ TOOLS = (
             "properties": {
                 "server_id": {
                     "type": "string",
+                    "maxLength": MAX_LOOKUP_LENGTH,
                     "description": "추천, 태그 검색 또는 이름 검색 후보에서 받은 서버 id를 그대로 문자열로 보냅니다. name과 함께 보낼 수 없습니다.",
                 },
                 "name": {
                     "type": "string",
+                    "maxLength": MAX_LOOKUP_LENGTH,
                     "description": "서버 이름이나 이름의 일부를 보냅니다. 예: 사람인. 공백과 대소문자는 무시합니다. server_id와 함께 보낼 수 없습니다.",
                 },
             },
@@ -102,6 +105,7 @@ TOOLS = (
             "properties": {
                 "tag": {
                     "type": "string",
+                    "maxLength": MAX_LOOKUP_LENGTH,
                     "description": "찾으려는 주제에 해당하는 태그 ID 하나입니다. 예: job_search. 추천 결과의 top_tags에서 id를 사용할 수 있습니다.",
                 },
                 "limit": {
@@ -169,7 +173,9 @@ class StreamableEndpoint:
 
 
 def create_app(catalog: Catalog, *, allowed_origins: frozenset[str] = frozenset()) -> Starlette:
-    manager = StreamableHTTPSessionManager(app=create_mcp_server(catalog), stateless=True, json_response=True)
+    manager = StreamableHTTPSessionManager(
+        app=create_mcp_server(catalog), stateless=True, json_response=True, max_request_body_size=64 * 1024
+    )
     mcp_endpoint = StreamableEndpoint(manager, allowed_origins)
 
     @asynccontextmanager

@@ -1,6 +1,10 @@
 from dataclasses import dataclass
 
 
+MAX_PROFILE_CODE_LENGTH = 200
+MAX_LOOKUP_LENGTH = 100
+
+
 class InputError(ValueError):
     """도구 호출자가 고칠 수 있는 오류."""
 
@@ -73,11 +77,18 @@ class Catalog:
     personas: tuple[Persona, ...]
 
 
+def validate_text_length(value: object, field: str, maximum: int) -> None:
+    if isinstance(value, str) and len(value) > maximum:
+        raise InputError(f"{field} 값은 {maximum}자 이내로 줄여 입력하세요.")
+
+
 def validate_answers(
     questions: dict[str, Question], answers: object
 ) -> dict[str, tuple[str, ...]]:
     if not isinstance(answers, dict):
         raise InputError("answers는 질문 ID별 선택지 ID 배열입니다. 예시와 같이 입력하세요. 예) {'q1': ['q1a']}")
+    if len(answers) > len(questions):
+        raise InputError(f"질문은 {len(questions)}개까지 입력하세요. get_questions로 현재 질문을 확인하세요.")
 
     normalized = {}
     login_preferences = set()
@@ -85,8 +96,13 @@ def validate_answers(
         if question_id not in questions:
             raise InputError(f"모르는 질문 ID {question_id!r}입니다. get_questions로 질문 ID를 확인하세요.")
         question = questions[question_id]
-        if not isinstance(selected, (list, tuple)) or any(not isinstance(value, str) for value in selected):
-            raise InputError(f"{question_id!r}의 답은 선택지 ID 문자열 배열로 입력하세요.")
+        type_message = f"{question_id!r}의 답은 선택지 ID 문자열 배열로 입력하세요."
+        if not isinstance(selected, (list, tuple)):
+            raise InputError(type_message)
+        if len(selected) > len(question.choices):
+            raise InputError(f"{question_id!r}의 선택지 배열은 {len(question.choices)}개 이내로 줄이세요. get_questions로 선택지를 확인하세요.")
+        if any(not isinstance(value, str) for value in selected):
+            raise InputError(type_message)
         if len(set(selected)) != len(selected):
             raise InputError(f"{question_id!r}에 중복 선택지가 있습니다. 같은 선택지는 한 번만 입력하세요.")
 

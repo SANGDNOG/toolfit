@@ -50,6 +50,8 @@ curl http://localhost:8000/healthz
 
 예시는 `tests/fixtures`에 들어 있는 데이터를 사용합니다. 서버 ID와 선택지 ID는 문자열입니다. 응답은 MCP의 `structuredContent`와 JSON 텍스트로 제공됩니다. 고칠 수 있는 입력 오류는 `isError: true`와 한국어 안내를 반환합니다.
 
+MCP 요청 본문은 64 KiB까지 보낼 수 있습니다. `profile_code`는 200자, `name`, `tag`, `server_id`는 각각 100자까지 받습니다. `answers`에는 현재 질문 목록의 개수까지만 넣으세요. 질문별 선택 한도는 `get_questions`의 `max_select`에서 확인하세요.
+
 ### `get_questions`
 
 인자 없이 호출합니다. 입력은 `{}`입니다. 응답에서 질문 순서, 선택지 ID, 질문별 선택 한도를 확인하세요. 다음은 첫 질문을 담은 응답 일부입니다.

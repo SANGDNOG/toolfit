@@ -1,7 +1,7 @@
 import re
 from urllib.parse import quote, unquote
 
-from .models import InputError, Question, validate_answers
+from .models import MAX_PROFILE_CODE_LENGTH, InputError, Question, validate_answers, validate_text_length
 
 
 def encode_profile(questions: dict[str, Question], answers: dict[str, tuple[str, ...]]) -> str:
@@ -24,6 +24,7 @@ def decode_profile(questions: dict[str, Question], code: object) -> dict[str, tu
     message = "profile_code 형식이 잘못됐습니다. 1a 2bc 3a처럼 입력하거나 이전 응답의 profile_code를 그대로 입력하세요."
     if not isinstance(code, str):
         raise InputError(message)
+    validate_text_length(code, "profile_code", MAX_PROFILE_CODE_LENGTH)
     parts = re.findall(r"[^\s,.;]+", code)
     if not parts:
         raise InputError(message)

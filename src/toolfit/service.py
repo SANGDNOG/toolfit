@@ -1,7 +1,7 @@
 import re
 from typing import Any
 
-from .models import Catalog, Choice, InputError, Server, Tag, validate_answers
+from .models import MAX_LOOKUP_LENGTH, Catalog, Choice, InputError, Server, Tag, validate_answers, validate_text_length
 from .profile import decode_profile, encode_profile
 from .ranking import rank_servers, top_needed_tags
 
@@ -124,10 +124,12 @@ def explain_tool(catalog: Catalog, *, server_id: object = _MISSING, name: object
     if (server_id is _MISSING) == (name is _MISSING):
         raise InputError("server_id와 name 중 하나만 입력하세요. 서버 ID가 없으면 name에 서버 이름을 넣으세요.")
     if name is _MISSING:
+        validate_text_length(server_id, "server_id", MAX_LOOKUP_LENGTH)
         if not isinstance(server_id, str) or server_id not in catalog.servers:
             raise InputError(f"모르는 서버 ID {server_id!r}입니다. recommend_toolbox나 find_tools 결과의 id를 문자열로 입력하세요.")
         server = catalog.servers[server_id]
     else:
+        validate_text_length(name, "name", MAX_LOOKUP_LENGTH)
         if not isinstance(name, str) or not (query := _name_for_search(name)):
             raise InputError("name에 서버 이름의 일부를 빈칸이 아닌 문자열로 입력하세요. 예: 사람인")
         matches = [server for server in catalog.servers.values() if query in _name_for_search(server.name)]
@@ -158,6 +160,7 @@ def explain_tool(catalog: Catalog, *, server_id: object = _MISSING, name: object
 
 def find_tools(catalog: Catalog, *, tag: object, limit: object = 5) -> dict[str, Any]:
     count = _limit(limit, "limit", 1)
+    validate_text_length(tag, "tag", MAX_LOOKUP_LENGTH)
     if not isinstance(tag, str) or tag not in catalog.tags:
         options = ", ".join(f"{entry.id} ({entry.label})" for entry in catalog.tags.values())
         raise InputError(f"모르는 태그 {tag!r}입니다. 다음 태그 ID 중 하나를 입력하세요. {options}")
@@ -165,7 +168,7 @@ def find_tools(catalog: Catalog, *, tag: object, limit: object = 5) -> dict[str,
     return {
         "tag": _tag(catalog.tags[tag]),
         "tools": [
-            _ranked_server(rank, match.server, [tag], match.server.note, match.server.starter_messages[:2])
+            _ranked_server(rank, match.server, [tag], match.server.note, match.server.suggested_messages)
             for rank, match in enumerate(matches, start=1)
         ],
     }

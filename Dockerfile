@@ -7,11 +7,13 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 COPY src/ ./src/
 RUN uv sync --locked --no-dev --no-editable
+COPY data/ ./data/
+RUN chmod -R a+rX /app/.venv /app/data
 
 FROM python:3.12-slim
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
-COPY data/ ./data/
+COPY --from=build /app/data /app/data
 
 ENV DATA_DIR=/app/data
 ENV HOST=0.0.0.0

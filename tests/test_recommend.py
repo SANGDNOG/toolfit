@@ -283,10 +283,42 @@ def test_explain_tool_name_errors_show_a_correction(catalog, arguments, message)
 def test_find_tools_runs_the_same_ranking(catalog):
     tools = find_tools(catalog, tag="job_search")["tools"]
     assert [tool["id"] for tool in tools] == ["2", "10", "21", "8", "9"]
-    assert tools[2]["starter_messages"] == ["공부와 채용 정보를 알려줘", "공부와 채용의 최신 정보를 찾아줘"]
     assert [tool["id"] for tool in find_tools(catalog, tag="job_search", limit=1)["tools"]] == ["2"]
     assert [tool["id"] for tool in find_tools(catalog, tag="study", limit=1)["tools"]] == ["30"]
     assert len(find_tools(catalog, tag="job_search", limit=10)["tools"]) == 5
+
+
+def test_find_tools_prefers_try_saying_and_preserves_snapshot_fallback(catalog):
+    tools = {tool["id"]: tool for tool in find_tools(catalog, tag="job_search")["tools"]}
+    assert tools["21"]["starter_messages"] == ["이번 달 신입 개발자 채용 공고를 찾아줘.", "데이터 분석 과제에 참고할 자료를 찾아줘."]
+    assert tools["2"]["starter_messages"] == ["채용 공고 찾기 정보를 알려줘", "채용 공고 찾기의 최신 정보를 찾아줘"]
+
+
+def test_profile_size_limit_allows_200_and_rejects_201_characters(catalog):
+    code = "1a".ljust(200)
+    assert recommend_toolbox(catalog, profile_code=code) == recommend_toolbox(catalog, profile_code="1a")
+    with pytest.raises(InputError, match="profile_code 값은 200자 이내"):
+        recommend_toolbox(catalog, profile_code=code + " ")
+
+
+def test_answers_size_limit_uses_the_questions_in_the_catalog(catalog):
+    answers = {question_id: [] for question_id in catalog.questions}
+    assert recommend_toolbox(catalog, answers=answers)["toolbox"] == []
+    with pytest.raises(InputError, match="질문은 5개까지 입력하세요"):
+        recommend_toolbox(catalog, answers={**answers, "unknown": []})
+
+
+def test_choice_array_size_limit_runs_before_duplicate_and_max_select_checks(catalog):
+    with pytest.raises(InputError, match="선택지 배열은 3개 이내로 줄이세요"):
+        recommend_toolbox(catalog, answers={"q1": ["q1a"] * 4})
+
+
+@pytest.mark.parametrize(("call", "field"), [
+    (explain_tool, "name"), (explain_tool, "server_id"), (find_tools, "tag"),
+])
+def test_lookup_size_limit_rejects_long_inputs(catalog, call, field):
+    with pytest.raises(InputError, match=f"{field} 값은 100자 이내"):
+        call(catalog, **{field: "가" * 101})
 
 
 def test_unknown_tag_and_server_have_korean_correction(catalog):

@@ -56,6 +56,7 @@ def test_streamable_http_tools_and_health(server_url, endpoint):
                     found = await client.call_tool("find_tools", {"tag": "job_search"})
                     assert not found.isError
                     assert found.structuredContent["tools"][0]["id"] == "2"
+                    assert found.structuredContent["tools"][2]["starter_messages"] == details.structuredContent["starter_messages"]
 
                     for name, args, expected in [
                         ("recommend_toolbox", {"answers": {"q10": []}}, "질문 ID를 확인하세요"),
@@ -64,6 +65,8 @@ def test_streamable_http_tools_and_health(server_url, endpoint):
                         ("recommend_toolbox", {"answers": {"q4": ["q4a", "q4b"]}}, "로그인 선택지 중 하나만 고르세요"),
                         ("recommend_toolbox", {"answers": {}, "profile_code": "-.-.-.-.-"}, "하나만 입력하세요"),
                         ("recommend_toolbox", {"answers": {}, "max_tools": "6"}, "정수로 입력하세요"),
+                        ("recommend_toolbox", {"profile_code": "1a".ljust(201)}, "profile_code 값은 200자 이내"),
+                        ("recommend_toolbox", {"answers": {"q1": ["q1a"] * 4}}, "선택지 배열은 3개 이내"),
                         ("explain_tool", {"server_id": "missing"}, "id를 문자열로 입력하세요"),
                         ("explain_tool", {"name": "일치하지 않는 이름"}, "이름의 일부로 다시 찾거나"),
                         ("explain_tool", {"server_id": "21", "name": "채용"}, "server_id와 name 중 하나만 입력하세요"),
@@ -115,3 +118,20 @@ def test_configured_origins_accept_listed_value_and_reject_other_values(server_f
         with pytest.raises(HTTPError) as error:
             urlopen(request, timeout=3)
         assert error.value.code == 403
+
+
+@pytest.mark.parametrize(("endpoint", "chunked"), [("/mcp", False), ("/", True)])
+def test_http_body_limit_allows_64_kib_and_rejects_one_more_byte(server_url, endpoint, chunked):
+    body = b'{"jsonrpc":"2.0","method":"tools/list","id":1}'.ljust(64 * 1024)
+
+    def request(payload):
+        data = iter((payload[:32 * 1024], payload[32 * 1024:])) if chunked else payload
+        headers = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
+        return Request(f"{server_url}{endpoint}", data=data, headers=headers)
+
+    with urlopen(request(body), timeout=3) as response:
+        assert response.status == 200
+        assert len(json.load(response)["result"]["tools"]) == 4
+    with pytest.raises(HTTPError) as error:
+        urlopen(request(body + b" "), timeout=3)
+    assert error.value.code == 413
