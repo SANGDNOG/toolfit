@@ -14,8 +14,8 @@
 ## 2. PlayMCP 공개 목록 데이터
 
 - **수집 출처 및 방법**: 카카오 PlayMCP 공개 목록 API(`https://playmcp.kakao.com/api/v1/mcps?page={page}&sortBy=FEATURED_LEVEL&pageSize=12`)를 통해 로그인 없이 공개 응답되는 데이터를 수집했다(`data/snapshot-meta.json` 기록).
-- **수집 시각 및 규모**: **2026-12-04T09:31:04+09:00**, 총 **516개**(`APPROVED` 상태) 서버, SHA-256 `ce603e0686d69dedfe14da74edb0074ec4c93aa98bf27c2a72f747ad44f0da6c`.
-- **사용 범위**: 각 서버의 공개 메타데이터(`id`, `name`, `description`, `formattedTools`, `starterMessages`, `monthlyToolCallCount`, `totalToolCallCount`, `authConfigSummary.type`, `teamProfile.name`)만 로컬 스냅숏에 저장해 **분류·점수 계산·추천 안내**에 사용하며, 실제 도구 실행은 하지 않는다.
+- **수집 시각 및 규모**: **2026-12-04T09:31:04+09:00**, 총 **516개**(`APPROVED` 상태) 서버, 현재 축약본 SHA-256 `6f88f2799b9a1ab61f738f2869c966ea29d27f4c285cae1e65cc6a603b0413b9` (수집 원본 `original_sha256`: `ce603e0686d69dedfe14da74edb0074ec4c93aa98bf27c2a72f747ad44f0da6c`).
+- **사용 범위**: 수집 원본에서 `teamProfile.classification`의 사업자 정보·이미지 등 서버가 쓰지 않는 필드를 제거한 축약 스냅숏을 사용하며, 공개 메타데이터(`id`, `name`, `description`, `status`, `starterMessages`, `formattedTools`, `monthlyToolCallCount`, `totalToolCallCount`, `authConfigSummary`, `teamProfile.name`)만 로컬에 저장해 **분류·점수 계산·추천 안내**에 활용하고 실제 도구 실행은 하지 않는다.
 - **원 서비스 연결**: 추천 결과마다 PlayMCP 공식 상세 페이지 링크(`https://playmcp.kakao.com/mcp/{id}`)를 제공해 사용자가 원 서비스로 직접 이동해 도구함에 담도록 안내한다.
 - **각 MCP 서버의 권리**: 스냅숏에 포함된 516개 MCP 서버의 지식재산권·운영권·콘텐츠 권리는 모두 각 서버 제공자(`teamProfile.name` 등 원 저작자)에게 있다.
 - **공개 API 문서 부재 및 확인 계획**: 해당 목록 API는 PlayMCP 사이트 내부 공개 목록 API로 별도의 공식 개발자 문서가 공개되어 있지 않다. 공모전 운영 과정에서 데이터 활용 범위와 공개 목록 스냅숏 사용에 대한 운영사(카카오 / 공모전 운영사무국) 확인·안내를 거쳐 최종 제출한다.
@@ -38,6 +38,6 @@
 
 ## 4. AI 모델 및 실행 플랫폼
 
-- **에이전트 빌더 플랫폼**: Be My Agent Builder (공모전 제공 빌더의 MCP Server Git 소스 빌드 및 에이전트 카드 기능 사용)
-- **에이전트 모델**: Anthropic Claude 계열 (`{{TBD}}` — 빌더 에이전트 카드 설정 확정 시 모델명 기입)
+- **에이전트 빌더 플랫폼**: Be My Agent Builder (Agent `'툴핏'`/`toolfit` 카드 3장 구성 + 원격 MCP 서버 `'툴핏 MCP'`/`toolfit-mcp` Git 소스 빌드·1 vCPU·2GB·포트 8000 연결)
+- **에이전트 모델**: `claude-sonnet-5-5` (빌더 운영자 제공 Anthropic Claude)
 - **역할 분리**: 에이전트 모델은 자연어 이해·도구 호출·한국어 응답 정리만 담당하며, 추천 순위와 점수는 툴핏 MCP 서버의 결정적 알고리즘이 계산한다.

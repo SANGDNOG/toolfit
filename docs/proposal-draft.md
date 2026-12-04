@@ -6,7 +6,7 @@
 > - **한 줄 소개**: 대학생·취업준비생에게 5가지 상황 질문을 던져, 카카오 PlayMCP 서버 516개 중 지금 당장 쓸 3~10개 도구함 세트를 이유·예시 문구와 함께 결정적으로 처방하는 원격 MCP 서버.
 > - **운영 엔드포인트**: `{{TBD}}`
 > - **시연 영상 링크**: `{{TBD}}`
-> - **에이전트 모델 확정값**: `{{TBD}}` (Anthropic Claude 계열 사용 예정)
+> - **에이전트 모델 확정값**: `claude-sonnet-5-5` (빌더 운영자 제공 Anthropic Claude)
 
 ---
 
@@ -47,32 +47,33 @@
 
 ## 3. 시스템 구성 (Architecture)
 
-툴핏은 Be My Agent Builder의 코드 없는 에이전트 카드와 Python 기반 원격 MCP 서버를 결합한 구조다.
+툴핏은 Be My Agent Builder에서 **Agent `'툴핏'`(`toolfit`)**(카드 3장: 채팅 입력 → 에이전트 → 채팅 출력)과 **원격 MCP 서버 `'툴핏 MCP'`(`toolfit-mcp`)**를 에이전트 도구로 연결한 구조다.
 
 ```mermaid
 flowchart LR
-    U["사용자 (대학생·취준생)"] -->|"상황 문장 또는 한 줄 코드 (예: 1a 2ab 3d 4ad 6a)"| B["빌더 에이전트 카드\n(Anthropic Claude + 지시문)"]
-    B -->|"MCP Streamable HTTP (/mcp, /)"| S["툴핏 원격 MCP 서버\n(Python mcp SDK + Starlette + Uvicorn)"]
-    S -->|"초기화 시 SHA-256·규칙 검증"| D["고정 데이터 (data/)\n516개 스냅숏·분류·질문·페르소나"]
+    U["사용자 (대학생·취준생)"] -->|"상황 문장 또는 한 줄 코드 (예: 1a 2ab 3d 4ad 6a)"| B["빌더 Agent '툴핏' (toolfit)\n채팅 입력 → 에이전트(claude-sonnet-5-5) → 채팅 출력"]
+    B -->|"MCP Streamable HTTP (/mcp, /, 포트 8000)"| S["원격 MCP '툴핏 MCP' (toolfit-mcp)\n1 vCPU·2GB 컨테이너 1개 (Git 소스 빌드)"]
+    S -->|"초기화 시 SHA-256·규칙 검증"| D["고정 데이터 (data/)\n516개 축약 스냅숏·분류·질문·페르소나"]
     S -->|"결정적 JSON 응답"| B
     B -->|"순위·링크·이유·사용 문구 정리"| U
 ```
 
 ### 3.1 빌더 에이전트 카드 (`docs/agent-instructions.md`)
-- **모델**: Anthropic Claude 계열 (`{{TBD}}`)
+- **빌더 구성**: Agent `'툴핏'`(slug `toolfit`), 카드 3장(채팅 입력 → 에이전트 → 채팅 출력)에 MCP 서버 `'툴핏 MCP'`(slug `toolfit-mcp`)를 에이전트 도구로 연결
+- **모델**: `claude-sonnet-5-5` (빌더 운영자 제공 Anthropic Claude)
 - **지시문 설계(공백 포함 1,406자)**:
   - 마켓플레이스 웹 화면이 이전 대화를 기억하지 못하는 특성(Stateless)을 고려해, 상황 문장이 들어오면 되묻지 않고 `get_questions` → `recommend_toolbox`를 한 번에 연쇄 호출하고 추론한 `profile_code`를 상단에 공개한다.
   - 서버 이름·URL·예시 문구를 모델이 지어내지 않고 도구 반환값만 출력하도록 엄격히 제한한다.
 
 ### 3.2 원격 MCP 도구 카드 (`src/toolfit/`, Git 소스 빌드 배포)
-루트 `Dockerfile`을 통해 Be My Agent Builder의 **MCP Server 리소스(Git 소스 빌드)**로 배포하며, `GET /healthz` 상태 확인과 `/mcp` 및 `/` Streamable HTTP 엔드포인트를 제공한다.
+루트 `Dockerfile`을 통해 Be My Agent Builder의 **MCP Server 리소스(Git 소스 빌드, 서버 `'툴핏 MCP'`, slug `toolfit-mcp`)**로 배포하며, **1 vCPU·2GB 컨테이너 1개**, **포트 8000**에서 `GET /healthz` 상태 확인과 `/mcp`·`/` Streamable HTTP 엔드포인트를 제공한다. `recommend_toolbox`와 `find_tools` 모두 학생 맞춤 문구(`try_saying`)를 우선 반환하며, 원격 안정성을 위해 입력 상한(`profile_code` 200자, 이름·태그·ID 100자, HTTP 요청 본문 64KiB)을 적용한다.
 
 | 도구 이름 | 역할 | 입력 | 주요 출력 |
 |---|---|---|---|
 | `get_questions` | 상황 질문 5개와 선택지 코드 제공 | 없음 | 질문·선택지(id, label, type, max_select), 한 줄 답 안내 |
 | `recommend_toolbox` | 결정적 추천 계산 수행 | `answers` 또는 `profile_code`, `max_tools?` | 정규 `profile_code`, 상위 태그, 도구함(순위·링크·이유·사용 문구) |
-| `explain_tool` | 특정 PlayMCP 서버 상세 설명 | `server_id` | 설명(400자), 도구 목록, 인증 방식, 호출 수, 태그·note |
-| `find_tools` | 특정 분야(태그) 도구 추가 탐색 | `tag`, `limit?` | 해당 태그 단일 필요 기준 상위 서버 목록 |
+| `explain_tool` | 특정 PlayMCP 서버 상세 설명 | `server_id` 또는 `name` | 설명(400자), 도구 목록, 인증 방식, 호출 수, 태그·note |
+| `find_tools` | 특정 분야(태그) 도구 추가 탐색 | `tag`, `limit?` | 해당 태그 단일 필요 기준 상위 서버 목록(`try_saying` 우선 포함) |
 
 ---
 
@@ -86,7 +87,7 @@ flowchart LR
 
 ## 5. 테스트 시나리오 요약 (`docs/test-scenarios.md`)
 
-`docs/test-scenarios.md`(질문 SHA-256 `4ecc3d2cf092253170924ca349ca3614f2eebfcc4aea49272a4173168e928124`)에 심사위원이 그대로 복사해 실행할 수 있는 6개 시나리오를 정리했다.
+`docs/test-scenarios.md`(질문 SHA-256 `4ecc3d2cf092253170924ca349ca3614f2eebfcc4aea49272a4173168e928124`)에 심사위원이 그대로 복사해 실행할 수 있는 6개 시나리오를 정리했으며, 배포 후에는 `scripts/endpoint/check_endpoint.py`로 운영 엔드포인트에 시나리오를 보내 추천 서버 이름과 순서가 기획과 일치하는지 자동 점검한다.
 
 | 구분 | 입력 예시 | 기대 도구 호출 | 기대 상위 추천 서버 (실제 실행 확인) |
 |---|---|---|---|
@@ -101,8 +102,8 @@ flowchart LR
 
 ## 6. 재현성 설계 (Reproducibility)
 
-- **고정 스냅숏 및 무결성 검증**: `data/playmcp-snapshot.json`(**2026-12-04T09:31:04+09:00** 수집, **516개**, SHA-256 앞 12자리 **`ce603e0686d6`**)을 사용하며, 서버 시작 시 `snapshot_sha256` 일치 여부와 데이터 계약 규칙을 자동 검증한다.<!-- 출처: data/snapshot-meta.json -->
-- **결정적 동률 처리**: 1단계는 `(m(s), monthly, -int(id))`, 2단계는 `(gain, monthly, -int(id))` 순으로 정렬해 어떤 환경에서도 동일한 순서를 보장한다.
+- **고정 스냅숏 및 무결성 검증**: `data/playmcp-snapshot.json`은 **2026-12-04T09:31:04+09:00** 수집 원본(SHA-256 앞 12자리 `ce603e0686d6`)에서 서버가 쓰지 않는 사업자 정보·이미지 등을 제외한 **516개** 축약본(현재 SHA-256 앞 12자리 **`6f88f2799b9a`**)을 사용하며, 서버 시작 시 `snapshot_sha256` 일치 여부와 데이터 계약 규칙을 자동 검증한다.<!-- 출처: data/snapshot-meta.json -->
+- **결정적 동률 처리**: 1단계는 `(m(s), monthly, -int(id))`, 2단계는 `(gain, monthly, -int(id))` 순으로 정렬해 어떤 환경에서도 동일한 순서를 보장하며, 실제로 Mac(`arm64`)과 dev `linux/amd64` 컨테이너에서 코드 시나리오 3개와 인물 4명의 추천 ID 순서가 완전히 같았다.
 - **응답 동일성 검증**: `recommend_toolbox` 응답에는 시각 등 가변 필드를 넣지 않는다(고정된 `snapshot_fetched_at`만 포함). `uv run scripts/server/smoke.py <URL> --check-determinism`으로 동일 입력 두 번 호출 시 응답 바이트와 SHA-256이 완전히 일치하는지 검증할 수 있다.
 
 ---

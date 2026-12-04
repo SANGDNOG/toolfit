@@ -34,12 +34,21 @@ uv run scripts/server/smoke.py http://localhost:8000 --check-determinism
 
 ## Docker 실행
 
-이미지에는 `data/`가 포함됩니다. 아래 명령은 빌더와 같은 `linux/amd64` 이미지의 기본 포트 8000을 호스트에 연결합니다.
+이미지에는 `data/`가 포함됩니다. 빌드 단계는 `vendor/wheels/`의 휠을 사용하고, 프로젝트는 현재 `src/`에서 설치합니다. Docker Hub의 고정 Python 베이스 이미지가 없다면 Docker가 먼저 가져옵니다. 패키지 설치에는 네트워크를 사용하지 않습니다.
 
 ```sh
-docker build --platform linux/amd64 -t toolfit .
+docker build --platform linux/amd64 --network none -t toolfit .
 docker run --rm -p 8000:8000 toolfit
 curl http://localhost:8000/healthz
+```
+
+`uv.lock`이 바뀌면 `vendor/requirements.txt`를 다시 만들고, 기존 휠을 비운 폴더에 새 휠을 받으세요. `uv-build` 휠은 Docker 빌드 단계에서 프로젝트를 설치할 때 사용합니다.
+
+```sh
+uv export --frozen --no-dev --no-hashes --no-emit-project --output-file vendor/requirements.txt
+uv run --no-project --with pip --python 3.12 python -m pip download \
+    --platform manylinux2014_x86_64 --python-version 3.12 --implementation cp \
+    --only-binary=:all: --dest vendor/wheels --requirement vendor/requirements.txt uv-build==0.13.7
 ```
 
 ### Be My Agent Builder 배포
