@@ -1,8 +1,23 @@
 # 툴핏 심사위원 테스트 시나리오 (7종)
 
-- **문서 생성 시각**: 2026-12-04 14:58 KST
+- **문서 생성 시각**: 2026-12-04 14:58 KST (2026-12-04 20:05 KST 운영 엔드포인트 실측 반영)
+- **운영 엔드포인트**: `https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run` (릴리즈 주소 `https://toolfit-3957fe.agent.be-myagent.ai`, 에이전트 `'툴핏'` v1.1 → `'툴핏 서버'` v1.0)
+- **심사용 API 키**: 심사용 API 키는 운영사무국 안내에 따라 별도 제출한다.
 - **`data/questions.json` SHA-256**: `4ecc3d2cf092253170924ca349ca3614f2eebfcc4aea49272a4173168e928124`
-- **실행 검증 명령**: `uv run --locked python`으로 `toolfit.data.load_catalog("data")` 및 `toolfit.service.recommend_toolbox`·`find_tools` 직접 호출 결과 반영 (완화된 `profile_code` 입력 `"1a 2ab 3d 4ad 6a"` 형태가 오류 없이 동작함을 직접 확인함)
+- **질문 번호 표시 참고**: 5번 문항 제거 후 기존 ID를 유지해 질문 번호가 `1·2·3·4·6`으로 표시되며, 답 코드도 `6a`/`6b`를 사용한다.
+- **로컬 검증 명령**: `uv run --locked python`으로 `toolfit.data.load_catalog("data")` 및 `toolfit.service.recommend_toolbox`·`find_tools` 직접 호출 결과 반영
+- **라이브 엔드포인트 점검 요약 (`scripts/endpoint/check_endpoint.py --repeat 2`)**: 코드 시나리오 `s1`·`s2`·`s3`와 분야 탐색 `s6`을 2회씩 **총 8회** 호출한 결과 **모두 추천 서버 이름·순서 일치**, 응답 **6.5~9.6초**. 라이브 자연어 실측: 공채 4학년 문장 **8.6초**(`q1a.q2a.q3d.q4c.q6a`), `"추천해줘"` **6.7초**, `"사람인 자세히 알려줘"` **6.8초**, `"안녕"` **2.1초**.
+
+### 심사위원 `curl` 호출 예시
+
+```sh
+curl -sS -X POST "https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run" \
+  -H "x-api-key: $AGENTBUILDER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"input_value":"1a 2ab 3d 4ad 6a"}'
+```
+
+- 응답 본문 텍스트 경로: `outputs[0].outputs[0].results.message.text`
 
 ---
 

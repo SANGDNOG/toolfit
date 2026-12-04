@@ -38,6 +38,6 @@
 
 ## 4. AI 모델 및 실행 플랫폼
 
-- **에이전트 빌더 플랫폼**: Be My Agent Builder (Agent `'툴핏'`/`toolfit` 카드 3장 구성 + 원격 MCP 서버 `'툴핏 MCP'`/`toolfit-mcp` Git 소스 빌드·1 vCPU·2GB·포트 8000 연결)
+- **에이전트 빌더 플랫폼**: Be My Agent Builder (Agent `'툴핏'`/`toolfit` v1.1 운영 엔드포인트 `https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run` + 원격 MCP 서버 `'툴핏 서버'`/`toolfit-server` v1.0 · 커밋 `49ab76a` · Git 소스 빌드·1 vCPU·2GB·포트 8000 연결)
 - **에이전트 모델**: `claude-sonnet-5-5` (빌더 운영자 제공 Anthropic Claude)
 - **역할 분리**: 에이전트 모델은 자연어 이해·도구 호출·한국어 응답 정리만 담당하며, 추천 순위와 점수는 툴핏 MCP 서버의 결정적 알고리즘이 계산한다.

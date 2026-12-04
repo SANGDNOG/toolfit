@@ -4,7 +4,7 @@
 > - **작품명**: 툴핏 (ToolFit, 가칭)
 >   - **다른 이름 후보**: ① 캠퍼스툴박스 (CampusToolbox) ② 딱맞춤MCP (FitMCP)
 > - **한 줄 소개**: 대학생·취업준비생에게 5가지 상황 질문을 던져, 카카오 PlayMCP 서버 516개 중 지금 당장 쓸 3~10개 도구함 세트를 이유·예시 문구와 함께 결정적으로 처방하는 원격 MCP 서버.
-> - **운영 엔드포인트**: `{{TBD}}`
+> - **운영 엔드포인트**: `https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run` (릴리즈 주소 `https://toolfit-3957fe.agent.be-myagent.ai`, 에이전트 `'툴핏'` v1.1 · 심사용 API 키는 운영사무국 안내에 따라 별도 제출)
 > - **시연 영상 링크**: `{{TBD}}`
 > - **에이전트 모델 확정값**: `claude-sonnet-5-5` (빌더 운영자 제공 Anthropic Claude)
 
@@ -59,14 +59,14 @@ flowchart LR
 ```
 
 ### 3.1 빌더 에이전트 카드 (`docs/agent-instructions.md`)
-- **빌더 구성**: Agent `'툴핏'`(slug `toolfit`), 플로우 `채팅 입력 → 에이전트(claude-sonnet-5-5) ← MCP 도구('툴핏 서버', 도구 4개 모두) → 채팅 출력`
+- **빌더 구성**: Agent `'툴핏'`(slug `toolfit`, 릴리즈 `v1.1` 운영 중), 플로우 `채팅 입력 → 에이전트(claude-sonnet-5-5) ← MCP 도구('툴핏 서버' v1.0, 도구 4개 모두) → 채팅 출력`
 - **모델**: `claude-sonnet-5-5` (빌더 운영자 제공 Anthropic Claude)
 - **지시문 설계(공백 포함 1,511자, `docs/agent-instructions.current.txt`)**:
   - 웹 화면이 앞 대화를 기억하지 못하는 특성(Stateless)을 고려해, 상황 문장이 들어오면 되묻지 않고 `get_questions` → `recommend_toolbox(profile_code=...)`를 한 번에 연쇄 호출하고 추론한 `profile_code`를 상단에 공개한다(`answers` 객체 인자 대신 문자열 `profile_code`만 사용).
   - 서버 이름·URL·예시 문구를 모델이 지어내지 않고 도구 반환값만 출력하도록 엄격히 제한하며, `explain_tool`은 ID를 모를 때 `name` 검색을 호출한다.
 
 ### 3.2 원격 MCP 도구 카드 (`src/toolfit/`, Git 소스 빌드 배포)
-루트 `Dockerfile`을 통해 Be My Agent Builder의 **MCP Server 리소스(Git 소스 빌드, 서버 `'툴핏 서버'`, slug `toolfit-server`, 릴리즈 `v1.0` 운영 중)**로 배포하며, **1 vCPU·2GB 컨테이너 1개**, **포트 8000**에서 `GET /healthz` 상태 확인과 `/mcp`·`/` Streamable HTTP 엔드포인트를 제공한다. `recommend_toolbox`와 `find_tools` 모두 학생 맞춤 문구(`try_saying`)를 우선 반환하며, 원격 안정성을 위해 입력 상한(`profile_code` 200자, 이름·태그·ID 100자, HTTP 요청 본문 64KiB)을 적용한다.
+루트 `Dockerfile`을 통해 Be My Agent Builder의 **MCP Server 리소스(Git 소스 빌드, 서버 `'툴핏 서버'`, slug `toolfit-server`, 릴리즈 `v1.0` · 커밋 `49ab76a` 운영 중)**로 배포하며, **1 vCPU·2GB 컨테이너 1개**, **포트 8000**에서 `GET /healthz` 상태 확인과 `/mcp`·`/` Streamable HTTP 엔드포인트를 제공한다. `recommend_toolbox`와 `find_tools` 모두 학생 맞춤 문구(`try_saying`)를 우선 반환하며, 원격 안정성을 위해 입력 상한(`profile_code` 200자, 이름·태그·ID 100자, HTTP 요청 본문 64KiB)을 적용한다. (질문 목록 표시 시 5번 문항 제거 후 기존 ID를 유지해 질문 번호가 `1·2·3·4·6`으로 노출되며 답 코드도 `6a`/`6b`를 사용한다.)
 
 | 도구 이름 | 역할 | 입력 | 주요 출력 |
 |---|---|---|---|
@@ -87,12 +87,16 @@ flowchart LR
 
 ## 5. 테스트 시나리오 요약 (`docs/test-scenarios.md`)
 
-`docs/test-scenarios.md`(질문 SHA-256 `4ecc3d2cf092253170924ca349ca3614f2eebfcc4aea49272a4173168e928124`)에 심사위원이 그대로 복사해 실행할 수 있는 시나리오를 정리했으며, 배포 후에는 `scripts/endpoint/check_endpoint.py`로 운영 엔드포인트에 시나리오를 보내 추천 서버 이름과 순서가 기획과 일치하는지 자동 점검한다.
+`docs/test-scenarios.md`(질문 SHA-256 `4ecc3d2cf092253170924ca349ca3614f2eebfcc4aea49272a4173168e928124`)에 심사위원이 그대로 복사해 실행할 수 있는 시나리오와 `curl` 호출 예시를 정리했으며(심사용 API 키는 운영사무국 안내에 따라 별도 제출), 배포 후 `scripts/endpoint/check_endpoint.py`로 운영 엔드포인트(`https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run`)를 자동 점검했다.
 
-빌더 Playground에서 실제 연동 확인한 결과는 다음과 같다(2026-12-04 실측):
-- 코드 `1a 2ab 3d 4ad 6a` → **25.3초**, 추천 6개가 시나리오 1 기대 순서와 100% 동일.
-- 자격증·토익 자취 취준생 자연어 문장(시나리오 5) → **11.1초**, 추론 코드 `q1c.q2de.q3a.q4ad.q6b`, 추천 6개가 시나리오 3 기대 순서와 100% 동일.
-- `"사람인 자세히 알려줘"` → **7.7초**, `explain_tool` 이름 검색으로 `사람인`(`119`) 상세 반환.
+운영 엔드포인트(`v1.1` → `'툴핏 서버' v1.0`) 라이브 점검 결과는 다음과 같다(2026-12-04 실측):
+- **결정성·정확성 반복 검증 (`scripts/endpoint/check_endpoint.py --repeat 2`)**: 코드 시나리오 `s1`·`s2`·`s3`와 분야 탐색 `s6`을 2회씩 **총 8회** 호출한 결과 **8회 모두 추천 서버 이름과 순서가 기대와 100% 일치**했고, 응답 시간은 **6.5~9.6초**였다(`v1.0` 시험에서도 동일 결과).
+- **라이브 자연어·대화 기능 검증**:
+  - 공채 4학년 자연어(*"하반기 공채 준비하는 4학년이야. 본가에서 지하철로 통학하고, 자소서랑 면접 준비가 급해. 로그인 필요한 건 빼줘."*) → **8.6초**, 추론 코드 `q1a.q2a.q3d.q4c.q6a`, `1위 자연스러운 문장 mcp`, `2위 사람인`, `3위 카카오맵` 등 출력.
+  - *"추천해줘"* → **6.7초**, 질문 5개(`1·2·3·4·6`번)를 코드와 함께 표시.
+  - *"사람인 자세히 알려줘"* → **6.8초**, `explain_tool` 이름 검색 동작.
+  - *"안녕"* → **2.1초**, 도구 호출 없이 역할 안내.
+- **빌더 Playground 사전 실측**: 코드 `1a 2ab 3d 4ad 6a` **25.3초**(시나리오 1 동일), 자격증·토익 자취 문장(시나리오 5) **11.1초**(추론 코드 `q1c.q2de.q3a.q4ad.q6b`, 시나리오 3 동일), `"사람인 자세히 알려줘"` **7.7초**.
 
 | 구분 | 입력 예시 | 기대 도구 호출 | 기대 상위 추천 서버 (실제 실행 확인) |
 |---|---|---|---|
