@@ -1,0 +1,20 @@
+[project]
+name = "toolfit"
+version = "0.1.0"
+description = "상황에 맞는 PlayMCP 도구함을 추천하는 MCP 서버"
+requires-python = "==3.12.*"
+dependencies = [
+    "mcp>=1.26,<2",
+    "starlette>=0.27",
+    "uvicorn>=0.31",
+]
+
+[project.scripts]
+toolfit = "toolfit.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

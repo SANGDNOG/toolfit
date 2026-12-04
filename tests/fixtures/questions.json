@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "요즘 무엇을 하고 있나요?",
+      "type": "single",
+      "max_select": 1,
+      "choices": [
+        {
+          "id": "q1a",
+          "label": "취업 준비",
+          "weights": {
+            "job_search": 3,
+            "study": 2
+          }
+        },
+        {
+          "id": "q1b",
+          "label": "전공 과제",
+          "weights": {
+            "study": 3,
+            "schedule": 1
+          }
+        },
+        {
+          "id": "q1z",
+          "label": "딱히 없어요",
+          "weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "이번 주에 무엇을 챙겨야 하나요?",
+      "type": "multi",
+      "max_select": 2,
+      "choices": [
+        {
+          "id": "q2a",
+          "label": "팀플 일정",
+          "weights": {
+            "schedule": 3
+          }
+        },
+        {
+          "id": "q2b",
+          "label": "식비 예산",
+          "weights": {
+            "budget": 2
+          }
+        },
+        {
+          "id": "q2c",
+          "label": "외국어 자료 읽기",
+          "weights": {
+            "study": 1,
+            "language": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "어떤 정보를 찾고 있나요?",
+      "type": "single",
+      "max_select": 1,
+      "choices": [
+        {
+          "id": "q3a",
+          "label": "채용과 여행 정보",
+          "weights": {
+            "job_search": 2,
+            "travel": 2
+          }
+        },
+        {
+          "id": "q3b",
+          "label": "자취 생활 정보",
+          "weights": {
+            "cooking": 3,
+            "policy": 1
+          }
+        },
+        {
+          "id": "q3z",
+          "label": "건너뛸래요",
+          "weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "계정에 연결할까요?",
+      "type": "single",
+      "max_select": 1,
+      "choices": [
+        {
+          "id": "q4a",
+          "label": "로그인 없이 쓸래요",
+          "weights": {},
+          "flags": {
+            "allow_login": false
+          }
+        },
+        {
+          "id": "q4b",
+          "label": "로그인해도 괜찮아요",
+          "weights": {},
+          "flags": {
+            "allow_login": true
+          }
+        },
+        {
+          "id": "q4z",
+          "label": "상관없어요",
+          "weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "앞으로 더 알아보고 싶은 일이 있나요?",
+      "type": "multi",
+      "max_select": 3,
+      "choices": [
+        {
+          "id": "q5a",
+          "label": "채용 마감",
+          "weights": {
+            "job_search": 1
+          }
+        },
+        {
+          "id": "q5b",
+          "label": "외국어 공부",
+          "weights": {
+            "language": 3
+          }
+        },
+        {
+          "id": "q5c",
+          "label": "청년 지원과 예산",
+          "weights": {
+            "policy": 3,
+            "budget": 2
+          }
+        }
+      ]
+    }
+  ]
+}

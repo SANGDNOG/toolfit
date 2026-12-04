@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "snapshot_sha256": "2c8171d555cfd5e96bae21f77e0f13cce1406bce547d00d517689c4a07f867be",
+  "tags": [
+    {
+      "id": "job_search",
+      "label": "채용 공고",
+      "description": "공고를 찾고 마감일을 확인합니다."
+    },
+    {
+      "id": "study",
+      "label": "과제 공부",
+      "description": "수업에 필요한 자료를 찾습니다."
+    },
+    {
+      "id": "schedule",
+      "label": "일정 관리",
+      "description": "마감과 약속을 정리합니다."
+    },
+    {
+      "id": "budget",
+      "label": "예산 관리",
+      "description": "예산과 지출을 확인합니다."
+    },
+    {
+      "id": "language",
+      "label": "어학 공부",
+      "description": "외국어 표현을 익힙니다."
+    },
+    {
+      "id": "travel",
+      "label": "여행 준비",
+      "description": "여행 일정을 계획합니다."
+    },
+    {
+      "id": "cooking",
+      "label": "자취 요리",
+      "description": "쉽게 만들 수 있는 요리를 찾습니다."
+    },
+    {
+      "id": "policy",
+      "label": "청년 지원",
+      "description": "신청할 수 있는 정책을 찾습니다."
+    }
+  ],
+  "servers": [
+    {
+      "id": "21",
+      "fit": 3,
+      "tags": [
+        "job_search",
+        "study"
+      ],
+      "note": "과제 자료와 채용 공고를 한곳에서 찾을 수 있어요.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 달 신입 개발자 채용 공고를 찾아줘.",
+        "데이터 분석 과제에 참고할 자료를 찾아줘."
+      ]
+    },
+    {
+      "id": "10",
+      "fit": 3,
+      "tags": [
+        "job_search"
+      ],
+      "note": "채용 공고의 마감일을 확인할 수 있어요.",
+      "excluded_reason": null
+    },
+    {
+      "id": "2",
+      "fit": 3,
+      "tags": [
+        "job_search"
+      ],
+      "note": "조건에 맞는 채용 공고를 찾을 수 있어요.",
+      "excluded_reason": null
+    },
+    {
+      "id": "30",
+      "fit": 3,
+      "tags": [
+        "study"
+      ],
+      "note": "과제를 쓸 때 참고할 자료를 찾을 수 있어요.",
+      "excluded_reason": null
+    },
+    {
+      "id": "5",
+      "fit": 2,
+      "tags": [
+        "study"
+      ],
+      "note": "과제에 필요한 자료를 모을 수 있어요.",
+      "excluded_reason": null
+    },
+    {
+      "id": "8",
+      "fit": 3,
+      "tags": [
+        "job_search"
+      ],
+      "note": "관심 기업의 채용 소식을 확인할 수 있어요.",
+      "excluded_reason": null
+    },
+    {
+      "id": "9",
+      "fit": 3,
+      "tags": [
+        "job_search"
+      ],
+      "note": "관심 있는 채용 공고의 알림을 받아요.",
+      "excluded_reason": null
+    },
+    {
+      "id": "41",
+      "fit": 2,
+      "tags": [
+        "schedule",
+        "budget"
+      ],
+      "note": "과제 일정과 한 달 예산을 함께 정리해요.",
+      "excluded_reason": null
+    },
+    {
+      "id": "42",
+      "fit": 2,
+      "tags": [
+        "language",
+        "travel"
+      ],
+      "note": "여행에 필요한 외국어 표현을 연습할 수 있어요.",
+      "excluded_reason": null
+    },
+    {
+      "id": "43",
+      "fit": 2,
+      "tags": [
+        "cooking",
+        "policy"
+      ],
+      "note": "자취생이 쓸 생활 정보와 청년 지원 정보를 찾아요.",
+      "excluded_reason": null
+    },
+    {
+      "id": "98",
+      "fit": 3,
+      "tags": [
+        "job_search",
+        "study"
+      ],
+      "note": "과제와 채용 자료를 찾을 수 있어요.",
+      "excluded_reason": "시험용 서버로 표시되어 있어요."
+    },
+    {
+      "id": "99",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    }
+  ]
+}

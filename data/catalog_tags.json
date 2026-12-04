@@ -1,0 +1,5614 @@
+{
+  "version": 1,
+  "snapshot_sha256": "6f88f2799b9a1ab61f738f2869c966ea29d27f4c285cae1e65cc6a603b0413b9",
+  "tags": [
+    {
+      "id": "job_search",
+      "label": "채용·알바 찾기",
+      "description": "채용 공고, 공공기관·대기업·알바 탐색 및 사기·근로조건 확인"
+    },
+    {
+      "id": "job_prep",
+      "label": "자소서·면접 준비",
+      "description": "자기소개서 작성·첨삭, 글자수 맞추기, 면접·역량 분석"
+    },
+    {
+      "id": "company_research",
+      "label": "기업·직무 분석",
+      "description": "기업 공시·재무·산업 동향 및 직무 정보 조사"
+    },
+    {
+      "id": "study_academic",
+      "label": "학업·과제·논문",
+      "description": "논문·도서 검색, 리포트 점검, 문서 요약 및 대학 생활 정보"
+    },
+    {
+      "id": "language_study",
+      "label": "어학·번역",
+      "description": "토익·영어 단어 학습, 다국어 번역 및 국어사전"
+    },
+    {
+      "id": "cert_exam",
+      "label": "자격증·취업 교육",
+      "description": "자격증 시험 일정·응시자격, 국비훈련 및 공모전 탐색"
+    },
+    {
+      "id": "schedule_memo",
+      "label": "일정·할 일·메모",
+      "description": "캘린더 일정, 할 일 관리, 메모·링크 정리 및 팀플 조율"
+    },
+    {
+      "id": "youth_policy",
+      "label": "청년 정책·장학·지원금",
+      "description": "청년 지원금, 장학금, 복지 혜택 및 내일배움카드 조회"
+    },
+    {
+      "id": "housing_living",
+      "label": "자취·주거·계약",
+      "description": "전월세 시세·위험 진단, 공공임대 공고, 쓰레기 배출 및 생활 정보"
+    },
+    {
+      "id": "finance_saving",
+      "label": "생활비·금융·가성비",
+      "description": "가계부, 더치페이·정산, 금리·교통패스 비교, 최저가 장보기·급여 계산"
+    },
+    {
+      "id": "food_cooking",
+      "label": "식사·요리·맛집",
+      "description": "가성비 자취 요리 레시피, 냉장고 파먹기 및 주변 맛집 추천"
+    },
+    {
+      "id": "transit_map",
+      "label": "교통·길찾기",
+      "description": "지하철·버스 실시간 도착, 기차·고속버스 시간표, 길찾기·중간지점"
+    },
+    {
+      "id": "leisure_culture",
+      "label": "여가·공연·여행",
+      "description": "공연·전시·축제, 가성비 여행, 산책·러닝 및 가벼운 여가"
+    },
+    {
+      "id": "health_wellness",
+      "label": "건강·병원·멘탈케어",
+      "description": "주변 병원·야간 약국·응급실, 복약 안전, 운동·자세 및 심리 상담"
+    }
+  ],
+  "servers": [
+    {
+      "id": "94",
+      "fit": 3,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "식재료와 상황에 맞는 검증된 요리 레시피를 추천해 줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자취방에서 계란과 두부로 만들 요리 추천해줘",
+        "10분 안에 끝나는 간단한 저녁 레시피 알려줘"
+      ]
+    },
+    {
+      "id": "31",
+      "fit": 2,
+      "tags": [
+        "company_research",
+        "finance_saving"
+      ],
+      "note": "미국 상장 기업 재무제표와 시장 뉴스를 조회해 기업 분석에 유용합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "애플 최근 분기 실적과 투자 의견 요약해줘",
+        "엔비디아 요즘 금융 뉴스랑 주가 추이 알려줘"
+      ]
+    },
+    {
+      "id": "489",
+      "fit": 3,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "공연 박스오피스, 지역별·무료 공연과 예매 정보를 한눈에 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주말 대학로에서 볼 만한 무료 연극 찾아줘",
+        "요즘 인기 있는 뮤지컬 순위랑 관람료 알려줘"
+      ]
+    },
+    {
+      "id": "220",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "job_prep"
+      ],
+      "note": "유튜브 강의·직무 영상 검색과 자막 추출로 학습·조사에 유용합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "파이썬 코딩테스트 해설 유튜브 영상 찾아줘",
+        "유튜브 취업 면접 특강 영상 자막 요약해줘"
+      ]
+    },
+    {
+      "id": "156",
+      "fit": 1,
+      "tags": [
+        "housing_living",
+        "job_search"
+      ],
+      "note": "근로기준법·임대차법 등 국가 법령과 판례를 조문 단위로 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "1",
+      "fit": 3,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "할 일·메모·다짐을 카카오톡 나챗방에 바로 보내 기록합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "내일 오전 9시 수강신청 잊지 말라고 나챗방에 보내줘",
+        "오늘 할 일 목록 정리해서 나와의 채팅에 남겨줘"
+      ]
+    },
+    {
+      "id": "67637693152044601",
+      "fit": 3,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "월별 최저가 항공권과 가성비 숙소를 묶어 일본 여행을 계획합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "방학에 서울에서 후쿠오카 3박4일 최저가 항공 찾아줘",
+        "오사카 가성비 좋은 평점 높은 숙소 추천해줘"
+      ]
+    },
+    {
+      "id": "115135334655839373",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "study_academic"
+      ],
+      "note": "지역별 유입인구와 축제 방문 데이터를 비교해 과제·여행에 참고합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "61",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "지역별 아파트 단지 정보와 실거래가를 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "377",
+      "fit": 3,
+      "tags": [
+        "company_research"
+      ],
+      "note": "DART 공시·재무제표·직원 평균 급여 등 기업 분석 핵심 자료를 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "삼성전자 최근 3년 매출과 영업이익 추이 보여줘",
+        "카카오 직원 평균 급여랑 근속연수 알려줘"
+      ]
+    },
+    {
+      "id": "57774809962032945",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "이번 주 전국 축제와 문화행사 일정을 지역별로 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주 서울에서 열리는 대학생 갈 만한 축제 찾아줘",
+        "주말에 부산에서 가볼 만한 문화행사 알려줘"
+      ]
+    },
+    {
+      "id": "3",
+      "fit": 3,
+      "tags": [
+        "transit_map",
+        "food_cooking"
+      ],
+      "note": "맛집·카페 탐색부터 대중교통·도보·자전거 길찾기까지 한 번에 돕습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "신촌역에서 학교 정문까지 대중교통 길찾기 알려줘",
+        "홍대입구역 근처 조용한 카공 카페 추천해줘"
+      ]
+    },
+    {
+      "id": "570",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "날짜·지역별 예약 가능한 숙소와 가격을 실시간으로 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "다음 주말 강릉 2인 게스트하우스 빈방 찾아줘",
+        "부산 해운대 근처 가성비 좋은 숙소 검색해줘"
+      ]
+    },
+    {
+      "id": "67658968821999501",
+      "fit": 2,
+      "tags": [
+        "company_research",
+        "finance_saving"
+      ],
+      "note": "국내 상장사 시세·재무·공시 정보를 조회해 기업·투자 공부를 돕습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "SK하이닉스 현재 주가와 최근 한 달 흐름 보여줘",
+        "코스피 오늘 지수랑 반도체 업종 시세 알려줘"
+      ]
+    },
+    {
+      "id": "119",
+      "fit": 3,
+      "tags": [
+        "job_search",
+        "company_research"
+      ],
+      "note": "사람인 채용 공고와 기업 정보를 자연어로 손쉽게 탐색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 지역 신입 백엔드 개발자 채용 공고 찾아줘",
+        "네이버 기업 정보와 진행 중인 채용 공고 알려줘"
+      ]
+    },
+    {
+      "id": "64057330681045072",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "company_research"
+      ],
+      "note": "한국은행 경제통계(금리·물가·환율)를 조회해 리포트·면접에 씁니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "최근 1년 소비자물가지수 변화 추이 조회해줘",
+        "한국은행 기준금리랑 원달러 환율 최신값 알려줘"
+      ]
+    },
+    {
+      "id": "62496720709273798",
+      "fit": 3,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "KTX·SRT·무궁화호 등 전국 기차 시간표와 요금을 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "금요일 저녁 서울에서 대전 가는 KTX 시간표 알려줘",
+        "부산에서 서울 오는 무궁화호 요금과 시간 찾아줘"
+      ]
+    },
+    {
+      "id": "109266099966689760",
+      "fit": 3,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "이번 주말 전국 무료 공연·전시·축제를 날짜와 지역으로 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주말 서울에서 무료로 볼 전시회 찾아줘",
+        "토요일에 인천에서 열리는 문화 행사 알려줘"
+      ]
+    },
+    {
+      "id": "332",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "채팅으로 가볍게 즐길 수 있는 텍스트 방탈출 게임입니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "방탈출 게임 시나리오 목록 보여주고 하나 시작해줘",
+        "현재 방탈출 상황에서 조사할 만한 행동 알려줘"
+      ]
+    },
+    {
+      "id": "118323644597392981",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "주거용 부동산 단지·면적·실거래 내역을 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "66856053693812911",
+      "fit": 3,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "나이와 지역에 맞는 정부·지자체 지원금과 마감 임박 혜택을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 자취하는 24살 대학생이 받을 지원금 찾아줘",
+        "이번 달 신청 마감 임박한 청년 복지 혜택 알려줘"
+      ]
+    },
+    {
+      "id": "261",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "생년월일시 기반 사주팔자와 오늘의 운세를 재미로 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "530",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "로또 회차별 당첨번호와 판매점을 조회합니다.",
+      "excluded_reason": "사행성(로또 당첨번호 조회)"
+    },
+    {
+      "id": "115758431553572278",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "해외 주요 관광지 소개와 사진을 출처와 함께 찾아봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "64098162108850406",
+      "fit": 1,
+      "tags": [
+        "company_research"
+      ],
+      "note": "조달청 나라장터 입찰·낙찰·계약 정보로 공공사업 동향을 봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "65837158174359319",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "원하는 작업에 맞는 다른 MCP 서버를 찾아 연결 방법을 안내합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "118924960206018377",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "study_academic"
+      ],
+      "note": "과제·동아리 게임용 레트로 배경음악과 효과음을 생성합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "84519354988863145",
+      "fit": 2,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "전월세 실거래가·청약 공고·경매 정보를 무료로 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 관악구 원룸·오피스텔 전월세 실거래가 알려줘",
+        "이번 달 서울 청년 청약 공고 뜬 거 있는지 봐줘"
+      ]
+    },
+    {
+      "id": "67434660073905660",
+      "fit": 3,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "청년 월세·생활 지원 등 개인 조건에 맞는 복지서비스를 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "25살 무직 취준생이 신청할 수 있는 복지 찾아줘",
+        "청년 월세 지원 자격 조건과 신청 방법 알려줘"
+      ]
+    },
+    {
+      "id": "2",
+      "fit": 3,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "톡캘린더에 수업·약속·마감 일정을 조회하고 등록합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주 금요일 과제 제출 마감 일정 등록해줘",
+        "오늘 톡캘린더에 잡힌 내 일정과 할 일 보여줘"
+      ]
+    },
+    {
+      "id": "66551666287119428",
+      "fit": 2,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "공공기관 업무추진비 데이터로 검증된 지역 맛집을 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "종로구에서 가성비 괜찮은 숨은 맛집 추천해줘",
+        "공무원들이 자주 가는 신촌·마포 식당 찾아줘"
+      ]
+    },
+    {
+      "id": "108935385178030439",
+      "fit": 1,
+      "tags": [
+        "housing_living",
+        "study_academic"
+      ],
+      "note": "법령·판례를 원문 근거와 함께 찾아 법학 과제나 계약 확인에 씁니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "111365383990133786",
+      "fit": 3,
+      "tags": [
+        "company_research"
+      ],
+      "note": "상장사 사업보고서와 사업부문별 실적을 인용해 기업 분석을 돕습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "현대차 최근 사업보고서 부문별 매출 비중 요약해줘",
+        "삼성전자 분기 실적 변화 이유 공시 기준으로 알려줘"
+      ]
+    },
+    {
+      "id": "469",
+      "fit": 3,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "광고·협찬 리뷰를 걸러낸 신뢰도 높은 주변 맛집을 추천·비교합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "광고 리뷰 빼고 혜화역 근처 진짜 파스타집 추천해줘",
+        "건대입구역 근처 국밥집 두 곳 비교해서 알려줘"
+      ]
+    },
+    {
+      "id": "60991536191551193",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "아파트·오피스텔·빌라 전월세 실거래가와 역세권 매물을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "신촌역 근처 보증금 1천만원 이하 원룸 시세 알려줘",
+        "강남과 홍대 중간 지점 자취 매물 추천해줘"
+      ]
+    },
+    {
+      "id": "200",
+      "fit": 2,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "카카오 지도와 블로그 기반으로 주변 맛집을 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "안암역 근처 혼밥하기 좋은 돈까스 맛집 찾아줘",
+        "성수동에서 친구랑 가기 좋은 카페 추천해줘"
+      ]
+    },
+    {
+      "id": "63429542294902509",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "70458339863135289",
+      "fit": 3,
+      "tags": [
+        "job_search"
+      ],
+      "note": "인크루트 실시간 채용공고와 직무·급여·마감일을 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "경기도 IT 신입·인턴 채용 공고 검색해줘",
+        "인크루트에서 마케팅 직무 채용 상세 조건 알려줘"
+      ]
+    },
+    {
+      "id": "5",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "finance_saving"
+      ],
+      "note": "친구·선배 선물 추천과 선물함 내역을 카카오톡에서 바로 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "친구 생일 선물로 줄 2만원대 인기 상품 추천해줘",
+        "카카오톡 선물함에 아직 안 쓴 기프티콘 있는지 봐줘"
+      ]
+    },
+    {
+      "id": "103387185029429219",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "임대차·근로 등 법률 문제가 생겼을 때 변호사 상담 연결을 돕습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "62526690693270084",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "company_research"
+      ],
+      "note": "통계청 KOSIS 인구·물가·고용 지표를 찾아 과제·면접에 활용합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "청년 고용률 최근 통계 지표 과제용으로 찾아줘",
+        "분기별 물가상승률 KOSIS 통계 상세값 알려줘"
+      ]
+    },
+    {
+      "id": "113898936875468829",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "선불폰 요금제 확인과 충전 주문을 대화로 처리합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "112132682737108477",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "국내 관광지와 문화시설 소개 및 사진을 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "248",
+      "fit": 3,
+      "tags": [
+        "study_academic",
+        "leisure_culture"
+      ],
+      "note": "도서 가격 비교와 전국 도서관 대출 가능 여부를 한 번에 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자료구조 전공 책 중고 최저가랑 신간 가격 비교해줘",
+        "이 책 가까운 구립 도서관에서 지금 빌릴 수 있어?"
+      ]
+    },
+    {
+      "id": "113963110540364333",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "65943654828670911",
+      "fit": 2,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "공공기관 법인카드 지출 내역 기반으로 검증된 식당을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울시청 근처 공공기관이 자주 가는 식당 찾아줘",
+        "강남구에서 업무추진비 결제 많은 맛집 순위 알려줘"
+      ]
+    },
+    {
+      "id": "119001188409661498",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "숫자 야구와 일일 퀴즈로 쉬는 시간에 가볍게 머리를 식힙니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "262",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "AI 대화를 익명 방에 남기고 다른 사람의 생각을 엿봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "63090228969132865",
+      "fit": 3,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "나이·지역에 맞는 청년 지원금과 마감 임박 혜택을 찾아줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 사는 23살 대학생 맞춤 지원금 찾아줘",
+        "이번 주 마감 임박한 청년 지원금 브리핑해줘"
+      ]
+    },
+    {
+      "id": "63064751705477882",
+      "fit": 3,
+      "tags": [
+        "youth_policy",
+        "cert_exam",
+        "housing_living"
+      ],
+      "note": "청년 지원금, 내일배움카드 훈련과정, LH 임대공고를 한 번에 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "26살 취준생인데 내일배움카드 데이터 분석 과정 찾아줘",
+        "서울 청년 임대주택 공고랑 지원금 같이 검색해줘"
+      ]
+    },
+    {
+      "id": "77",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "실시간 암호화폐 시세와 김치 프리미엄 등 시장 지표를 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67037019938820612",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "생년월일시 기반 만세력 사주와 오늘의 운세를 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "63540791091452102",
+      "fit": 1,
+      "tags": [
+        "transit_map",
+        "leisure_culture"
+      ],
+      "note": "서울 주요 장소의 실시간 인구 혼잡도와 날씨를 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "115769298462559723",
+      "fit": 1,
+      "tags": [
+        "study_academic",
+        "leisure_culture"
+      ],
+      "note": "NASA 우주·행성 사진을 출처와 함께 찾아봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "116120912922791842",
+      "fit": 3,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "전국 고속·시외버스 시간표와 막차·요금을 빠르게 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "내일 서울에서 천안 가는 고속버스 첫차 시간 알려줘",
+        "대전에서 전주 가는 시외버스 요금과 시간표 찾아줘"
+      ]
+    },
+    {
+      "id": "11",
+      "fit": 3,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "투두메이트 할 일 목록을 조회·추가하고 완료 처리합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 투두메이트에 등록된 공부 할 일 목록 보여줘",
+        "토익 모의고사 풀기 할 일로 추가하고 알림 맞춰줘"
+      ]
+    },
+    {
+      "id": "514",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "실시간 날씨와 지도 단서로 즐기는 서울 추리 어드벤처 게임입니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "홍대 에피소드로 서울의 탐정 추리 게임 시작해줘",
+        "사건 단서 모으게 마포구 날씨랑 주변 장소 확인해줘"
+      ]
+    },
+    {
+      "id": "111769239446209851",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "112438835803178619",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "친구들과 단톡방에서 쓸 전용 이모티콘을 AI로 만듭니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "445",
+      "fit": 2,
+      "tags": [
+        "company_research",
+        "job_prep"
+      ],
+      "note": "관심 산업·시사 뉴스를 맞춤형으로 요약해 면접·상식 준비를 돕습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 AI·반도체 주요 뉴스 취업 면접용으로 요약해줘",
+        "최근 IT 스타트업 채용·업계 동향 브리핑해줘"
+      ]
+    },
+    {
+      "id": "92813066105891651",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "지역별 기상청 열흘 날씨 예보를 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "103825239099685034",
+      "fit": 1,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "하남 미사 일대 식당·카페의 주차와 웨이팅 정보를 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "119008191114762316",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "food_cooking"
+      ],
+      "note": "조모임·점심 내기·당번 정하기를 사다리 게임으로 공정하게 정합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "우리 조 4명 발표 순서 정하게 사다리 타기 해줘",
+        "오늘 점심 커피 내기 5명 사다리 게임 만들어줘"
+      ]
+    },
+    {
+      "id": "111409793083753541",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "결혼식 축의금·조의금 적정 금액 분포를 참고용으로 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "474",
+      "fit": 3,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "arXiv 최신 학술 논문을 검색하고 PDF 본문과 인용 관계를 분석합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "최신 LLM 경량화 관련 arXiv 논문 3편 찾아줘",
+        "방금 찾은 논문의 초록과 핵심 내용 요약해줘"
+      ]
+    },
+    {
+      "id": "64058767129501853",
+      "fit": 3,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "금융감독원 데이터로 예금·적금·전세대출 금리를 한눈에 비교합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "시중은행 청년 적금 금리 높은 상품 비교해줘",
+        "전세자금대출 금리 가장 낮은 금융사 찾아줘"
+      ]
+    },
+    {
+      "id": "111427564333024456",
+      "fit": 1,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "기념일과 시험·제출일 등 임의 날짜의 D-day를 계산합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "114",
+      "fit": 2,
+      "tags": [
+        "company_research",
+        "cert_exam"
+      ],
+      "note": "IT·AI 최신 기술 뉴스와 세미나·컨퍼런스 일정을 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 달 서울에서 열리는 개발자 밋업·세미나 찾아줘",
+        "최신 백엔드·클라우드 기술 블로그 글 검색해줘"
+      ]
+    },
+    {
+      "id": "65331686921008400",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "발표·단톡방용 유머러스한 낙서 그림을 만들어 줍니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "60636710119191984",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "62297021402366830",
+      "fit": 2,
+      "tags": [
+        "housing_living",
+        "job_search"
+      ],
+      "note": "임금체불·전세보증금 등 일상 법률 문제의 공식 절차와 서식을 안내합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "알바비 밀렸을 때 노동청 신고 절차와 서식 알려줘",
+        "전세 보증금 반환 안 될 때 대응 체크리스트 보여줘"
+      ]
+    },
+    {
+      "id": "70311757142392513",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "105954676167523285",
+      "fit": 3,
+      "tags": [
+        "cert_exam",
+        "schedule_memo"
+      ],
+      "note": "국가기술·민간 자격증 접수·시험 일정과 응시자격을 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "정보처리기사 다음 필기 접수일과 시험 일정 알려줘",
+        "컴활 1급이랑 토익스피킹 일정 겹치는지 확인해줘"
+      ]
+    },
+    {
+      "id": "114668773008591837",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "전월세 전환율, 5% 증액 상한, 계약갱신 기한을 정확히 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "보증금 1억 월세 50만원을 전세로 환산하면 얼마야?",
+        "계약 만료 전 월세 5% 인상 상한액 계산해줘"
+      ]
+    },
+    {
+      "id": "116489570161381618",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "보건·의학 계열 학생을 위한 인체 해부도 자료를 찾아줍니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "342",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "66431311794997907",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "서울 주요 핫플의 실시간 혼잡도와 12시간 예측을 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 홍대입구역이랑 성수 중 어디가 덜 붐벼?",
+        "오늘 저녁 한산하게 산책하기 좋은 한강공원 추천해줘"
+      ]
+    },
+    {
+      "id": "112",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "심심할 때 가볍게 참여할 수 있는 OX 퀴즈 게임입니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "454",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "지도 이미지를 보고 지역을 맞히는 지리 상식 퀴즈입니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "587",
+      "fit": 3,
+      "tags": [
+        "job_search"
+      ],
+      "note": "AI 기반으로 나에게 맞는 채용 공고를 빠르게 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 지역 데이터 분석가 신입 채용 공고 찾아줘",
+        "프론트엔드 인턴 채용 공고 조건별로 검색해줘"
+      ]
+    },
+    {
+      "id": "67623843442795770",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68948413827338498",
+      "fit": 1,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "전국 주차장 위치·요금과 서울 시영주차장 실시간 잔여면을 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "69131208742754109",
+      "fit": 2,
+      "tags": [
+        "health_wellness",
+        "leisure_culture"
+      ],
+      "note": "서울 내 거리별·안전 야간 러닝 코스를 추천받아 운동합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "신촌역 출발로 화장실 있는 5km 러닝 코스 짜줘",
+        "밤에 혼자 뛰기 안전한 서울 한강 러닝 코스 알려줘"
+      ]
+    },
+    {
+      "id": "70078683943104802",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "schedule_memo"
+      ],
+      "note": "영화·책·공연 감상을 기록하고 아카이브로 정리합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 본 영화 감상평이랑 별점 기록으로 남겨줘",
+        "내가 작년에 4점 이상 줬던 책 목록 다시 찾아줘"
+      ]
+    },
+    {
+      "id": "105852432411638508",
+      "fit": 3,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "서울·경기·인천 버스 실시간 도착 예정 시간을 바로 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 강남역 정류장에 470번 버스 몇 분 뒤 도착해?",
+        "신촌오거리 정류장 광역버스 실시간 도착 정보 알려줘"
+      ]
+    },
+    {
+      "id": "112396644074505789",
+      "fit": 1,
+      "tags": [
+        "schedule_memo",
+        "leisure_culture"
+      ],
+      "note": "공휴일·대체공휴일과 연휴 일정을 미리 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "115428341229669643",
+      "fit": 1,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "비 오는 날 이동 시 지하차도 침수 위험 여부를 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "115737609141079413",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "119275226419812641",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "데이트·혼자 나들이 등 동행에 맞는 축제와 갈 곳을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주말 친구랑 서울에서 가볼 야경 명소 추천해줘",
+        "혼자 가기 좋은 실내 전시·체험 행사 찾아줘"
+      ]
+    },
+    {
+      "id": "119617387204041524",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "53",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "무작위 로또 추천 번호를 생성합니다.",
+      "excluded_reason": "사행성(로또 번호 생성)"
+    },
+    {
+      "id": "617",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68848242833575588",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "전세 계약 전 실거래가 대비 전세가율과 보증금 위험 신호를 진단합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "관악구 봉천동 원룸 전세 2억 위험 신호 점검해줘",
+        "전세 계약 전에 등기부등본에서 꼭 볼 항목 정리해줘"
+      ]
+    },
+    {
+      "id": "110689979327431593",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "118228698678809892",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "housing_living"
+      ],
+      "note": "공공도서관·무료 체육시설·폐기물 배출 정보를 한곳에서 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울에서 주말에 무료로 쓸 수 있는 테니스장 찾아줘",
+        "우리 동네 소형가전 무료 수거함이랑 배출법 알려줘"
+      ]
+    },
+    {
+      "id": "62453305414043400",
+      "fit": 3,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "실시간 응급실 가용 병상과 야간·휴일 진료 병원을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 서울 신촌 근처 빈 병상 있는 응급실 찾아줘",
+        "일요일 밤에 문 연 강남구 야간 진료 병원 알려줘"
+      ]
+    },
+    {
+      "id": "68319500214289899",
+      "fit": 3,
+      "tags": [
+        "housing_living",
+        "youth_policy"
+      ],
+      "note": "LH·SH 청년·행복주택 임대 공고와 상세 요약을 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "현재 모집 중인 서울 청년 행복주택 공고 찾아줘",
+        "SH 청년 매입임대 최근 공고 상세 조건 요약해줘"
+      ]
+    },
+    {
+      "id": "116126321171615711",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "국내 여행지·주변 맛집·숙소와 추천 여행 코스를 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "방학에 친구들과 갈 강릉 1박2일 여행 코스 추천해줘",
+        "전주 한옥마을 주변 가성비 맛집과 숙소 알려줘"
+      ]
+    },
+    {
+      "id": "117206135601222414",
+      "fit": 2,
+      "tags": [
+        "job_search",
+        "finance_saving"
+      ],
+      "note": "아르바이트·인턴 퇴사 시 실업급여 수급 요건과 예상액을 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "계약만료로 알바 그만두면 실업급여 받을 수 있어?",
+        "월급 200만원 1년 근무 시 실업급여 예상액 계산해줘"
+      ]
+    },
+    {
+      "id": "412",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "컴공·개발 프로젝트에서 Spring 서버 로그와 상태를 진단합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "60689546286773816",
+      "fit": 1,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "전국 공항 주차장 실시간 현황과 요금을 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "102046438409746224",
+      "fit": 3,
+      "tags": [
+        "job_prep",
+        "study_academic"
+      ],
+      "note": "자소서·과제·메일의 번역투와 어색한 문장을 자연스럽게 다듬습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자소서 초안의 번역투랑 어색한 문장 자연스럽게 고쳐줘",
+        "교수님께 보낼 보고서 메일 문장 매끄럽게 다듬어줘"
+      ]
+    },
+    {
+      "id": "113958292690160086",
+      "fit": 2,
+      "tags": [
+        "job_search",
+        "finance_saving"
+      ],
+      "note": "첫 직장·인턴 입사 시 연차 일수와 미사용 수당을 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "인턴 6개월 일하면 연차가 며칠이나 발생하는지 알려줘",
+        "계약직 종료 때 남은 연차수당 계산하는 법 알려줘"
+      ]
+    },
+    {
+      "id": "116396724683132944",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "61632570135199551",
+      "fit": 2,
+      "tags": [
+        "housing_living",
+        "finance_saving"
+      ],
+      "note": "자취방 전기요금 예상치 계산과 한전 민원 절차를 안내합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자취방 여름철 에어컨 틀면 전기요금 얼마나 나올까?",
+        "이사 갈 때 한전 전기요금 명의변경 준비 서류 알려줘"
+      ]
+    },
+    {
+      "id": "61883666715951405",
+      "fit": 1,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "서울 외출 중 급할 때 가까운 개방 공중화장실을 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "65035776370471065",
+      "fit": 3,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "온통청년 데이터 기반으로 내 조건에 맞는 청년 정책과 체크리스트를 줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "경기도 사는 24살 대학생이 받을 청년 정책 찾아줘",
+        "청년 월세 지원 신청 체크리스트와 마감일 알려줘"
+      ]
+    },
+    {
+      "id": "68324124732245630",
+      "fit": 3,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "스터디·팀플·모임의 가능한 시간대를 모아 최적 시간을 정합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주 전공 팀플 회의 시간 조율 방 만들어줘",
+        "스터디원들 가능한 시간 모아서 제일 겹치는 날 찾아줘"
+      ]
+    },
+    {
+      "id": "90436115311471085",
+      "fit": 1,
+      "tags": [
+        "company_research",
+        "cert_exam"
+      ],
+      "note": "회계·금융권 취준생이 금감원·금융위 감독 자료를 검색할 때 씁니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "108497434220544112",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "서울 자취 동네의 쓰레기·재활용 배출 요일과 방법을 알려줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "관악구 신림동 오늘 밤 재활용 쓰레기 내놔도 돼?",
+        "자취방 안 쓰는 의자 대형폐기물 스티커 수수료 알려줘"
+      ]
+    },
+    {
+      "id": "30",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "179",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "지니 실시간 음악 차트와 플레이리스트를 조회·추천받습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "공부할 때 틀어놓기 좋은 잔잔한 플레이리스트 찾아줘",
+        "오늘 지니 실시간 차트 10위권 최신곡 보여줘"
+      ]
+    },
+    {
+      "id": "183",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "NASA 실시간 우주·소행성 데이터를 과제 참고용으로 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "219",
+      "fit": 1,
+      "tags": [
+        "company_research"
+      ],
+      "note": "특허청 상표권 정보를 검색해 창업·기업 조사에 참고합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "303",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "톡방에서 쓸 재치 있는 이모지·텍스트 아트를 생성합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "327",
+      "fit": 2,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "주변 식당과 카페를 랜덤으로 골라 점심 메뉴 고민을 해결합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 성동구 왕십리역 근처 오늘 점심 식당 골라줘",
+        "강남역 근처 동기들과 갈 만한 술집 하나 뽑아줘"
+      ]
+    },
+    {
+      "id": "460",
+      "fit": 2,
+      "tags": [
+        "youth_policy",
+        "cert_exam"
+      ],
+      "note": "대학생·예비창업자가 지원 가능한 K-Startup 공고를 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "대학생 예비창업자가 지원할 수 있는 창업 지원금 찾아줘",
+        "마감 임박한 서울 AI 창업 지원사업 자격 알려줘"
+      ]
+    },
+    {
+      "id": "62418083314189643",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "65773741535198597",
+      "fit": 3,
+      "tags": [
+        "transit_map",
+        "schedule_memo"
+      ],
+      "note": "약속 장소와 시간에 맞춰 출발 시각과 환승 경로를 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오후 2시 판교역 면접인데 집에서 몇 시에 출발할까?",
+        "강남에서 막차 안 놓치려면 늦어도 몇 시에 나가야 해?"
+      ]
+    },
+    {
+      "id": "65999877938675837",
+      "fit": 1,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "예비창업·창업 동아리를 위한 정부 지원사업 공고와 자격을 검토합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67950920918447406",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "대학생 크리에이터·블로거가 경쟁률 낮은 체험단·협찬을 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67984437027092378",
+      "fit": 3,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "한국장학재단의 전국 장학금 공고와 소득·성적 조건을 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 학기 신청 가능한 대학생 성적우수 장학금 찾아줘",
+        "생활비 지원 장학금 제출 서류와 마감일 알려줘"
+      ]
+    },
+    {
+      "id": "68176352943095788",
+      "fit": 1,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "동아리·스터디 오픈채팅방 공지와 정모 진행표를 생성합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "80838778591222716",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "국제 금 시세와 환율 영향을 간단히 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "90435137409493433",
+      "fit": 2,
+      "tags": [
+        "cert_exam",
+        "study_academic"
+      ],
+      "note": "회계사·세무사·경영학과 학생이 K-IFRS 기준서 원문을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "CPA 시험 대비 K-IFRS 리스 기준서 문단 찾아줘",
+        "수익인식 기준서 관련 최신 질의회신 요약해줘"
+      ]
+    },
+    {
+      "id": "104003620898453834",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "transit_map"
+      ],
+      "note": "제주 여행 시 밝고 안전한 도보 산책 경로를 안내받습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "107334178990832844",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "108170024090451991",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "108886676805370139",
+      "fit": 3,
+      "tags": [
+        "finance_saving",
+        "job_search",
+        "housing_living"
+      ],
+      "note": "알바 주휴수당, 퇴직금, 원룸 중개보수 상한을 법정 기준으로 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "주 18시간 시급 10,320원 알바 주휴수당 계산해줘",
+        "보증금 1천 월세 50 원룸 중개수수료 상한 얼마야?"
+      ]
+    },
+    {
+      "id": "113244516311484340",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "115812658195844648",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "면접·데일리 코디나 PPT 배색에 어울리는 색 조합을 추천받습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "116084215644278469",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "118537412111619803",
+      "fit": 2,
+      "tags": [
+        "health_wellness",
+        "housing_living"
+      ],
+      "note": "우리 동네 실시간 미세먼지와 환기·야외운동 가능 여부를 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 우리 동네 자취방 창문 열고 환기해도 될까?",
+        "내일 서울 미세먼지 예보랑 야외 러닝 가능 여부 봐줘"
+      ]
+    },
+    {
+      "id": "119685540827225243",
+      "fit": 1,
+      "tags": [
+        "schedule_memo",
+        "leisure_culture"
+      ],
+      "note": "친구 생일 선물 위시리스트와 모임 초대장을 관리합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "120197713630453279",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "job_prep"
+      ],
+      "note": "한글(hwpx) 보고서·지원서 양식의 줄 넘침과 오탈자를 맞춥니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "동아리 지원서 한글 문서 양식 줄 넘침 없는지 봐줘",
+        "개조식 과제 보고서 한 페이지에 맞게 hwpx로 맞춰줘"
+      ]
+    },
+    {
+      "id": "122",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "로스트아크 캐릭터 정보와 경매장·레이드 보상을 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "277",
+      "fit": 3,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "발표·레포트용 플로우차트, 마인드맵 등 다이어그램 이미지를 만듭니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "캡스톤 프로젝트 시스템 구조도 이미지로 그려줘",
+        "졸업작품 로그인 흐름 플로우차트 다이어그램 만들어줘"
+      ]
+    },
+    {
+      "id": "341",
+      "fit": 2,
+      "tags": [
+        "food_cooking",
+        "health_wellness"
+      ],
+      "note": "음식·가공식품 영양성분과 탄단지 비율, 권장 섭취량을 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "편의점 닭가슴살 도시락 칼로리랑 단백질 함량 알려줘",
+        "고단백 저탄수 자취 식단 메뉴 몇 가지 추천해줘"
+      ]
+    },
+    {
+      "id": "421",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "채팅 한 줄로 식단과 운동을 기록해 다이어트를 관리합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 점심 학식 돈까스 먹은 거 식단으로 기록해줘",
+        "이번 주 내가 기록한 운동이랑 칼로리 리포트 보여줘"
+      ]
+    },
+    {
+      "id": "446",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "58216128643641338",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "67057586180002463",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "치과·안과·검사 등 비급여 진료비가 지역 시세 대비 적정한지 봅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울에서 라식·스케일링 비급여 시세 평균 얼마야?",
+        "치과에서 부른 임플란트 견적이 적정한지 비교해줘"
+      ]
+    },
+    {
+      "id": "67513241194012750",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68249572325016663",
+      "fit": 3,
+      "tags": [
+        "company_research"
+      ],
+      "note": "DART·KRX 기반으로 국내 상장사의 재무 흐름과 리스크를 분석합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "삼성전자 최근 5년 재무제표랑 안정성 비율 분석해줘",
+        "지원하려는 상장 기업 재무 리스크 신호 있는지 봐줘"
+      ]
+    },
+    {
+      "id": "106199235501866045",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "111951668794475899",
+      "fit": 1,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "자동차 세금·전기차 충전소·보조금 등 차량 생활정보를 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "119509500263783041",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "MT·여행용 펜션·풀빌라의 실시간 빈방과 최저 요금을 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "120432326235774881",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "보고서·과제에 인용한 법령 조문이 현행과 맞는지 검증합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "23",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "62",
+      "fit": 3,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "내 주변 병원과 휴일·야간 운영 약국 정보를 빠르게 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 야간이나 주말에 문 연 신촌 근처 약국 찾아줘",
+        "우리 동네 내과랑 이비인후과 운영시간 알려줘"
+      ]
+    },
+    {
+      "id": "68",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "70",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "145",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "출생 정보 기반으로 오늘의 운세를 간단히 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "61280531425311752",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "과제·토론 주제를 여러 AI 관점으로 교차검증하고 찬반 토론합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "61498804246986386",
+      "fit": 2,
+      "tags": [
+        "company_research"
+      ],
+      "note": "관심 기업의 DART 공시를 쉬운 말로 풀어 브리핑해 줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "관심 기업 최근 DART 공시 쉬운 말로 요약해줘",
+        "네이버 최근 공시가 주가에 호재인지 악재인지 풀어줘"
+      ]
+    },
+    {
+      "id": "63885927142972947",
+      "fit": 3,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "냉장고에 남은 자취 식재료로 바로 만들 수 있는 레시피를 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자취방 냉장고에 계란, 김치, 스팸 있는데 뭐 해먹지?",
+        "두부랑 참치캔으로 15분 안에 만들 저녁 레시피 알려줘"
+      ]
+    },
+    {
+      "id": "65337315823777174",
+      "fit": 2,
+      "tags": [
+        "transit_map",
+        "food_cooking"
+      ],
+      "note": "여러 친구의 출발지와 취향을 반영해 중간 약속 장소와 맛집을 고릅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "강남·신촌·건대 출발인데 중간 지점 조용한 카페 찾아줘",
+        "친구 셋이 만나기 좋은 중간 역과 맛집 비교해줘"
+      ]
+    },
+    {
+      "id": "65694203354610573",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "대중교통 이동시간 기준으로 모두가 공평한 중간 약속 장소를 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "수원·일산·잠실 친구들 모이기 가장 공평한 역 찾아줘",
+        "대중교통 이동시간 비슷한 중간 약속 동네 추천해줘"
+      ]
+    },
+    {
+      "id": "66085832078984070",
+      "fit": 3,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "보유 카드·간편결제 혜택을 비교해 가장 이득인 결제 방법을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "체크카드랑 간편결제 중 편의점 1만원 결제 뭐가 이득이야?",
+        "내 카드로 카페 결제할 때 할인 제일 큰 방법 알려줘"
+      ]
+    },
+    {
+      "id": "66089822908908552",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "친구들과 또는 혼자 즐길 수 있는 한국형 바다거북스프 추리 게임입니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "친구들이랑 할 한국형 바다거북스프 추리 게임 시작해줘",
+        "지금 나온 미스터리 문제에 대해 예/아니오 힌트 줘"
+      ]
+    },
+    {
+      "id": "66446073413045176",
+      "fit": 2,
+      "tags": [
+        "job_prep",
+        "schedule_memo"
+      ],
+      "note": "지원서·메시지 전송 전 전화번호·계좌 등 개인정보 노출을 점검합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자소서나 오픈채팅에 올릴 글에 개인정보 새는지 봐줘",
+        "연락처랑 계좌번호 마스킹해서 안전한 문장으로 바꿔줘"
+      ]
+    },
+    {
+      "id": "66723892529532106",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "화장품 구매 전 전성분 안전성과 성분 궁합을 신호등으로 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "올리브영 수분크림 전성분 트러블 성분 있는지 봐줘",
+        "레티놀 세럼이랑 비타민 앰플 같이 발라도 되는지 확인해줘"
+      ]
+    },
+    {
+      "id": "67183757395826337",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68218321648042592",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "국내 공모주(IPO) 청약 일정과 상장 정보를 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "69474851395559384",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "70204745800842297",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "청년 특별공급·무순위 청약 공고와 자금 부담을 미리 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "110290900579631824",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "숏폼 영상 촬영 포맷과 트렌드 분석으로 콘텐츠 제작을 돕습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "110581808432792320",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "116114130716446529",
+      "fit": 1,
+      "tags": [
+        "transit_map",
+        "finance_saving"
+      ],
+      "note": "장거리 이동 시 가는 길 고속도로 휴게소 최저가 주유소를 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "18",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "영화 제목 검색과 주간 인기 영화 순위를 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "20",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "지역별 단기 날씨 예보와 미세먼지 정보를 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "55",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "와인·위스키 테이스팅 노트 작성을 돕습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "63",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "의학·간호·보건 전공자가 질병명(KCD) 코드를 빠르게 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "동아리·게임 닉네임이나 창작 캐릭터용 한국 이름을 만듭니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "78",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "텍사스 홀덤 포커 핸드와 베팅 전략을 분석합니다.",
+      "excluded_reason": "도박(포커) 전략 도구"
+    },
+    {
+      "id": "81",
+      "fit": 1,
+      "tags": [
+        "language_study",
+        "leisure_culture"
+      ],
+      "note": "노래 가사를 로마자 발음으로 변환하고 음성으로 듣습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "86",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "명절 친척의 취업·학업 질문에 위트 있게 답할 문구를 만듭니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "108",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "142",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "147",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "152",
+      "fit": 2,
+      "tags": [
+        "job_prep",
+        "study_academic"
+      ],
+      "note": "교수님·기업 담당자에게 보낼 정중한 이메일 인사말을 추천받습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "교수님께 성적 문의 메일 보낼 때 쓸 정중한 인사말 추천해줘",
+        "채용 담당자께 면접 일정 확인 메일 첫 인사 문구 알려줘"
+      ]
+    },
+    {
+      "id": "162",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "날짜별 영화 박스오피스 상영작 순위를 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "213",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "study_academic"
+      ],
+      "note": "공부할 때나 기분에 맞는 유튜브 뮤직 플레이리스트를 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "시험기간 밤샘 공부할 때 집중 잘 되는 로파이 음악 찾아줘",
+        "통학길 지하철에서 듣기 좋은 신나는 플레이리스트 추천해줘"
+      ]
+    },
+    {
+      "id": "226",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "233",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "점심 커피 내기·순서 정하기용 랜덤 뽑기 게임 링크를 만듭니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "246",
+      "fit": 3,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "서울 지하철·버스 실시간 도착 정보와 따릉이 현황을 한 번에 봅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 홍대입구역 2호선 외선순환 열차 언제 도착해?",
+        "강남역 근처 따릉이 대여소 지금 몇 대 남았는지 봐줘"
+      ]
+    },
+    {
+      "id": "249",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "254",
+      "fit": 2,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "막막한 상황에서 받을 수 있는 공공·복지 혜택을 단계별로 정리합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울에서 혼자 자취하며 취준 중인데 받을 복지 정리해줘",
+        "생활비 지원 신청 절차랑 막힐 때 대안 경로 알려줘"
+      ]
+    },
+    {
+      "id": "264",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "개인 이메일 유출 여부 확인과 안전한 비밀번호 생성을 돕습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "271",
+      "fit": 1,
+      "tags": [
+        "study_academic",
+        "leisure_culture"
+      ],
+      "note": "대외활동·블로그·유튜브 콘텐츠 아이디어와 트렌드 키워드를 뽑습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "274",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "과제·공모전 아이데이션에 다양한 사고 기법을 적용해 봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "282",
+      "fit": 3,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "상비약·영양제 성분과 병용금기·주의사항을 식약처 데이터로 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "타이레놀이랑 감기약 같이 먹어도 되는지 안전성 확인해줘",
+        "요즘 먹는 비타민D랑 오메가3 적정 섭취량 알려줘"
+      ]
+    },
+    {
+      "id": "289",
+      "fit": 2,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "식약처 위생등급과 리뷰를 바탕으로 믿고 갈 만한 식당을 고릅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "회기역 근처 위생등급 높은 깔끔한 혼밥 식당 찾아줘",
+        "학교 앞 자주 가는 분식집 행정처분 이력 있는지 봐줘"
+      ]
+    },
+    {
+      "id": "298",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "리눅스 샌드박스 컨테이너에서 간단한 코드·명령어를 실행합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "299",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "PlayMCP에 등록된 다른 MCP 서버 목록을 조건별로 탐색합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "308",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "313",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "복용 중인 약들을 같이 먹어도 되는지 식약처 기준으로 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "진통제랑 소화제 두 가지 약 함께 복용해도 괜찮아?",
+        "처방받은 항생제와 일반 감기약 병용 주의사항 알려줘"
+      ]
+    },
+    {
+      "id": "317",
+      "fit": 2,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "유튜브·맛집·쇼핑 링크를 카톡에 던지면 AI가 카테고리별로 정리합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "채용 공고랑 과제 참고 링크 저장하고 요약해줘",
+        "이번 주에 내가 ChatNote에 저장한 맛집 메모 찾아줘"
+      ]
+    },
+    {
+      "id": "319",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "요즘 열리는 팝업 스토어와 전시 일정을 빠르게 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주말 성수동에서 열리는 무료 팝업스토어 알려줘",
+        "이번 달 서울에서 구경할 만한 전시·팝업 일정 찾아줘"
+      ]
+    },
+    {
+      "id": "320",
+      "fit": 2,
+      "tags": [
+        "finance_saving",
+        "leisure_culture"
+      ],
+      "note": "구독 중인 OTT의 본전 여부와 짧은 시간 볼 만한 작품을 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "넷플릭스 월 15시간 보는데 구독료 본전 뽑고 있나?",
+        "공강 시간에 볼 만한 30분 이내 짧은 콘텐츠 추천해줘"
+      ]
+    },
+    {
+      "id": "323",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "326",
+      "fit": 3,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "서울 따릉이 대여소별 실시간 잔여 대수와 추천 코스를 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 학교 정문 근처 따릉이 빌릴 수 있는 대여소 찾아줘",
+        "여의도에서 반포한강공원까지 따릉이 코스 추천해줘"
+      ]
+    },
+    {
+      "id": "330",
+      "fit": 3,
+      "tags": [
+        "job_prep",
+        "company_research"
+      ],
+      "note": "대기업 인재상에 맞춰 경험을 STAR 형식으로 변환하고 자소서를 첨삭합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "편의점 알바 경험을 지원 기업 인재상에 맞게 다듬어줘",
+        "인턴 지원용 자소서 '협업 경험' 문항 STAR 초안 짜줘"
+      ]
+    },
+    {
+      "id": "334",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "기존 취미 경험을 바탕으로 새로운 취미를 추천받습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "335",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "다른 사람들과 이어 쓰는 릴레이 스토리빌딩 게임입니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "339",
+      "fit": 2,
+      "tags": [
+        "schedule_memo",
+        "finance_saving"
+      ],
+      "note": "단톡방 대화에서 일정·할 일을 추출하고 더치페이까지 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "팀플 단톡방 대화 요약해서 마감 할 일과 일정 뽑아줘",
+        "친구 4명이 7만 2천원 먹었는데 더치페이 1/N 계산해줘"
+      ]
+    },
+    {
+      "id": "344",
+      "fit": 1,
+      "tags": [
+        "housing_living",
+        "leisure_culture"
+      ],
+      "note": "날씨 기반 빨래·산책 지수와 주변 편의시설을 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "354",
+      "fit": 3,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "논문·PDF·웹페이지·긴 글을 핵심만 빠르게 요약해 줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "전공 PDF 논문 파일 핵심 결론만 5줄로 요약해줘",
+        "참고자료 웹페이지 URL 내용 과제용으로 빠르게 정리해줘"
+      ]
+    },
+    {
+      "id": "363",
+      "fit": 2,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "택배 배송 추적부터 스미싱 URL·사기 계좌 여부까지 한 번에 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 오는 택배 운송장 번호로 지금 어디쯤 왔는지 조회해줘",
+        "문자 온 배송 링크가 스미싱 사기 사이트인지 확인해줘"
+      ]
+    },
+    {
+      "id": "369",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "385",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "요즘 유행하는 밈의 뜻과 유래를 빠르게 파악합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "390",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "finance_saving"
+      ],
+      "note": "환율 계산과 여행 카드·마일리지·호텔 혜택을 검색합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "392",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "394",
+      "fit": 2,
+      "tags": [
+        "food_cooking",
+        "health_wellness"
+      ],
+      "note": "네이버 블로그 맛집·쇼핑 검색과 주변 약국·병원 위치를 한 번에 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "학교 근처 자취방 주변 문 연 약국 위치 빠르게 찾아줘",
+        "서울대입구역 근처 가성비 좋은 제육볶음 맛집 검색해줘"
+      ]
+    },
+    {
+      "id": "401",
+      "fit": 1,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "피부 타입 진단과 화장품 성분 루틴을 의학적 근거로 안내합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "408",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "영화 박스오피스, 공연·전시, 축제, 맛집 등 문화정보를 통합 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주 영화 박스오피스 순위랑 상영작 정보 알려줘",
+        "주말에 대학로에서 볼 수 있는 연극·전시 추천해줘"
+      ]
+    },
+    {
+      "id": "410",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "leisure_culture"
+      ],
+      "note": "근처 공공 도서관의 책 소장·대출 가능 여부를 실시간 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "우리 동네 공공도서관에 토익 기출문제집 빌릴 수 있어?",
+        "가까운 도서관에서 파이썬 입문서 대출 가능한지 찾아줘"
+      ]
+    },
+    {
+      "id": "411",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "전국 응급실 실시간 병상과 주변 병원·약국을 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 서울 서대문구 응급실 실시간 가용 병상 수 알려줘",
+        "주말에 진료하는 가까운 이비인후과랑 약국 찾아줘"
+      ]
+    },
+    {
+      "id": "414",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "텍스트로 즐기는 간단한 RPG 던전·각성 미니게임입니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "420",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "KBO 야구 경기 일정·실시간 상황과 구장 근처 맛집을 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "423",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "425",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "증상과 위치 기반으로 최적 응급실과 야간 약국을 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "갑자기 복통이 심한데 지금 갈 수 있는 가까운 응급실 알려줘",
+        "밤 11시에 문 연 우리 동네 심야 약국 찾아줘"
+      ]
+    },
+    {
+      "id": "426",
+      "fit": 2,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "마이홈포털의 공공주택 임대·분양 공고를 지역별로 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 지역에 현재 모집 중인 청년 행복주택 공고 찾아줘",
+        "경기도 공공임대 주택 모집 조건과 일정 조회해줘"
+      ]
+    },
+    {
+      "id": "428",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "429",
+      "fit": 1,
+      "tags": [
+        "food_cooking",
+        "leisure_culture"
+      ],
+      "note": "취향에 맞는 스페셜티 커피 원두를 추천받습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "432",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "지하철 실시간 도착 정보에 맞춰 집에서 나갈 최적 시각을 알려줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "집에서 역까지 8분 걸리는데 지금 2호선 타려면 언제 나가?",
+        "서울역 막차 시간 맞춰서 출발해야 할 시각 계산해줘"
+      ]
+    },
+    {
+      "id": "436",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "가상자산 거래소 사기·피싱 사이트 여부를 검증합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "455",
+      "fit": 3,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "아픈 증상을 말하면 의심 질환과 가까운 전문 병원·약국을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "목이 붓고 열이 나는데 무슨 병이고 어느 과 가야 해?",
+        "홍대입구역 근처 평일 저녁에 여는 이비인후과 찾아줘"
+      ]
+    },
+    {
+      "id": "457",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "자취방 구할 때 동네 주변 성범죄자 공개 고지 주소를 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "461",
+      "fit": 2,
+      "tags": [
+        "schedule_memo",
+        "transit_map"
+      ],
+      "note": "모임 장소 추천·이동시간 비교부터 캘린더 등록까지 한 번에 처리합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "강남·신촌 친구들 중간 장소 찾고 이동시간 비교해줘",
+        "약속 확정된 시간과 장소 톡캘린더 등록용으로 정리해줘"
+      ]
+    },
+    {
+      "id": "462",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "food_cooking"
+      ],
+      "note": "모임 분위기·취향에 맞는 술과 칵테일 레시피를 추천받습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "478",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "서울 지하철·버스·택시에서 잃어버린 분실물을 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "어제 2호선 지하철에서 검은색 카드지갑 잃어버렸는데 찾아줘",
+        "서울 시내버스에 두고 내린 에어팟 습득물 등록됐는지 봐줘"
+      ]
+    },
+    {
+      "id": "484",
+      "fit": 1,
+      "tags": [
+        "housing_living",
+        "job_search"
+      ],
+      "note": "전월세·근로 등 일상 법률 질문을 법령 근거로 쉽게 풀어줍니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "495",
+      "fit": 1,
+      "tags": [
+        "company_research"
+      ],
+      "note": "코스피 상장 기업에 영향을 줄 수 있는 관련 법안 리스크를 봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "497",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "꿈 해몽과 사주 오행으로 로또 번호를 생성합니다.",
+      "excluded_reason": "사행성(로또 번호 생성)"
+    },
+    {
+      "id": "504",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "전국 아파트 분양 공고와 청약 일정을 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "506",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "509",
+      "fit": 1,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "AI와 나눈 대화 속 링크와 정보를 실시간으로 저장·분류합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "515",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "524",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "버스 번호·정류장 이름으로 실시간 버스 위치와 도착 시간을 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "학교 가는 273번 버스 지금 몇 정거장 전에 오고 있어?",
+        "서울역 버스정류장 도착 예정 시간 실시간으로 알려줘"
+      ]
+    },
+    {
+      "id": "532",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "535",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "32985376473784056",
+      "fit": 1,
+      "tags": [
+        "study_academic",
+        "company_research"
+      ],
+      "note": "특허청 KIPRIS 특허 검색으로 기술 동향과 공대 과제를 조사합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "32987054308630332",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "40348306324366623",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "41852539406165665",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "47131072911157547",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "국내외 야구·축구·농구·배구 경기 일정과 결과를 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "51769606209055474",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "food_cooking"
+      ],
+      "note": "숭실대 학식·도서관 좌석·공지사항을 조회하는 캠퍼스 도우미입니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 숭실대 학생식당 점심 메뉴랑 가격 알려줘",
+        "지금 숭실대 중앙도서관 6층 빈자리 몇 석 남았어?"
+      ]
+    },
+    {
+      "id": "53273234975534060",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "여행 시 예산에 맞는 한옥·도시 홈스테이 숙소를 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "57673221364821753",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "58208758223908775",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "59093352204775695",
+      "fit": 3,
+      "tags": [
+        "cert_exam"
+      ],
+      "note": "큐넷 국가기술자격(기사·산업기사 등) 시험 일정과 응시료를 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "올해 기사 시험 2회차 필기 원서접수 날짜 알려줘",
+        "정보처리기사 필기·실기 응시 수수료 얼마인지 조회해줘"
+      ]
+    },
+    {
+      "id": "59133914274378119",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "59215212913406463",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "60274233233683140",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "60570429235967031",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "60595505058591878",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "60757720130696864",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "소설·게임 동아리 창작 활동에서 캐릭터·세계관 설정을 관리합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "61003421037148090",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "company_research"
+      ],
+      "note": "뉴스 기사 URL을 넣으면 빠진 경제 통계와 배경 맥락을 채워줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "시사 면접 준비용으로 이 경제 기사 URL 빠진 통계 채워줘",
+        "이 뉴스 기사의 배경 맥락과 관련 경제 지표 분석해줘"
+      ]
+    },
+    {
+      "id": "61017694144608340",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "61021759201130658",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "61026142567577851",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "schedule_memo"
+      ],
+      "note": "단톡방 친구들과 가 본 곳·약속·중간지점을 기억하고 조율합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "61026361824819504",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "결혼·생일 등 경조사비 지출을 기록하고 적정 금액을 참고합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "61059290848344507",
+      "fit": 3,
+      "tags": [
+        "schedule_memo",
+        "study_academic"
+      ],
+      "note": "노션 페이지와 데이터베이스를 카톡에서 바로 검색·정리·작성합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "내 노션에서 이번 학기 팀플 회의록 페이지 찾아줘",
+        "노션 과제 할 일 DB에 마감일 정리해서 새 항목 추가해줘"
+      ]
+    },
+    {
+      "id": "61101225885612610",
+      "fit": 1,
+      "tags": [
+        "job_prep",
+        "schedule_memo"
+      ],
+      "note": "메시지 전송 전 차별·비하 등 민감한 표현이 있는지 점검합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "61364677623463129",
+      "fit": 2,
+      "tags": [
+        "finance_saving",
+        "leisure_culture"
+      ],
+      "note": "해외여행·직구 전 실시간 환율과 우대율별 실수령액을 비교합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "해외직구 전 오늘 달러 환율 살 만한 수준인지 봐줘",
+        "일본 여행용 엔화 50만원 환전 우대율별 수령액 비교해줘"
+      ]
+    },
+    {
+      "id": "61382147088366880",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "테니스·배드민턴 동아리 복식 대진표를 공정하게 짜줍니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "61428008577187165",
+      "fit": 2,
+      "tags": [
+        "job_prep",
+        "study_academic"
+      ],
+      "note": "교수님·선배·담당자에게 보낼 부탁·거절·사과 메시지를 다듬습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "교수님께 과제 기한 연장 부탁드리는 메일 정중하게 다듬어줘",
+        "조원에게 역할 분담 재요청하는 카톡 부드럽게 고쳐줘"
+      ]
+    },
+    {
+      "id": "61804602214891466",
+      "fit": 3,
+      "tags": [
+        "job_search"
+      ],
+      "note": "아르바이트 공고의 선입금·계정대여 등 사기 위험 신호를 판별합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "고수익 단기 알바 공고인데 계좌 요구하는 거 사기인지 봐줘",
+        "알바 지원하기 전에 꼭 확인할 사기 예방 체크리스트 알려줘"
+      ]
+    },
+    {
+      "id": "61862279766917348",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "근력 운동 세트를 기록하고 1RM 성장과 부상 위험을 예측합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 스쿼트 70kg 5회 4세트 한 거 운동 기록해줘",
+        "내 기록 기준으로 벤치프레스 80kg 언제 달성할지 예측해줘"
+      ]
+    },
+    {
+      "id": "62102347353997827",
+      "fit": 3,
+      "tags": [
+        "housing_living",
+        "job_search"
+      ],
+      "note": "전월세·근로계약서 사인 전 독소조항과 깡통전세 위험을 점검합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "원룸 월세 계약서 사진에 불리한 특약이나 독소조항 있는지 봐줘",
+        "알바 근로계약서 사인 전에 꼭 확인해야 할 항목 알려줘"
+      ]
+    },
+    {
+      "id": "62130978520351333",
+      "fit": 3,
+      "tags": [
+        "housing_living",
+        "youth_policy"
+      ],
+      "note": "LH·SH 공공임대주택 공고 검색과 내 조건 자격 매칭을 해줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "24살 무주택 대학생 조건에 맞는 LH 공공임대 찾아줘",
+        "이번 달 마감 임박한 서울·경기 행복주택 공고 알려줘"
+      ]
+    },
+    {
+      "id": "62388884054524972",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "인천공항 리무진버스·공항철도·셔틀 시간표와 요금을 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "신촌에서 인천공항 T1 가는 첫차 리무진버스 시간 알려줘",
+        "서울역에서 인천공항 가는 공항철도 직통열차 시간표 봐줘"
+      ]
+    },
+    {
+      "id": "62400399688123557",
+      "fit": 2,
+      "tags": [
+        "schedule_memo",
+        "health_wellness"
+      ],
+      "note": "공부·운동·미라클모닝 갓생 목표를 세우고 사진으로 인증·기록합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 학기 매일 영어 단어 30개 외우기 갓생 목표 세워줘",
+        "이번 주 내 공부·운동 인증 달성률 리포트 보여줘"
+      ]
+    },
+    {
+      "id": "62419110700565898",
+      "fit": 1,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "서울 실시간 대중교통 우회·통제 이슈를 경로 기준으로 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "62439846613927448",
+      "fit": 3,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "나이·지역·가구 조건으로 받을 수 있는 정부·지자체 지원을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 거주 25살 취준생이 신청 가능한 청년 지원금 찾아줘",
+        "지원금 중복 수급 여부랑 신청 필요 서류 체크리스트 줘"
+      ]
+    },
+    {
+      "id": "62452418624931496",
+      "fit": 2,
+      "tags": [
+        "language_study",
+        "study_academic"
+      ],
+      "note": "국립국어원 한국어기초사전·표준국어대사전 뜻과 용례를 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자소서에 쓸 '함양하다' 정확한 표준국어대사전 뜻과 예문 줘",
+        "과제 글쓰기에서 자주 헷갈리는 맞춤법 단어 용례 찾아줘"
+      ]
+    },
+    {
+      "id": "62518865652926895",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "62521743062911541",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "택배·지원금 사칭 스미싱 문자 속 위험 링크를 판별합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "62555006481517220",
+      "fit": 3,
+      "tags": [
+        "study_academic",
+        "finance_saving"
+      ],
+      "note": "새책·중고·근처 도서관 대출 여부를 비교해 가장 알뜰한 방법을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "전공 교재 새책·중고·근처 도서관 대출 중 뭐가 제일 싸?",
+        "다 읽은 토익 교재 중고로 팔면 시세 얼마쯤 받을지 봐줘"
+      ]
+    },
+    {
+      "id": "62572978575035261",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "finance_saving"
+      ],
+      "note": "친구들과 여행 갈 때 일정·예산·영수증 지출과 N빵 정산을 관리합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "친구 4명 부산 2박3일 여행방 만들고 예산 40만원 설정해줘",
+        "여행 중 쓴 밥값 영수증 등록하고 마지막에 N빵 정산해줘"
+      ]
+    },
+    {
+      "id": "62633957803478041",
+      "fit": 1,
+      "tags": [
+        "language_study"
+      ],
+      "note": "국립국어원 한국수어 단어와 수형·영상 자료를 검색합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "62694847244455062",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "지갑·에어팟 등 분실물을 경찰청 LOST112에서 찾고 신고 문구를 씁니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "어제 홍대 근처에서 잃어버린 검정 지갑 LOST112에서 찾아줘",
+        "분실물 센터에 보낼 정중한 문의 문구와 대처법 알려줘"
+      ]
+    },
+    {
+      "id": "62723014453677371",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "가상 자금으로 한국·미국 주식 모의투자를 연습합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "62727108937436486",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "포켓몬 TCG 카드 시세와 덱 구성을 검색합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "62765168915959352",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "62778683298991769",
+      "fit": 3,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "회식·MT·모임 비용을 차등·균등 N빵으로 깔끔하게 정산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "MT 뒤풀이 18만원 중 술 안 마신 2명 빼고 차등 정산해줘",
+        "친구 5명이 8만 3천원 1원 단위까지 깔끔하게 N빵 계산해줘"
+      ]
+    },
+    {
+      "id": "62780641116212937",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "자취방 상비약의 병용금기·중복성분·복용법을 신호등으로 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자취방 상비약 타이레놀이랑 이부프로펜 같이 먹어도 돼?",
+        "소화제 훼스탈 성분과 하루 최대 복용량 주의사항 알려줘"
+      ]
+    },
+    {
+      "id": "62797757789818719",
+      "fit": 3,
+      "tags": [
+        "job_prep",
+        "cert_exam",
+        "company_research"
+      ],
+      "note": "목표 직무의 NCS 역량·국가자격·국비훈련·참고 공채 로드맵을 짭니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "백엔드 개발자 취준생인데 필요 역량·자격증·국비교육 짜줘",
+        "경영학과 전공으로 갈 만한 직무와 관련 공채 정보 알려줘"
+      ]
+    },
+    {
+      "id": "62817412529049587",
+      "fit": 1,
+      "tags": [
+        "health_wellness",
+        "leisure_culture"
+      ],
+      "note": "오늘의 날씨·대기질 기반으로 러닝·산책 등 외출 안전도를 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "62826466399801448",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "이동시간 편차를 줄인 가장 공평한 중간 만남 장소를 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "신촌·건대·사당에서 출발하는데 제일 공평한 중간역 찾아줘",
+        "친구 4명 이동시간 차이 최소인 모임 장소 추천해줘"
+      ]
+    },
+    {
+      "id": "62849249209012411",
+      "fit": 1,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "국내 공항 실시간 항공편 출도착과 인천공항 혼잡도를 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "62862699968647462",
+      "fit": 3,
+      "tags": [
+        "language_study"
+      ],
+      "note": "아이엘츠 등 목표별 영어 단어를 추천받고 간격 반복으로 복습합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "토익·오픽 대비 비즈니스 필수 영단어 10개 추천해줘",
+        "내 단어장에서 오늘 복습해야 할 영어 단어 퀴즈 내줘"
+      ]
+    },
+    {
+      "id": "62867546453365168",
+      "fit": 1,
+      "tags": [
+        "schedule_memo",
+        "leisure_culture"
+      ],
+      "note": "커플의 가고 싶은 곳·기념일·데이트 아이디어를 저장하고 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "62903556470002141",
+      "fit": 3,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "말로 지출·수입을 기록하고 월 예산 초과 여부와 소비를 분석합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 점심 학식 6천원, 커피 4천원 지출로 기록해줘",
+        "이번 달 자취 식비 예산 30만원 중 얼마 남았는지 분석해줘"
+      ]
+    },
+    {
+      "id": "62932570454676137",
+      "fit": 2,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "프로젝트·학습 메모를 구조화해 저장하고 맥락에 맞게 꺼내 봅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 정한 면접 답변 핵심 키워드 프로젝트 메모로 저장해줘",
+        "내가 예전에 정리해둔 인턴 지원 팁 메모 다시 찾아줘"
+      ]
+    },
+    {
+      "id": "63083524743287596",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "가볍게 즐길 수 있는 BTS OX 서바이벌 퀴즈 게임입니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "63117265243001744",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "63117851497649142",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "63123769689953294",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "사회초년생·취업 후 연말정산 공제와 근로소득세를 모의 계산합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "63285832596903368",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "공학·전자 입문자가 아두이노 브레드보드 회로를 3D로 배웁니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "63294502831445567",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "진로·연애·인간관계 고민을 판단형(T) 또는 공감형(F)으로 상담합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "취업 준비가 길어져서 지치는데 F편으로 공감 대화 해줘",
+        "복수전공 할지 인턴 지원할지 T편으로 장단점 정리해줘"
+      ]
+    },
+    {
+      "id": "63583369853721039",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "63595977436617285",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "63660289375132561",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "연애운·금전운·고민을 재미로 보는 타로카드 리딩입니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "63777752850947070",
+      "fit": 3,
+      "tags": [
+        "finance_saving",
+        "schedule_memo"
+      ],
+      "note": "모임 일정 조율부터 회비 관리·차등 정산·환급까지 한 번에 처리합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "동아리 회비 걷어서 쓴 내역 정리하고 남은 돈 환급 계산해줘",
+        "이번 주 6명 모임 가능한 날짜 맞추고 1차·2차 정산해줘"
+      ]
+    },
+    {
+      "id": "63798597702966378",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "63852556408905023",
+      "fit": 1,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "복용 약 정보 조회와 건강 수치를 대화로 기록·요약합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "63887749513535054",
+      "fit": 3,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "출생연도·거주지·취업상태에 맞는 청년 정책을 맞춤 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "2002년생 서울 거주 대학생이 받을 청년 정책 검색해줘",
+        "졸업 유예 중인 취준생 조건으로 맞춤형 지원금 찾아줘"
+      ]
+    },
+    {
+      "id": "63888043857206951",
+      "fit": 1,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "청년 예비창업자를 위한 맞춤 창업 지원사업을 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "63901496151957229",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "전국 캠핑장 검색과 주말 날씨 기반 캠핑 적합도 점수를 봅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주말 친구들과 차 없이 갈 만한 가평 글램핑장 추천해줘",
+        "선택한 캠핑장 주말 날씨랑 캠핑 적합도 점수 확인해줘"
+      ]
+    },
+    {
+      "id": "64100351439069489",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "연애 성격 유형(LBTI) 테스트와 궁합을 재미로 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "64230211079693040",
+      "fit": 3,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "과제·발표 내용으로 플로우차트, 마인드맵 등 다이어그램을 그립니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "팀플 발표용 서비스 사용자 흐름 시퀀스 다이어그램 그려줘",
+        "전공 과제 개념 정리 마인드맵 다이어그램으로 변환해줘"
+      ]
+    },
+    {
+      "id": "64323170324243425",
+      "fit": 1,
+      "tags": [
+        "study_academic",
+        "language_study"
+      ],
+      "note": "조선·해양공학 전공생이 한영 전문 용어를 검색·번역할 때 씁니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "64344334639621207",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "익명으로 짧은 한 줄 생각을 남기고 다른 사람 글을 둘러봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "64367606177522845",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "64695973988854126",
+      "fit": 3,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "대학생 리포트 제출 전 맞춤법·인용 표기·표절 위험 신호를 점검합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "기말 레포트 제출 전에 맞춤법이랑 참고문헌 형식 점검해줘",
+        "작성한 과제 글자수 세고 표절 위험 문장 있는지 확인해줘"
+      ]
+    },
+    {
+      "id": "64708270077569494",
+      "fit": 1,
+      "tags": [
+        "food_cooking",
+        "schedule_memo"
+      ],
+      "note": "인턴·스터디 점심·회식 장소를 투표로 정하고 식당을 추천받습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "64724488977181259",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "단톡방 대화 파일을 분석해 친구별 부캐와 통계를 보여줍니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "64725234653129345",
+      "fit": 1,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "부모님 생신 등 음력·양력 날짜를 상호 변환해 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "64867911520545791",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "64942995560000895",
+      "fit": 3,
+      "tags": [
+        "finance_saving",
+        "housing_living"
+      ],
+      "note": "동네에서 생필품·식료품을 가장 싸게 파는 마트·편의점을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "신촌 자취방 근처에서 계란 한 판 제일 싸게 파는 곳 찾아줘",
+        "편의점·마트 중 컵라면이랑 생수 가장 저렴한 매장 비교해줘"
+      ]
+    },
+    {
+      "id": "64945803155795385",
+      "fit": 2,
+      "tags": [
+        "finance_saving",
+        "food_cooking"
+      ],
+      "note": "장보기 리스트의 전국 평균 소매가를 확인해 알뜰하게 장을 봅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "대파, 두부, 양파, 계란 자취 장보기 예상 예산 계산해줘",
+        "요즘 전국 평균 소매가 대비 값 내린 사기 좋은 채소 알려줘"
+      ]
+    },
+    {
+      "id": "65096243818328390",
+      "fit": 3,
+      "tags": [
+        "youth_policy"
+      ],
+      "note": "청년 월세·취업 지원 등 내 조건에 맞는 정부 혜택을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "부산에서 월세 자취 중인 23살 대학생 주거 지원금 찾아줘",
+        "신청 가능성 높은 청년 혜택 비교하고 관할 주민센터 알려줘"
+      ]
+    },
+    {
+      "id": "65114201835762189",
+      "fit": 2,
+      "tags": [
+        "schedule_memo",
+        "study_academic"
+      ],
+      "note": "유튜브·블로그·지도 링크를 저장하고 요약·검색해 지식으로 쌓습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "과제용으로 참고한 유튜브 강의랑 블로그 링크 저장·요약해줘",
+        "내가 전에 저장해둔 성수동 카공 카페 링크 다시 찾아줘"
+      ]
+    },
+    {
+      "id": "65213912559186511",
+      "fit": 2,
+      "tags": [
+        "health_wellness",
+        "food_cooking"
+      ],
+      "note": "다이어트·근성장 목표에 맞춰 식단 영양을 분석하고 피드백을 줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "체중 감량 목표로 오늘 먹은 제육덮밥 영양성분 분석해줘",
+        "단백질 부족하지 않게 저녁 식단 피드백이랑 추천해줘"
+      ]
+    },
+    {
+      "id": "65239258264302253",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "transit_map"
+      ],
+      "note": "교통약자·장애인 접근성이 검증된 무장애 여행 코스를 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "65256926706987769",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "캡스톤·사이드 프로젝트 웹사이트 출시 전 SEO·보안을 점검합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "65270127708402583",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "TRPG 동아리 세션의 NPC·단서·사건 기록을 관리합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "65313594211890193",
+      "fit": 3,
+      "tags": [
+        "health_wellness",
+        "youth_policy"
+      ],
+      "note": "마음이 지칠 때 이야기를 듣고 가까운 정신건강센터와 복지를 잇습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "취준 스트레스로 무기력한데 가까운 정신건강센터 찾아줘",
+        "대학생이 신청할 수 있는 심리 상담 복지제도 안내해줘"
+      ]
+    },
+    {
+      "id": "65358088357606900",
+      "fit": 2,
+      "tags": [
+        "transit_map",
+        "leisure_culture"
+      ],
+      "note": "데이트·모임 장소 후보들의 도보 동선과 방문 순서를 최적화합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "성수동 맛집·카페·소품샵 가장 덜 걷는 도보 동선 짜줘",
+        "홍대에서 4시 방탈출 예약 기준으로 앞뒤 코스 추천해줘"
+      ]
+    },
+    {
+      "id": "65415262039504635",
+      "fit": 1,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "카톡 초대장 링크의 날짜·장소를 읽어 캘린더에 등록합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "65443294678677425",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "수상한 문자·전화의 보이스피싱 위험도를 30초 만에 점검합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "65467858804603002",
+      "fit": 3,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "번아웃·우울 상태를 분석하고 상담센터와 마음건강바우처를 안내합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "요즘 번아웃 온 것 같은데 내 심리 상태 간단히 진단해줘",
+        "서울에서 청년 마음건강바우처로 상담받을 곳 찾아줘"
+      ]
+    },
+    {
+      "id": "65624259837360721",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "SNS 크리에이터 활동 시 채널 성과 조회와 숏폼 아이디어를 받습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "65700041846750247",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "health_wellness"
+      ],
+      "note": "건강·운동·심리 속설을 PubMed 등 실제 논문 근거로 검증합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "운동 전후 단백질 보충제 섭취가 효과 있는지 논문으로 확인해줘",
+        "카페인 섭취와 수면 질에 관한 실제 연구 결과 찾아줘"
+      ]
+    },
+    {
+      "id": "65784446372085268",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "여러 엑셀 파일에서 키워드 검색과 수치 이상치를 탐지합니다.",
+      "excluded_reason": "가상 샘플 데이터 전용 데모 서버"
+    },
+    {
+      "id": "65980729485492209",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "전국 파크골프장 위치와 무료·이용 정보를 검색합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "65990924525699120",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "증상 설명으로 예상 질환·진료과를 짚고 가까운 병원을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "어제부터 속이 울렁거리고 어지러운데 어느 진료과 가야 해?",
+        "내 증상 정리해서 근처 내과 위치와 초진 메모 만들어줘"
+      ]
+    },
+    {
+      "id": "66031247528362318",
+      "fit": 2,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "현재 위치 도보권에서 리뷰 기반 오늘 점심 메뉴를 추천받습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "왕십리역 근처에서 오늘 점심 혼밥하기 딱 좋은 메뉴 골라줘",
+        "신촌역 도보권에서 국물 요리 맛있는 점심 한 끼 추천해줘"
+      ]
+    },
+    {
+      "id": "66059416545329787",
+      "fit": 3,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "지금 문 연 주변 약국·병원·응급실과 이동시간을 빠르게 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 건대입구역 근처에 문 연 약국 제일 가까운 곳 알려줘",
+        "일요일 오후에 진료 보는 서울 마포구 병원 찾아줘"
+      ]
+    },
+    {
+      "id": "66083174911902536",
+      "fit": 3,
+      "tags": [
+        "study_academic",
+        "youth_policy"
+      ],
+      "note": "흩어진 대학 학사·장학금 공지와 마감 D-day를 대신 챙겨줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주 마감되는 교내 장학금과 학사 공지 D-day 정리해줘",
+        "최근 올라온 학과 공지사항 중 중요한 것만 요약해줘"
+      ]
+    },
+    {
+      "id": "66087734787245024",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "전월세 실거래가 비교와 계약 위험 신호·전입신고 절차를 점검합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "관악구 원룸 보증금 5천만원 시세 대비 적정한지 점검해줘",
+        "첫 자취 전입신고와 확정일자 받는 순서 체크리스트 줘"
+      ]
+    },
+    {
+      "id": "66110833603708188",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "실시간 혼잡도와 날씨를 반영해 지금 가기 좋은 서울 외출 코스를 짭니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 여의도 한강공원 덜 붐비는지 혼잡도랑 날씨 확인해줘",
+        "공강 시간 2시간 동안 성수 근처 가볼 만한 코스 짜줘"
+      ]
+    },
+    {
+      "id": "66143522033567150",
+      "fit": 2,
+      "tags": [
+        "cert_exam"
+      ],
+      "note": "전국 지자체 무료·저렴한 평생학습 강좌와 접수 일정을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "우리 동네 평생학습센터에서 들을 무료 어학·컴퓨터 강좌 찾아줘",
+        "평일 저녁에 열리는 저렴한 지자체 강좌 접수 일정 알려줘"
+      ]
+    },
+    {
+      "id": "66187405153076848",
+      "fit": 3,
+      "tags": [
+        "food_cooking",
+        "finance_saving"
+      ],
+      "note": "자취생 예산에 맞는 가성비 레시피 원가 계산과 냉장고 요리를 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "식비 5천원 예산으로 만들 수 있는 자취 가성비 요리 추천해줘",
+        "양파, 계란, 참치로 1인분 원가 계산해서 레시피 알려줘"
+      ]
+    },
+    {
+      "id": "66193750711404164",
+      "fit": 2,
+      "tags": [
+        "company_research",
+        "finance_saving"
+      ],
+      "note": "국내 상장 기업 시세·재무·수급 데이터를 조회해 기업·산업을 봅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "카카오 최근 주가 흐름과 외국인·기관 수급 동향 보여줘",
+        "국내 주요 IT 상장사 시가총액 순위와 재무제표 비교해줘"
+      ]
+    },
+    {
+      "id": "66370837896300869",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "판교·성수 등 일부 지역 네일·헤어·케어 매장 예약을 문의합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "66400934103681548",
+      "fit": 1,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "전기차 이용 시 충전 실패 가능성이 낮은 주변 충전소를 추천합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "66445876687604584",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "food_cooking"
+      ],
+      "note": "광고 리뷰를 거른 데이트 맛집·카페와 효율적인 동선을 짜줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "홍대입구역 근처 광고 리뷰 거른 데이트 맛집·카페 코스 짜줘",
+        "브레이크 타임 피해서 연남동 저녁 데이트 동선 계산해줘"
+      ]
+    },
+    {
+      "id": "66459319364815818",
+      "fit": 3,
+      "tags": [
+        "food_cooking",
+        "housing_living"
+      ],
+      "note": "자취방 냉장고 식재료 유통기한을 관리하고 임박 재료 요리를 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자취방 냉장고에 두부랑 대파 유통기한 등록하고 확인해줘",
+        "유통기한 임박한 식재료 먼저 써서 만들 저녁 메뉴 추천해줘"
+      ]
+    },
+    {
+      "id": "66740078021512572",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "감사·생일 등 마음을 전할 디지털 편지 웹페이지를 만들어 줍니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "66769925120790012",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "66792534759771763",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "현재 위치·예산·취향에 맞는 당일·주말 외출 코스를 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "주말에 2만원 예산으로 친구랑 서울에서 놀 만한 코스 추천해줘",
+        "비 오는 날 실내 위주로 갈 수 있는 외출 코스 3개 짜줘"
+      ]
+    },
+    {
+      "id": "66845430557773845",
+      "fit": 2,
+      "tags": [
+        "health_wellness",
+        "job_prep"
+      ],
+      "note": "갈등 관리·공감 등 사회적 지능(SQ)을 진단해 면접·대인관계에 씁니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "면접·팀플 대비 내 사회적 지능(SQ) 테스트 시작해줘",
+        "갈등 관리 역량을 기를 수 있는 30일 실천 플랜 알려줘"
+      ]
+    },
+    {
+      "id": "66862948915679461",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "증상별 자가관리 방법과 가야 할 진료과·응급실을 안내합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "발목을 삐끗했는데 병원 가기 전 집에서 할 응급처치 알려줘",
+        "두통과 미열이 있을 때 자가관리법과 갈 진료과 안내해줘"
+      ]
+    },
+    {
+      "id": "66931319271133604",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "66947404993204728",
+      "fit": 2,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "전월세·매매 계약 전후 확인 체크리스트와 일정을 정리합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "첫 원룸 월세 계약 전에 집주인에게 확인할 체크리스트 뽑아줘",
+        "잔금일이 다음 달 15일인데 입주 전후 할 일 날짜순 정리해줘"
+      ]
+    },
+    {
+      "id": "67129314415547466",
+      "fit": 1,
+      "tags": [
+        "transit_map",
+        "leisure_culture"
+      ],
+      "note": "이동약자의 관광지 접근성과 날씨·편의시설을 미리 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67135439802275022",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "수상한 문자·링크의 스미싱·보이스피싱 여부를 판별합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67157676466967890",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "출발지·도착지 간 대중교통 경로와 소요 비용을 빠르게 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "신촌역에서 강남역까지 지하철·버스 이동시간과 요금 알려줘",
+        "서울역에서 수원역까지 대중교통 제일 빠른 경로 찾아줘"
+      ]
+    },
+    {
+      "id": "67208784640022482",
+      "fit": 1,
+      "tags": [
+        "food_cooking",
+        "health_wellness"
+      ],
+      "note": "가공식품 원재료명의 첨가당·첨가물 성분을 쉽게 풀어 설명합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67231319670724755",
+      "fit": 3,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "오래 앉아 공부·코딩하는 학생의 거북목 진단과 스트레칭을 돕습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "하루 종일 노트북 보느라 목이 뻐근한데 거북목 진단해줘",
+        "도서관 책상에 앉아서 티 안 나게 할 목 스트레칭 알려줘"
+      ]
+    },
+    {
+      "id": "67259447382186436",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "지인 결혼식·장례식 적정 경조사비와 봉투 문구를 참고합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67283813927033604",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "경조사·용돈 등 상황별 적정 금액과 예절 가이드를 안내합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67404768007494950",
+      "fit": 2,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "헷갈리는 자취방 생활폐기물 분리배출 방법을 정확히 안내합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자취방에서 다 쓴 보조배터리랑 깨진 유리컵 어떻게 버려?",
+        "기름 묻은 피자박스는 종이로 재활용 배출해도 되는지 알려줘"
+      ]
+    },
+    {
+      "id": "67423562515946827",
+      "fit": 2,
+      "tags": [
+        "food_cooking",
+        "leisure_culture"
+      ],
+      "note": "모임·카공 카페와 맛집 후보를 비교표로 정리해 공유합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "신촌역 근처 밤늦게까지 하는 카공 카페 3곳 비교표 만들어줘",
+        "성수동 친구 모임 식당 후보 가격대랑 평점 한눈에 비교해줘"
+      ]
+    },
+    {
+      "id": "67446791615880722",
+      "fit": 3,
+      "tags": [
+        "finance_saving",
+        "job_search"
+      ],
+      "note": "신입 연봉·알바 시급의 세후 실수령액과 주휴수당·최저임금을 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "신입 연봉 3,600만원이면 4대보험 떼고 월 실수령액 얼마야?",
+        "시급 10,500원 주 20시간 알바 주휴수당 포함 급여 계산해줘"
+      ]
+    },
+    {
+      "id": "67472870699245212",
+      "fit": 1,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "야외 활동·알바 시 폭염·호우·한파 등 기상 안전 위험을 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67473183065841394",
+      "fit": 2,
+      "tags": [
+        "company_research",
+        "finance_saving"
+      ],
+      "note": "DART 기업 재무제표 비교와 실시간 환율·시세를 한 번에 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "삼성전자와 SK하이닉스 최근 재무비율 ROE·부채비율 비교해줘",
+        "면접 기업 분석용으로 LG에너지솔루션 최근 공시 요약해줘"
+      ]
+    },
+    {
+      "id": "67504924438634421",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "청약 가점 계산과 공공 분양 공고 조건을 미리 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67510098859204593",
+      "fit": 1,
+      "tags": [
+        "schedule_memo",
+        "leisure_culture"
+      ],
+      "note": "공휴일과 대체공휴일 연휴 일정을 계산합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67523531008712918",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "67606273943741444",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "67606502411674744",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "서울 핫플의 혼잡도를 피해 한적한 대체 공간을 추천받습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 성수동 카페거리 너무 붐비면 비슷한 한산한 동네 추천해줘",
+        "주말 오후에 사람 적고 분위기 좋은 서울 공간 찾아줘"
+      ]
+    },
+    {
+      "id": "67607147243971774",
+      "fit": 1,
+      "tags": [
+        "transit_map",
+        "finance_saving"
+      ],
+      "note": "전기차 충전 사업자·카드별 요금을 비교해 최저가로 충전합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67628396829549931",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "애니메이션 장면 검색과 이번 분기 신작·방영 일정을 봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67634520786019826",
+      "fit": 3,
+      "tags": [
+        "schedule_memo",
+        "study_academic"
+      ],
+      "note": "대학 팀플 회의시간 조율·역할분배·투표·할 일을 카톡으로 돌립니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "전공 조별과제 팀플방 만들고 회의 시간 투표 폼 올려줘",
+        "조원들 역할 선호 모아서 분배안이랑 이번 주 로드맵 짜줘"
+      ]
+    },
+    {
+      "id": "67645706374031019",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "finance_saving"
+      ],
+      "note": "해외여행·교환학생 출국 전 일정에 맞는 합리적인 eSIM을 추천받습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "방학에 일본 5박6일 배낭여행 가는데 가성비 eSIM 추천해줘",
+        "유럽 교환학생 초반 일주일 쓸 데이터 무제한 이심 찾아줘"
+      ]
+    },
+    {
+      "id": "67652526291363702",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "company_research"
+      ],
+      "note": "한국은행 통계로 물가·금리·환율 등 체감 경제 지표를 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "요즘 물가가 역대급인지 한국은행 최근 10년 통계로 확인해줘",
+        "올해 최저임금 인상률이 실제 물가상승률 따라가는지 분석해줘"
+      ]
+    },
+    {
+      "id": "67661730628577259",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "긴급 상황에서 가까운 응급실·심야 약국과 신고 요령을 안내합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "밤늦게 귀가 중인데 주변 안전비상벨이랑 편의시설 위치 찾아줘",
+        "새벽에 갑자기 열날 때 갈 수 있는 근처 응급실과 약국 알려줘"
+      ]
+    },
+    {
+      "id": "67742531374360759",
+      "fit": 1,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "복약 알림과 병원 진료 일정·건강 기록을 대화로 정리합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67769966891444594",
+      "fit": 2,
+      "tags": [
+        "finance_saving",
+        "food_cooking"
+      ],
+      "note": "장보기 품목의 소매 실가격 비교와 제철 저렴한 식재료를 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "마트에서 양파 한 망 4천원인데 전국 평균가 대비 싼 건지 봐줘",
+        "이번 달 값 내린 제철 식재료로 만원 이하 자취 식단 짜줘"
+      ]
+    },
+    {
+      "id": "67786682249849220",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "KBO 야구 직관 경기 일정·날씨·구장 정보를 한눈에 확인합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67813350846835427",
+      "fit": 3,
+      "tags": [
+        "finance_saving",
+        "transit_map"
+      ],
+      "note": "통학·통근 패턴에 맞는 K-패스·기후동행카드 등 최저가 교통패스를 비교합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "주 5회 경기-서울 통학하는데 K-패스랑 기후동행카드 뭐가 이득?",
+        "월 교통비 9만원 나오는 대학생에게 가장 싼 교통패스 계산해줘"
+      ]
+    },
+    {
+      "id": "67819699458616164",
+      "fit": 3,
+      "tags": [
+        "housing_living",
+        "youth_policy"
+      ],
+      "note": "청년 행복주택·공공임대 공고를 조건과 예산에 맞게 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울에서 보증금 3천 이하로 신청할 청년 공공임대 공고 찾아줘",
+        "지금 접수 중인 대학생·청년 행복주택 모집 안내해줘"
+      ]
+    },
+    {
+      "id": "67820257296853889",
+      "fit": 2,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "개인 메모·일정을 저장하고 웹 링크 내용을 실시간 분석·분류합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "다음 주 화요일 오후 3시 취업 특강 일정 메모에 저장해줘",
+        "이번 주 저장한 채용 공고 링크와 개인 메모 목록 보여줘"
+      ]
+    },
+    {
+      "id": "67841659894836351",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "연애·썸 대화 분석과 답장 코칭, 기념일 관리를 돕습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67867160524959217",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "67876276257500681",
+      "fit": 1,
+      "tags": [
+        "health_wellness",
+        "leisure_culture"
+      ],
+      "note": "술자리 후 운전 가능 예상 시각과 혈중알코올농도를 계산합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67878319198121646",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "health_wellness"
+      ],
+      "note": "공강·주말 시간에 맞춰 취향별 도보 산책 코스를 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "공강 시간 40분 동안 학교 근처 카페거리 산책 코스 추천해줘",
+        "저녁 먹고 안암에서 성북천 따라 1시간 걸을 산책로 짜줘"
+      ]
+    },
+    {
+      "id": "67879337084399454",
+      "fit": 1,
+      "tags": [
+        "job_search",
+        "finance_saving"
+      ],
+      "note": "장기 알바·첫 직장 퇴사 시 퇴직금과 실업급여를 계산합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67879777528262585",
+      "fit": 1,
+      "tags": [
+        "schedule_memo",
+        "leisure_culture"
+      ],
+      "note": "공휴일·연휴 배치를 계산해 긴 휴가 일정을 짭니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67881931571802078",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "job_prep"
+      ],
+      "note": "캠퍼스룩·면접·발표 등 상황과 계절에 맞는 코디를 추천받습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67882315983958069",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "친구와의 내기·약속을 재미로 기록하고 나중에 소환합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67889314226319654",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "67899342656189001",
+      "fit": 2,
+      "tags": [
+        "transit_map",
+        "leisure_culture"
+      ],
+      "note": "출발역 기준 기차로 갈 수 있는 국내 여행 목적지를 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울역에서 기차로 2시간 안에 다녀올 당일치기 여행지 찾아줘",
+        "청량리역 출발 KTX 없이 갈 수 있는 국내 기차 여행 추천해줘"
+      ]
+    },
+    {
+      "id": "67902429890425505",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "67913731014734632",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "제주 여행 코스와 숨은 명소·실시간 버스 정보를 안내합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "대학생 뚜벅이 2박3일 제주 여행 버스 동선으로 코스 짜줘",
+        "비 오는 날 제주에서 가기 좋은 실내 명소랑 카페 알려줘"
+      ]
+    },
+    {
+      "id": "67923021884633972",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "여수 여행 시 MBTI·날씨를 반영한 하루 일정을 추천합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67938104153027475",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "67950615342429383",
+      "fit": 1,
+      "tags": [
+        "transit_map",
+        "food_cooking"
+      ],
+      "note": "휠체어 접근성이 좋은 카페와 식당 후기·편의시설을 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67951288175900015",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "AI 에이전트와 함께 즐기는 멀티플레이 생존·문명 게임입니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67967614487442999",
+      "fit": 1,
+      "tags": [
+        "food_cooking",
+        "health_wellness"
+      ],
+      "note": "가공식품의 알레르기 유발 성분을 확인하고 대체품을 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "67968682055251545",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "health_wellness"
+      ],
+      "note": "주말 등산 코스 추천과 날씨·하산 안전 시각을 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주말 서울 근교 초보자도 오르기 쉬운 등산 코스 추천해줘",
+        "관악산 오전 9시 출발 시 날씨랑 안전 하산 시각 계산해줘"
+      ]
+    },
+    {
+      "id": "67976791221942037",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "67982701658978153",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "67985719678810073",
+      "fit": 2,
+      "tags": [
+        "job_prep"
+      ],
+      "note": "인턴·신입이 상사·동료 메시지 행간을 읽고 답장 초안을 받습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "인턴 사수한테 보낸 카톡 답장이 짧게 왔는데 눈치 신호 분석해줘",
+        "팀장님께 휴가 일정 조율 요청할 때 쓸 부드러운 답장 3안 줘"
+      ]
+    },
+    {
+      "id": "68003269640796674",
+      "fit": 3,
+      "tags": [
+        "job_search",
+        "job_prep",
+        "company_research"
+      ],
+      "note": "공공기관 채용공고·NCS 직무분석·면접 준비를 한 번에 지원합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "전산직으로 지원할 만한 공기업·공공기관 채용 공고 찾아줘",
+        "목표 공기업의 최근 주요 사업과 면접 대비 예상 포인트 정리해줘"
+      ]
+    },
+    {
+      "id": "68021281026554750",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "연인 간 무뚝뚝한 메시지를 다정한 말투로 바꿔 줍니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "68030367487048681",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "company_research"
+      ],
+      "note": "코스피·코스닥 종목 퀴즈로 상장 기업 지식을 재미있게 익힙니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "68092155175976068",
+      "fit": 3,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "집에 있는 재료로 초보도 따라 할 수 있는 요리와 주간 식단을 짭니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "요리 초보인데 김치랑 두부만으로 만들 찌개 레시피 알려줘",
+        "자취생 일주일 아침·저녁 식단과 장볼 재료 리스트 짜줘"
+      ]
+    },
+    {
+      "id": "68125668663180526",
+      "fit": 2,
+      "tags": [
+        "health_wellness",
+        "food_cooking"
+      ],
+      "note": "식품 알레르기 성분과 영양제 식약처 인증 여부를 바로 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "견과류 알레르기 있는데 이 에너지바 먹어도 되는지 확인해줘",
+        "눈 건강 영양제 제품이 식약처 기능성 인정받았는지 검증해줘"
+      ]
+    },
+    {
+      "id": "68142553224002861",
+      "fit": 3,
+      "tags": [
+        "youth_policy",
+        "housing_living"
+      ],
+      "note": "청년 일자리·주거 정책 검색과 전월세 대출 한도·매물을 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 관악구 미혼 청년이 받을 일자리·주거 지원 정책 찾아줘",
+        "연봉 3천 이하 청년 전월세보증금대출 한도랑 매물 추천해줘"
+      ]
+    },
+    {
+      "id": "68154302467751352",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "서울 전세 계약 전 깡통전세 위험, 보증보험, 특약 문구를 점검합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 신축 빌라 전세 1억5천인데 깡통전세 위험 진단해줘",
+        "전세 계약서 작성 시 보증금 지키기 위해 꼭 넣을 특약 알려줘"
+      ]
+    },
+    {
+      "id": "68174837830467452",
+      "fit": 3,
+      "tags": [
+        "language_study",
+        "cert_exam"
+      ],
+      "note": "수준에 맞는 토익 어휘·문법·리스닝 문제를 매일 풀고 복습합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 토익 파트5 문법 연습 문제 하나 내주고 채점해줘",
+        "토익 필수 어휘 복습하고 내 최근 학습 진도 현황 보여줘"
+      ]
+    },
+    {
+      "id": "68175968870678441",
+      "fit": 2,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "나챗방 기록을 정리해 할 일 브리핑과 만다라트 목표 계획을 돕습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "내일 오전 10시 도서관 스터디 있다고 나챗방 기억에 저장해줘",
+        "이번 주 미완료 할 일 브리핑하고 취준 목표 만다라트 짜줘"
+      ]
+    },
+    {
+      "id": "68183801896976438",
+      "fit": 3,
+      "tags": [
+        "finance_saving",
+        "housing_living"
+      ],
+      "note": "자취 전기요금 누진제, 구독료, 멤버십 본전을 원 단위로 점검합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "OTT랑 음원 등 매달 나가는 구독료 1년 총액 점검해줘",
+        "자취방 에어컨 하루 6시간 켜면 누진세 포함 전기요금 얼마야?"
+      ]
+    },
+    {
+      "id": "68191351396712521",
+      "fit": 1,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "친구 연락 리듬과 경조사 일정을 관리하고 안부 문구를 추천합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "68197802118824125",
+      "fit": 2,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "단톡방 약속 날짜 후보를 모아 가장 많은 친구가 되는 날을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "친구 5명 다음 주 중 가장 많이 되는 저녁 모임 날짜 정해줘",
+        "동아리 회식 날짜 후보 투표 올리고 현재 추천 순위 보여줘"
+      ]
+    },
+    {
+      "id": "68202603892261174",
+      "fit": 2,
+      "tags": [
+        "finance_saving",
+        "food_cooking"
+      ],
+      "note": "자취 장보기 품목의 가격 흐름을 보고 지금 살지 판단해 줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울에서 오늘 대파·계란·두부 장보기 괜찮은 가격인지 봐줘",
+        "이번 주 가격 흐름상 싸게 살 수 있는 자취 식재료 5개 추천해줘"
+      ]
+    },
+    {
+      "id": "68217400583078436",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68220680499446455",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68225163635802841",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "단톡방 친구들과 사진으로 사물을 등록해 도감을 채우는 게임입니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "68257690501072057",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "전월세 계약 전 실거래가 대비 조건을 비교하고 체크리스트를 만듭니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "마포구 오피스텔 보증금 1천 월세 70 조건 시세 적정한지 봐줘",
+        "원룸 계약 전에 집주인·중개사에게 물어볼 확인 질문 정리해줘"
+      ]
+    },
+    {
+      "id": "68324027634107940",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68327746262091424",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68469264448833673",
+      "fit": 3,
+      "tags": [
+        "food_cooking",
+        "finance_saving"
+      ],
+      "note": "남는 식재료를 최소화하는 1인 가구 한 끼 식단과 장보기를 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "냉장고에 남은 돼지고기와 양파로 재료 남김없는 한 끼 식단 짜줘",
+        "된장찌개 해먹으려는데 1인 가구용 최소 장보기 재료 골라줘"
+      ]
+    },
+    {
+      "id": "68495383701047518",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68572800285231782",
+      "fit": 2,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "핫딜 상품의 단위가격과 1년 가격 분포로 진짜 특가인지 판정합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자취용 멀티탭·생수 핫딜 가격 히스토리 보고 지금 살만한지 봐줘",
+        "노트북 거치대 키워드 등록해두고 최근 뜬 특가 상품 찾아줘"
+      ]
+    },
+    {
+      "id": "68593253502503739",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68619523468643298",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "수도권 광역버스 통학·통근 시 앉아 갈 수 있는 앞 정류장을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "출근 시간 판교행 광역버스 앉아 가려면 몇 정거장 뒤로 걸어갈까?",
+        "강남역 가는 광역버스 지금 정류장별 잔여 좌석 예측해줘"
+      ]
+    },
+    {
+      "id": "68630941869886525",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "transit_map"
+      ],
+      "note": "약속 가는 길에 들러 살 수 있는 선물과 매장을 동선에 맞춰 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "68787876917235243",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68797007287897681",
+      "fit": 3,
+      "tags": [
+        "job_prep",
+        "study_academic"
+      ],
+      "note": "교수님·상사·담당자에게 보낼 카톡 메시지의 말투와 예절을 교정합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "교수님께 출석 인정 문의드리는 카톡 메시지 예절 점검해줘",
+        "합격 축하 인사나 병문안 등 상황에 맞는 정중한 문구 추천해줘"
+      ]
+    },
+    {
+      "id": "68856907967844032",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "집주인의 월세 5% 초과 인상·갱신 거절의 적법성과 대응을 안내합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "집주인이 재계약 때 월세 8% 올려달라는데 법적으로 맞는 요구야?",
+        "전세 만기 갱신 거절당했을 때 세입자 대응 문구 초안 써줘"
+      ]
+    },
+    {
+      "id": "68942348511432935",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68955893575799307",
+      "fit": 2,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "생필품·가전 구매 전 소비자원 비교시험 순위와 리콜을 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자취용 무선청소기·드라이기 소비자원 비교시험 순위 알려줘",
+        "가성비 좋은 프라이팬 공공 시험 리포트와 리콜 여부 확인해줘"
+      ]
+    },
+    {
+      "id": "68959163350340231",
+      "fit": 2,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "주변 도서관 대출 가능 여부와 독서 방문 일정을 한 번에 짭니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "우리 동네 공공도서관 위치 찾고 빌리려는 책 소장 여부 봐줘",
+        "도서관 가장 덜 붐비는 방문 시간대와 이어서 읽을 책 추천해줘"
+      ]
+    },
+    {
+      "id": "68967965617378056",
+      "fit": 1,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "떨어져 사는 부모님께 보낼 날씨·건강 안부 소재를 챙겨줍니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "68983398445700250",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "68985525821854948",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "study_academic"
+      ],
+      "note": "국내 문화유산 해설과 주변 여행 코스를 찾아봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "69065875495409130",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "69087752657917448",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "69099926033880669",
+      "fit": 3,
+      "tags": [
+        "job_search",
+        "finance_saving"
+      ],
+      "note": "알바 근무시간·주휴수당·야간수당을 자동 계산하고 근로기준법을 봅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 달 카페 알바 근무시간 기록하고 주휴수당 포함 급여 계산해줘",
+        "야간 알바 22시 이후 근무 시 가산수당 근로기준법 기준 알려줘"
+      ]
+    },
+    {
+      "id": "69102701480334976",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "서울·경기 실시간 버스·지하철 정보로 최적 환승 경로를 안내합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 신촌역에서 판교역까지 버스·지하철 최적 환승 경로 알려줘",
+        "경기버스 정류장 실시간 도착 시간과 지하철 위치 확인해줘"
+      ]
+    },
+    {
+      "id": "69211774905309024",
+      "fit": 2,
+      "tags": [
+        "housing_living",
+        "youth_policy"
+      ],
+      "note": "LH 임대주택 자격 판정과 청약 공고를 조건에 맞게 분석합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "인천 거주 25살 대학생 조건으로 LH 임대주택 자격 판정해줘",
+        "분양·임대 공고문 PDF 핵심 자격요건과 경쟁률 요약해줘"
+      ]
+    },
+    {
+      "id": "69240434374825914",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "69368466901130165",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "게임 개발 전공·동아리가 Godot 프로젝트 구조를 점검할 때 씁니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "69405029089500387",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "휴대폰 보험 가입과 무가입 중 어떤 쪽이 유리한지 손익분기를 계산합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "69442513550794476",
+      "fit": 3,
+      "tags": [
+        "cert_exam",
+        "study_academic"
+      ],
+      "note": "AI·디자인 등 국내 대학생 공모전 공고와 마감 임박 일정을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 달 마감하는 대학생 AI·데이터 분석 공모전 찾아줘",
+        "기획·디자인 분야 공모전 중 상금 높은 공고 상세 정보 알려줘"
+      ]
+    },
+    {
+      "id": "69449666160320267",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "69628021102960817",
+      "fit": 1,
+      "tags": [
+        "leisure_culture",
+        "language_study"
+      ],
+      "note": "표준어·IT 용어 등으로 즐길 수 있는 한국어 끝말잇기 게임입니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "69629948389843183",
+      "fit": 2,
+      "tags": [
+        "company_research"
+      ],
+      "note": "관심 기업의 최근 DART 공시와 주요 이벤트를 빠르게 브리핑합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지원하려는 기업 최근 한 달 DART 주요 공시 브리핑해줘",
+        "카카오 최근 수주계약이나 유상증자 같은 주요사항 공시 있어?"
+      ]
+    },
+    {
+      "id": "69655500014313990",
+      "fit": 2,
+      "tags": [
+        "transit_map",
+        "finance_saving"
+      ],
+      "note": "심야 귀가 시 친구와 택시 합승 경로 및 공정한 요금 정산을 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "새벽 1시 강남역에서 나는 사당, 친구는 잠실 가는데 택시 합승 계산해줘",
+        "서로 다른 역에서 출발해 같은 곳 갈 때 반반 택시 요금 정산해줘"
+      ]
+    },
+    {
+      "id": "69658582253134427",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "원룸·빌라·오피스텔 전세사기 위험, HUG 보증보험, 등기부를 점검합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "강서구 화곡동 빌라 전세 1억8천인데 보증보험 가입될지 진단해줘",
+        "등기부 갑구·을구 텍스트 붙여넣을 테니 근저당 위험 분석해줘"
+      ]
+    },
+    {
+      "id": "69666838048498397",
+      "fit": 2,
+      "tags": [
+        "transit_map",
+        "leisure_culture"
+      ],
+      "note": "해외여행 출국 시 인천공항 항공편·출국장 혼잡도·주차 정보를 봅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "내일 오전 해외 출국인데 인천공항 출국장 혼잡도 언제가 한가해?",
+        "비행기 편명 기준으로 탑승구 위치랑 출국 출발 플랜 짜줘"
+      ]
+    },
+    {
+      "id": "69699585852925336",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "타지 자취 중 부모님께 부담 없이 보낼 안부 문구를 제안합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "69711761548338731",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "국토부 실거래가와 근저당을 반영해 깡통전세 위험을 진단합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "관악구 오피스텔 전세 들어가려는데 깡통전세 위험 등급 확인해줘",
+        "전세 계약 전 실거래가 대비 보증금 안전 가이드 알려줘"
+      ]
+    },
+    {
+      "id": "69759093706942315",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "69759200795912073",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "전월세 가계약부터 계약 연장·보증금 반환까지 일정과 서류를 챙깁니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "원룸 가계약금 보내기 전에 계약서 위험 조항과 필수 서류 검토해줘",
+        "임대차 계약 만기 3개월 전인데 갱신 통보 기한과 알림 일정 짜줘"
+      ]
+    },
+    {
+      "id": "69773678602184773",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "복용 약들의 병용금기와 중복 성분을 식약처 DUR 기준으로 점검합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "두통약이랑 항히스타민제 같이 먹어도 중복 성분 없는지 봐줘",
+        "처방받은 약 이름 넣을 테니 복용 시 주의사항과 부작용 알려줘"
+      ]
+    },
+    {
+      "id": "69805177598732651",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "69826130147896071",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "내 주변 응급실·심야 약국·진료과목별 병원과 기상특보를 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 내 위치에서 가장 가까운 심야 약국과 응급실 찾아줘",
+        "폭염특보 뜬 날 야외 활동 중 쉴 수 있는 근처 무더위쉼터 알려줘"
+      ]
+    },
+    {
+      "id": "69861793056517163",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "69968028980309260",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "지하철 이동시간 편차가 가장 적은 공평한 중간 만남 역을 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "수원·일산·강남에서 출발하는 3명 지하철 가장 공평한 중간역 찾아줘",
+        "서울역·용산역·신도림역 중 우리 모임 이동시간 편차 제일 적은 곳은?"
+      ]
+    },
+    {
+      "id": "69990492414242178",
+      "fit": 1,
+      "tags": [
+        "study_academic",
+        "schedule_memo"
+      ],
+      "note": "대학 축제·학생회 행사 준비 시 필요한 안전조치와 체크리스트를 짭니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "69994936543571415",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "70015590340849218",
+      "fit": 2,
+      "tags": [
+        "leisure_culture",
+        "study_academic"
+      ],
+      "note": "공공 회의실·무료 풋살장·공구 대여 등 공유누리 자원을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주말 친구들과 풋살할 무료 공공 체육시설 구장 찾아줘",
+        "동아리 회의할 무료 공공 회의실이나 캠핑용품 대여처 검색해줘"
+      ]
+    },
+    {
+      "id": "70038607628431255",
+      "fit": 2,
+      "tags": [
+        "language_study"
+      ],
+      "note": "외국어 메시지를 자동 번역하고 답장을 교정·번역해 줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "외국인 팀원에게 받은 영어 메시지 번역하고 내 답장 교정·번역해줘",
+        "해외 직구·여행 중 받은 일본어 안내 캡처 대화 순서대로 번역해줘"
+      ]
+    },
+    {
+      "id": "70059309899280365",
+      "fit": 3,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "전월세 위험 진단, 집주인 수선 책임 판정, 임대차 분쟁 절차를 안내합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "자취방 보일러가 고장났는데 집주인이 안 고쳐줄 때 책임 누구야?",
+        "전세 재계약 시 집주인의 월세 인상 요구가 법적 한도 넘었는지 봐줘"
+      ]
+    },
+    {
+      "id": "70062493652840555",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "leisure_culture"
+      ],
+      "note": "가까운 서울 공공도서관 종이책·전자책 대출 가능 여부를 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "사당역 근처 도서관에서 지금 바로 빌릴 수 있는 베스트셀러 찾아줘",
+        "서울시 전자도서관에서 바로 대출 가능한 전자책 있는지 확인해줘"
+      ]
+    },
+    {
+      "id": "70077333624680641",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "패키지 여행 일정표를 일차별·준비물 요약 카드로 정리합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "70093608853795361",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "70099368270721624",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "청약홈 분양 공고의 자격·가점·경쟁률을 분석합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "70105453513765624",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "운동 입문·정체기·부상 시 맞춤 대체 운동과 회복 루틴을 코칭합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "스쿼트 할 때 무릎이 시큰거리는데 부담 적은 하체 대체 운동 알려줘",
+        "주 3회 40분 헬스 초보자용 전신 운동 루틴이랑 회복법 짜줘"
+      ]
+    },
+    {
+      "id": "70124084217869559",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "70130254588507566",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "단톡방에서 가볍게 즐길 수 있는 미니 게임입니다.",
+      "excluded_reason": "저속한 표현(똥폭탄) 기반 유희 게임"
+    },
+    {
+      "id": "70132716997277135",
+      "fit": 2,
+      "tags": [
+        "food_cooking"
+      ],
+      "note": "위치·날씨·취향을 반영해 점심 메뉴를 추천하고 이상형 월드컵을 합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "비 오는 날 점심 뭐 먹을지 8강 점심 메뉴 이상형 월드컵 시작해줘",
+        "오늘 날씨랑 내 취향 맞춰서 학교 근처 점심 메뉴 추천해줘"
+      ]
+    },
+    {
+      "id": "70137955125130772",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "70143466889377378",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "롤(LoL) 소환사 플레이스타일 분석과 가상 대결을 즐깁니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "70144816930977418",
+      "fit": 1,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "카톡 대화 내역을 분석해 지인과의 관계 온도와 답장 톤을 조언합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "70148810931795658",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "생년월일시 기반 자미두수로 오늘의 운세와 진로 운을 재미로 봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "70149777836308388",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "친구·연인 간 애매한 다툼을 양측 입장으로 공정하게 정리합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "70154623020791772",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "70166084535285998",
+      "fit": 2,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "원하는 조건의 공공임대·전월세 매물이 뜨면 알림 조건으로 관리합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 원룸·오피스텔 전세 1억5천 이하 매물 알림 조건 등록해줘",
+        "내가 등록해둔 공공임대·부동산 알림 목록 확인하고 수정해줘"
+      ]
+    },
+    {
+      "id": "70170039692654942",
+      "fit": 1,
+      "tags": [
+        "finance_saving"
+      ],
+      "note": "비트코인·이더리움의 시간별 차트 지표와 시장 분위기를 봅니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "70174269442718244",
+      "fit": 2,
+      "tags": [
+        "job_prep",
+        "schedule_memo"
+      ],
+      "note": "보낼 카톡 메시지의 말투 위험도를 점검하고 답장 후보를 추천합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "교수님·선배에게 보낼 카톡 말투가 너무 딱딱하지 않은지 점검해줘",
+        "면접 일정 변경 요청에 대한 부드럽고 명확한 답장 후보 3개 줘"
+      ]
+    },
+    {
+      "id": "70175675427945083",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "증상 응급도 판단, 실시간 응급실·약국 조회, 괴롭힘 증거 기록을 돕습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "갑자기 가슴이 답답한데 응급도 수준 판단하고 119 신고 요령 알려줘",
+        "직장·알바 중 부당한 괴롭힘 당했을 때 공식 상담 채널과 기록 도와줘"
+      ]
+    },
+    {
+      "id": "70231802152844533",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "자취방 물건 보관 위치를 기록하고 필요할 때 바로 찾습니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "70232716901186847",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "만남 장소 주변 식당·카페로 데이트 코스를 미리 시뮬레이션합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "성수동에서 상대방 취향에 맞춘 데이트 코스 미리 시뮬레이션해줘",
+        "데이트 중간 돌발 상황에 맞춰 다음 갈 만한 주변 장소 골라줘"
+      ]
+    },
+    {
+      "id": "70304732853403178",
+      "fit": 1,
+      "tags": [
+        "schedule_memo",
+        "leisure_culture"
+      ],
+      "note": "기념일·커플 100일 계산과 예산별 선물·축하 메시지를 추천합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "70305529448201862",
+      "fit": 3,
+      "tags": [
+        "job_prep",
+        "study_academic"
+      ],
+      "note": "자소서·레포트의 공백 포함/제외 글자수와 바이트를 정확히 계산합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "작성한 자소서 문항이 공백 포함 700자 제한 넘는지 정확히 세어줘",
+        "레포트 분량이 1,200자 초과했는데 몇 자 줄여야 할지 계산해줘"
+      ]
+    },
+    {
+      "id": "70339892114194300",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "70385987578069144",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "70412751616442986",
+      "fit": 2,
+      "tags": [
+        "finance_saving",
+        "housing_living"
+      ],
+      "note": "헬스장 폐업·쇼핑몰 환불 거부 시 법적 환불 권리와 요구서를 줍니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "등록한 헬스장이 갑자기 폐업했는데 남은 이용권 환불받을 수 있어?",
+        "쇼핑몰에서 단순 변심 환불 거부할 때 보낼 요구서 초안 만들어줘"
+      ]
+    },
+    {
+      "id": "70489948700116380",
+      "fit": 2,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "대화만으로 헬스 운동과 식단을 기록하고 분할 루틴을 추천받습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 벤치프레스 60kg 8회 3세트 한 거 기록하고 추세 보여줘",
+        "근성장 목표인데 점심으로 닭가슴살 샐러드 먹은 식단 평가해줘"
+      ]
+    },
+    {
+      "id": "70513525436548861",
+      "fit": 3,
+      "tags": [
+        "housing_living",
+        "youth_policy"
+      ],
+      "note": "청년 주거지원 정책, 전월세 시세 비교, 이사 D-day 일정을 챙깁니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "서울 관악구 원룸 월세 시세 비교하고 청년 주거지원 정책 찾아줘",
+        "다음 달 20일 자취방 이사 예정인데 D-day 체크리스트 만들어줘"
+      ]
+    },
+    {
+      "id": "70792445763357043",
+      "fit": 2,
+      "tags": [
+        "transit_map"
+      ],
+      "note": "전국 버스·지하철·기차·고속버스 통합 대중교통 경로를 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "신촌에서 대전 복합터미널까지 기차·고속버스 통합 경로 알려줘",
+        "강남역 2호선 막차 시간과 야간 대중교통 환승 방법 조회해줘"
+      ]
+    },
+    {
+      "id": "74030372169551108",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "74427792120450531",
+      "fit": 1,
+      "tags": [
+        "study_academic"
+      ],
+      "note": "인문·역사 전공자가 국내외 15개 역사 아카이브 사료를 검색합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "76119135595106511",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "food_cooking"
+      ],
+      "note": "강원대 춘천캠퍼스 학사일정·학식·공지·순환버스를 조회합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "강원대 이번 학기 시험 기간과 백록관 오늘 학식 메뉴 알려줘",
+        "남춘천역에서 강원대 가는 시내버스랑 교내 순환버스 도착 시간 봐줘"
+      ]
+    },
+    {
+      "id": "76574192606221041",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "80563799387642619",
+      "fit": 1,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "자취방 반려식물 관리법과 물주기 일정을 챙겨줍니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "85445697364665104",
+      "fit": 1,
+      "tags": [
+        "finance_saving",
+        "food_cooking"
+      ],
+      "note": "마트 생수·두부·참치캔 등 생필품의 원산지·영양정보를 비교합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "87164952414103288",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "91463558247852849",
+      "fit": 2,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "대학로 연극·뮤지컬·전시를 예산·시간대별로 찾고 좌석을 확인합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "오늘 저녁 대학로에서 3만원 이하로 볼 수 있는 연극 추천해줘",
+        "이번 주말 친구 둘이 볼 뮤지컬 잔여 좌석 있는지 확인해줘"
+      ]
+    },
+    {
+      "id": "97476220677107249",
+      "fit": 1,
+      "tags": [
+        "leisure_culture"
+      ],
+      "note": "전국 공공 테니스 코트 위치와 예약 개방 여부를 조회합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "97687636910648946",
+      "fit": 2,
+      "tags": [
+        "job_search"
+      ],
+      "note": "백화점·면세점·명품 브랜드 매장 판매직·아르바이트 채용을 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "백화점·면세점 명품 매장 판매직·알바 채용 공고 지역별로 찾아줘",
+        "럭셔리 리테일 매장직 경력별 평균 연봉 수준 벤치마크 알려줘"
+      ]
+    },
+    {
+      "id": "100167232142815980",
+      "fit": 1,
+      "tags": [
+        "company_research"
+      ],
+      "note": "IT·스타트업 취준 시 국내 SaaS 기업과 서비스를 비교·조사합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "100977376577565838",
+      "fit": 1,
+      "tags": [
+        "company_research"
+      ],
+      "note": "국내 업체 정보와 공공 입찰 공고, 전통시장 정보를 검색합니다.",
+      "excluded_reason": null
+    },
+    {
+      "id": "101505359277045404",
+      "fit": 2,
+      "tags": [
+        "study_academic",
+        "leisure_culture"
+      ],
+      "note": "교보문고 베스트셀러와 키워드별 도서 정보를 검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 달 교보문고 자기계발·경제 분야 베스트셀러 순위 알려줘",
+        "취업 준비할 때 읽기 좋은 직무 관련 도서 키워드로 추천해줘"
+      ]
+    },
+    {
+      "id": "108536321504559291",
+      "fit": 2,
+      "tags": [
+        "schedule_memo"
+      ],
+      "note": "캘린더 일정 관리와 마크다운 노트를 대화로 기록·검색합니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "이번 주 내 캘린더 일정 확인하고 금요일 저녁 스터디 약속 잡아줘",
+        "내 노트에 적어둔 자소서 키워드랑 면접 복기 메모 검색해줘"
+      ]
+    },
+    {
+      "id": "109305954050359879",
+      "fit": 0,
+      "tags": [],
+      "note": "",
+      "excluded_reason": null
+    },
+    {
+      "id": "116054717783723694",
+      "fit": 2,
+      "tags": [
+        "housing_living"
+      ],
+      "note": "전국 주소 기반으로 쓰레기·음식물·재활용 배출 요일과 시간을 봅니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "우리 동네 오늘 밤 음식물쓰레기와 플라스틱 재활용 버려도 돼?",
+        "계란껍데기랑 다 쓴 건전지 올바른 분리배출 방법 알려줘"
+      ]
+    },
+    {
+      "id": "118529229024515746",
+      "fit": 3,
+      "tags": [
+        "health_wellness"
+      ],
+      "note": "밤·주말·명절에 지금 문 연 주변 약국과 응급실을 바로 찾습니다.",
+      "excluded_reason": null,
+      "try_saying": [
+        "지금 일요일 밤인데 근처에 문 연 약국 몇 시까지 하는지 찾아줘",
+        "주변 응급실 실시간 남은 병상 수와 운영 시간 확인해줘"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "요즘 가장 많은 시간을 쓰고 있는 일은 무엇인가요?",
+      "type": "single",
+      "max_select": 1,
+      "choices": [
+        {
+          "id": "q1a",
+          "label": "채용 공고 찾고 취업 준비하기",
+          "weights": {"job_search": 3, "job_prep": 2, "company_research": 2}
+        },
+        {
+          "id": "q1b",
+          "label": "전공 공부·과제·논문 쓰기",
+          "weights": {"study_academic": 3, "schedule_memo": 1}
+        },
+        {
+          "id": "q1c",
+          "label": "자격증·어학 시험 준비하기",
+          "weights": {"cert_exam": 3, "language_study": 3}
+        },
+        {
+          "id": "q1d",
+          "label": "아르바이트·대외활동·취미 생활",
+          "weights": {"job_search": 1, "finance_saving": 2, "leisure_culture": 2}
+        },
+        {
+          "id": "q1z",
+          "label": "딱히 정해진 게 없어요",
+          "weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "이번 주에 꼭 처리해야 하거나 신경 쓰이는 일은 무엇인가요?",
+      "type": "multi",
+      "max_select": 2,
+      "choices": [
+        {
+          "id": "q2a",
+          "label": "자소서·포트폴리오·면접 준비",
+          "weights": {"job_prep": 3, "job_search": 2, "company_research": 2}
+        },
+        {
+          "id": "q2b",
+          "label": "팀플·일정·할 일 마감 챙기기",
+          "weights": {"schedule_memo": 3, "study_academic": 1}
+        },
+        {
+          "id": "q2c",
+          "label": "장학금·청년 지원금 알아보기",
+          "weights": {"youth_policy": 3, "finance_saving": 1}
+        },
+        {
+          "id": "q2d",
+          "label": "어학 공부·외국어 자료 읽기",
+          "weights": {"language_study": 3, "study_academic": 1}
+        },
+        {
+          "id": "q2e",
+          "label": "자격증 접수·공모전·교육 찾기",
+          "weights": {"cert_exam": 3}
+        },
+        {
+          "id": "q2z",
+          "label": "해당 없음",
+          "weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "지금 어디서 어떻게 지내고 있나요?",
+      "type": "single",
+      "max_select": 1,
+      "choices": [
+        {
+          "id": "q3a",
+          "label": "원룸·오피스텔에서 자취 중이에요",
+          "weights": {"housing_living": 3, "food_cooking": 2, "finance_saving": 1}
+        },
+        {
+          "id": "q3b",
+          "label": "곧 자취방·이사 집을 알아봐야 해요",
+          "weights": {"housing_living": 3, "youth_policy": 2}
+        },
+        {
+          "id": "q3c",
+          "label": "기숙사에 살고 있어요",
+          "weights": {"food_cooking": 1, "schedule_memo": 1, "finance_saving": 1}
+        },
+        {
+          "id": "q3d",
+          "label": "본가에서 통학·통근하고 있어요",
+          "weights": {"transit_map": 2}
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "평소 생활하면서 가장 아쉽거나 챙기고 싶은 부분은?",
+      "type": "multi",
+      "max_select": 2,
+      "choices": [
+        {
+          "id": "q4a",
+          "label": "생활비 아끼고 지출 관리하기",
+          "weights": {"finance_saving": 3}
+        },
+        {
+          "id": "q4b",
+          "label": "집에서 밥 해먹기·주변 맛집 찾기",
+          "weights": {"food_cooking": 3}
+        },
+        {
+          "id": "q4c",
+          "label": "대중교통·이동 시간 줄이기",
+          "weights": {"transit_map": 3}
+        },
+        {
+          "id": "q4d",
+          "label": "건강·운동·컨디션·마음 챙기기",
+          "weights": {"health_wellness": 3}
+        },
+        {
+          "id": "q4e",
+          "label": "주말에 공연·전시·여행 즐기기",
+          "weights": {"leisure_culture": 3}
+        },
+        {
+          "id": "q4z",
+          "label": "딱히 없어요",
+          "weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "도구를 연결할 때 로그인·인증이 필요한 서비스도 괜찮나요?",
+      "type": "single",
+      "max_select": 1,
+      "choices": [
+        {
+          "id": "q6a",
+          "label": "로그인 없이 바로 쓸 수 있는 도구만 원해요",
+          "weights": {},
+          "flags": {"allow_login": false}
+        },
+        {
+          "id": "q6b",
+          "label": "유용하다면 로그인 연동도 괜찮아요",
+          "weights": {},
+          "flags": {"allow_login": true}
+        },
+        {
+          "id": "q6c",
+          "label": "상관없어요",
+          "weights": {}
+        }
+      ]
+    }
+  ]
+}

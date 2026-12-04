@@ -1,0 +1,43 @@
+# 권리·출처 및 이용 조건 정리 (초안)
+
+> **문서 목적**: 2026 비 마이 에이전트 공모전 제출 시 외부 데이터·오픈소스·플랫폼의 출처와 권리 관계를 명확히 밝히기 위한 참고 자료.
+
+---
+
+## 1. 독창성 및 타 공모전 출품 여부
+
+- **작품 독창성**: 툴핏(ToolFit)은 본 공모전을 위해 새롭게 설계·구현한 작품이며, 다른 공모전에 출품한 이력이 없습니다.
+- ⚠️ **[사용자 확인 필요]**: 제출 전 참가자(팀) 기준 타 공모전 중복 출품·수상 이력이 없음을 최종 확인한 뒤 서명·제출하세요.
+
+---
+
+## 2. PlayMCP 공개 목록 데이터
+
+- **수집 출처 및 방법**: 카카오 PlayMCP 공개 목록 API(`https://playmcp.kakao.com/api/v1/mcps?page={page}&sortBy=FEATURED_LEVEL&pageSize=12`)를 통해 로그인 없이 공개 응답되는 데이터를 수집했다(`data/snapshot-meta.json` 기록).
+- **수집 시각 및 규모**: **2026-12-04T09:31:04+09:00**, 총 **516개**(`APPROVED` 상태) 서버, SHA-256 `ce603e0686d69dedfe14da74edb0074ec4c93aa98bf27c2a72f747ad44f0da6c`.
+- **사용 범위**: 각 서버의 공개 메타데이터(`id`, `name`, `description`, `formattedTools`, `starterMessages`, `monthlyToolCallCount`, `totalToolCallCount`, `authConfigSummary.type`, `teamProfile.name`)만 로컬 스냅숏에 저장해 **분류·점수 계산·추천 안내**에 사용하며, 실제 도구 실행은 하지 않는다.
+- **원 서비스 연결**: 추천 결과마다 PlayMCP 공식 상세 페이지 링크(`https://playmcp.kakao.com/mcp/{id}`)를 제공해 사용자가 원 서비스로 직접 이동해 도구함에 담도록 안내한다.
+- **각 MCP 서버의 권리**: 스냅숏에 포함된 516개 MCP 서버의 지식재산권·운영권·콘텐츠 권리는 모두 각 서버 제공자(`teamProfile.name` 등 원 저작자)에게 있다.
+- **공개 API 문서 부재 및 확인 계획**: 해당 목록 API는 PlayMCP 사이트 내부 공개 목록 API로 별도의 공식 개발자 문서가 공개되어 있지 않다. 공모전 운영 과정에서 데이터 활용 범위와 공개 목록 스냅숏 사용에 대한 운영사(카카오 / 공모전 운영사무국) 확인·안내를 거쳐 최종 제출한다.
+
+---
+
+## 3. 오픈소스 라이브러리 (`pyproject.toml` · `uv.lock` 기준)
+
+`pyproject.toml`에 명시된 직접 의존성과 `uv.lock`·설치된 패키지 메타데이터에서 확인한 버전 및 라이선스는 다음과 같다. (런타임: Python 3.12)
+
+| 패키지명 | 설치 버전 (`uv.lock`) | 라이선스 | 용도 |
+|---|---|---|---|
+| `mcp` | `1.30.0` | MIT | 공식 Python MCP SDK (Streamable HTTP 서버 및 도구 정의) |
+| `starlette` | `1.10.0` | BSD-3-Clause | ASGI 웹 프레임워크 (`/mcp`, `/`, `/healthz` 라우팅) |
+| `uvicorn` | `0.55.0` | BSD-3-Clause | ASGI HTTP 서버 실행 |
+
+*(개발·테스트 도구로 `pytest>=8,<10` 사용, 프로덕션 런타임 이미지에는 직접 의존성 중심 실행 구성)*
+
+---
+
+## 4. AI 모델 및 실행 플랫폼
+
+- **에이전트 빌더 플랫폼**: Be My Agent Builder (공모전 제공 빌더의 MCP Server Git 소스 빌드 및 에이전트 카드 기능 사용)
+- **에이전트 모델**: Anthropic Claude 계열 (`{{TBD}}` — 빌더 에이전트 카드 설정 확정 시 모델명 기입)
+- **역할 분리**: 에이전트 모델은 자연어 이해·도구 호출·한국어 응답 정리만 담당하며, 추천 순위와 점수는 툴핏 MCP 서버의 결정적 알고리즘이 계산한다.

@@ -1,0 +1,554 @@
+[
+  {
+    "id": "21",
+    "name": "공부와 채용",
+    "description": "공부와 채용에 관한 정보를 보여 줍니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다. 과제 자료를 찾고 채용 공고를 살펴봅니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "공부와 채용 정보를 알려줘",
+      "공부와 채용의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture21",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "9",
+    "totalToolCallCount": "30",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "NONE"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "10",
+    "name": "채용 마감 확인",
+    "description": "채용 마감 확인에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "채용 마감 확인 정보를 알려줘",
+      "채용 마감 확인의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture10",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "9",
+    "totalToolCallCount": "30",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "NONE"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "2",
+    "name": "채용 공고 찾기",
+    "description": "채용 공고 찾기에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "채용 공고 찾기 정보를 알려줘",
+      "채용 공고 찾기의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture2",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "9",
+    "totalToolCallCount": "30",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "NONE"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "30",
+    "name": "학술 자료 검색",
+    "description": "학술 자료 검색에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "학술 자료 검색 정보를 알려줘",
+      "학술 자료 검색의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture30",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "0",
+    "totalToolCallCount": "10",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "NONE"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "5",
+    "name": "과제 자료 모음",
+    "description": "과제 자료 모음에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "과제 자료 모음 정보를 알려줘",
+      "과제 자료 모음의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture5",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "0",
+    "totalToolCallCount": "9",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "NONE"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "8",
+    "name": "맞춤 채용 소식",
+    "description": "맞춤 채용 소식에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "맞춤 채용 소식 정보를 알려줘",
+      "맞춤 채용 소식의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture8",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "99",
+    "totalToolCallCount": "100",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "OAUTH"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "9",
+    "name": "채용 알림",
+    "description": "채용 알림에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "채용 알림 정보를 알려줘",
+      "채용 알림의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture9",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "0",
+    "totalToolCallCount": "10",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "TOKEN"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "41",
+    "name": "일정과 예산 관리",
+    "description": "일정과 예산 관리에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "일정과 예산 관리 정보를 알려줘",
+      "일정과 예산 관리의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture41",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "9",
+    "totalToolCallCount": "30",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "NONE"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "42",
+    "name": "여행 외국어 연습",
+    "description": "여행 외국어 연습에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "여행 외국어 연습 정보를 알려줘",
+      "여행 외국어 연습의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture42",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "9",
+    "totalToolCallCount": "30",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "NONE"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "43",
+    "name": "자취 생활 정보",
+    "description": "자취 생활 정보에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "자취 생활 정보 정보를 알려줘",
+      "자취 생활 정보의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture43",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "9",
+    "totalToolCallCount": "30",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "NONE"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "98",
+    "name": "채용 자료 시험판",
+    "description": "채용 자료 시험판에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "채용 자료 시험판 정보를 알려줘",
+      "채용 자료 시험판의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture98",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "9999",
+    "totalToolCallCount": "10000",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "NONE"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  },
+  {
+    "id": "99",
+    "name": "산업 장비 관리",
+    "description": "산업 장비 관리에 관한 정보를 보여 줍니다.",
+    "status": "APPROVED",
+    "starterMessages": [
+      "산업 장비 관리 정보를 알려줘",
+      "산업 장비 관리의 최신 정보를 찾아줘",
+      "검색 결과를 정리해 줘"
+    ],
+    "formattedTools": [
+      {
+        "name": "lookup",
+        "description": "자료를 찾습니다. 검색 조건에 맞는 정보를 돌려줍니다.",
+        "parameters": [
+          {
+            "name": "keyword",
+            "type": "string",
+            "description": null,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "identifyName": "fixture99",
+    "availableServices": [
+      "PLAYMCP"
+    ],
+    "featuredLevel": 0,
+    "monthlyToolCallCount": "9",
+    "totalToolCallCount": "30",
+    "image": {
+      "path": "/fixture.png",
+      "fullUrl": "https://example.com/fixture.png",
+      "cdnUrl": "https://example.com"
+    },
+    "authConfigSummary": {
+      "type": "NONE"
+    },
+    "teamProfile": {
+      "name": "테스트 팀",
+      "classification": {
+        "type": "PERSONAL"
+      }
+    }
+  }
+]

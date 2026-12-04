@@ -1,0 +1,22 @@
+{
+ "fetched_at": "2026-12-04T09:31:04+09:00",
+ "source": "https://playmcp.kakao.com/api/v1/mcps?page={page}&sortBy=FEATURED_LEVEL&pageSize=12",
+ "total_elements": 516,
+ "pages": 43,
+ "saved": 516,
+ "sha256": "6f88f2799b9a1ab61f738f2869c966ea29d27f4c285cae1e65cc6a603b0413b9",
+ "note": "PlayMCP 공개 목록 API(로그인 없이 응답). 사이트 내부 API이며 공개 문서에는 없음. 2026-12-04 15:40 KST: 서버가 쓰지 않는 필드(teamProfile.classification의 사업자 정보, image 등)를 지운 축약본. original_sha256은 수집 원본의 해시.",
+ "original_sha256": "ce603e0686d69dedfe14da74edb0074ec4c93aa98bf27c2a72f747ad44f0da6c",
+ "fields_kept": [
+  "id",
+  "name",
+  "description",
+  "status",
+  "starterMessages",
+  "formattedTools",
+  "monthlyToolCallCount",
+  "totalToolCallCount",
+  "authConfigSummary",
+  "teamProfile.name"
+ ]
+}

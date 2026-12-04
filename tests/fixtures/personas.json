@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "personas": [
+    {
+      "id": "p1",
+      "description": "취업을 준비하는 학생",
+      "answers": {
+        "q1": [
+          "q1a"
+        ]
+      },
+      "expect_in_top6": [
+        ["9", "21"],
+        ["2"],
+        ["30"]
+      ],
+      "expect_tags_top3": [
+        "job_search",
+        "study"
+      ]
+    },
+    {
+      "id": "p2",
+      "description": "팀 과제를 시작하는 학생",
+      "answers": {
+        "q1": [
+          "q1b"
+        ],
+        "q2": [
+          "q2a"
+        ],
+        "q4": [
+          "q4a"
+        ]
+      },
+      "expect_in_top6": [
+        ["41"],
+        ["5", "30"]
+      ],
+      "expect_tags_top3": [
+        "schedule",
+        "study"
+      ]
+    },
+    {
+      "id": "p3",
+      "description": "자취를 처음 하는 학생",
+      "answers": {
+        "q3": [
+          "q3b"
+        ],
+        "q2": [
+          "q2a"
+        ]
+      },
+      "expect_in_top6": [
+        ["43"],
+        ["41"]
+      ],
+      "expect_tags_top3": [
+        "cooking",
+        "schedule",
+        "policy"
+      ]
+    }
+  ]
+}
