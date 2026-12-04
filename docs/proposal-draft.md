@@ -47,31 +47,31 @@
 
 ## 3. 시스템 구성 (Architecture)
 
-툴핏은 Be My Agent Builder에서 **Agent `'툴핏'`(`toolfit`)**(카드 3장: 채팅 입력 → 에이전트 → 채팅 출력)과 **원격 MCP 서버 `'툴핏 MCP'`(`toolfit-mcp`)**를 에이전트 도구로 연결한 구조다.
+툴핏은 Be My Agent Builder에서 **Agent `'툴핏'`(`toolfit`)**(카드 3장: 채팅 입력 → 에이전트(`claude-sonnet-5-5`) ← MCP 도구 → 채팅 출력)에 **원격 MCP 서버 `'툴핏 서버'`(`toolfit-server`)**의 도구 4개를 모두 연결한 구조다.
 
 ```mermaid
 flowchart LR
     U["사용자 (대학생·취준생)"] -->|"상황 문장 또는 한 줄 코드 (예: 1a 2ab 3d 4ad 6a)"| B["빌더 Agent '툴핏' (toolfit)\n채팅 입력 → 에이전트(claude-sonnet-5-5) → 채팅 출력"]
-    B -->|"MCP Streamable HTTP (/mcp, /, 포트 8000)"| S["원격 MCP '툴핏 MCP' (toolfit-mcp)\n1 vCPU·2GB 컨테이너 1개 (Git 소스 빌드)"]
+    B -->|"MCP Streamable HTTP (/mcp, /, 포트 8000)"| S["원격 MCP '툴핏 서버' (toolfit-server, v1.0)\n1 vCPU·2GB 컨테이너 1개 (Git 소스 빌드)"]
     S -->|"초기화 시 SHA-256·규칙 검증"| D["고정 데이터 (data/)\n516개 축약 스냅숏·분류·질문·페르소나"]
     S -->|"결정적 JSON 응답"| B
     B -->|"순위·링크·이유·사용 문구 정리"| U
 ```
 
 ### 3.1 빌더 에이전트 카드 (`docs/agent-instructions.md`)
-- **빌더 구성**: Agent `'툴핏'`(slug `toolfit`), 카드 3장(채팅 입력 → 에이전트 → 채팅 출력)에 MCP 서버 `'툴핏 MCP'`(slug `toolfit-mcp`)를 에이전트 도구로 연결
+- **빌더 구성**: Agent `'툴핏'`(slug `toolfit`), 플로우 `채팅 입력 → 에이전트(claude-sonnet-5-5) ← MCP 도구('툴핏 서버', 도구 4개 모두) → 채팅 출력`
 - **모델**: `claude-sonnet-5-5` (빌더 운영자 제공 Anthropic Claude)
-- **지시문 설계(공백 포함 1,406자)**:
-  - 마켓플레이스 웹 화면이 이전 대화를 기억하지 못하는 특성(Stateless)을 고려해, 상황 문장이 들어오면 되묻지 않고 `get_questions` → `recommend_toolbox`를 한 번에 연쇄 호출하고 추론한 `profile_code`를 상단에 공개한다.
-  - 서버 이름·URL·예시 문구를 모델이 지어내지 않고 도구 반환값만 출력하도록 엄격히 제한한다.
+- **지시문 설계(공백 포함 1,511자, `docs/agent-instructions.current.txt`)**:
+  - 웹 화면이 앞 대화를 기억하지 못하는 특성(Stateless)을 고려해, 상황 문장이 들어오면 되묻지 않고 `get_questions` → `recommend_toolbox(profile_code=...)`를 한 번에 연쇄 호출하고 추론한 `profile_code`를 상단에 공개한다(`answers` 객체 인자 대신 문자열 `profile_code`만 사용).
+  - 서버 이름·URL·예시 문구를 모델이 지어내지 않고 도구 반환값만 출력하도록 엄격히 제한하며, `explain_tool`은 ID를 모를 때 `name` 검색을 호출한다.
 
 ### 3.2 원격 MCP 도구 카드 (`src/toolfit/`, Git 소스 빌드 배포)
-루트 `Dockerfile`을 통해 Be My Agent Builder의 **MCP Server 리소스(Git 소스 빌드, 서버 `'툴핏 MCP'`, slug `toolfit-mcp`)**로 배포하며, **1 vCPU·2GB 컨테이너 1개**, **포트 8000**에서 `GET /healthz` 상태 확인과 `/mcp`·`/` Streamable HTTP 엔드포인트를 제공한다. `recommend_toolbox`와 `find_tools` 모두 학생 맞춤 문구(`try_saying`)를 우선 반환하며, 원격 안정성을 위해 입력 상한(`profile_code` 200자, 이름·태그·ID 100자, HTTP 요청 본문 64KiB)을 적용한다.
+루트 `Dockerfile`을 통해 Be My Agent Builder의 **MCP Server 리소스(Git 소스 빌드, 서버 `'툴핏 서버'`, slug `toolfit-server`, 릴리즈 `v1.0` 운영 중)**로 배포하며, **1 vCPU·2GB 컨테이너 1개**, **포트 8000**에서 `GET /healthz` 상태 확인과 `/mcp`·`/` Streamable HTTP 엔드포인트를 제공한다. `recommend_toolbox`와 `find_tools` 모두 학생 맞춤 문구(`try_saying`)를 우선 반환하며, 원격 안정성을 위해 입력 상한(`profile_code` 200자, 이름·태그·ID 100자, HTTP 요청 본문 64KiB)을 적용한다.
 
 | 도구 이름 | 역할 | 입력 | 주요 출력 |
 |---|---|---|---|
 | `get_questions` | 상황 질문 5개와 선택지 코드 제공 | 없음 | 질문·선택지(id, label, type, max_select), 한 줄 답 안내 |
-| `recommend_toolbox` | 결정적 추천 계산 수행 | `answers` 또는 `profile_code`, `max_tools?` | 정규 `profile_code`, 상위 태그, 도구함(순위·링크·이유·사용 문구) |
+| `recommend_toolbox` | 결정적 추천 계산 수행 | `profile_code`(에이전트 기본) 또는 `answers`, `max_tools?` | 정규 `profile_code`, 상위 태그, 도구함(순위·링크·이유·사용 문구) |
 | `explain_tool` | 특정 PlayMCP 서버 상세 설명 | `server_id` 또는 `name` | 설명(400자), 도구 목록, 인증 방식, 호출 수, 태그·note |
 | `find_tools` | 특정 분야(태그) 도구 추가 탐색 | `tag`, `limit?` | 해당 태그 단일 필요 기준 상위 서버 목록(`try_saying` 우선 포함) |
 
@@ -87,7 +87,12 @@ flowchart LR
 
 ## 5. 테스트 시나리오 요약 (`docs/test-scenarios.md`)
 
-`docs/test-scenarios.md`(질문 SHA-256 `4ecc3d2cf092253170924ca349ca3614f2eebfcc4aea49272a4173168e928124`)에 심사위원이 그대로 복사해 실행할 수 있는 6개 시나리오를 정리했으며, 배포 후에는 `scripts/endpoint/check_endpoint.py`로 운영 엔드포인트에 시나리오를 보내 추천 서버 이름과 순서가 기획과 일치하는지 자동 점검한다.
+`docs/test-scenarios.md`(질문 SHA-256 `4ecc3d2cf092253170924ca349ca3614f2eebfcc4aea49272a4173168e928124`)에 심사위원이 그대로 복사해 실행할 수 있는 시나리오를 정리했으며, 배포 후에는 `scripts/endpoint/check_endpoint.py`로 운영 엔드포인트에 시나리오를 보내 추천 서버 이름과 순서가 기획과 일치하는지 자동 점검한다.
+
+빌더 Playground에서 실제 연동 확인한 결과는 다음과 같다(2026-12-04 실측):
+- 코드 `1a 2ab 3d 4ad 6a` → **25.3초**, 추천 6개가 시나리오 1 기대 순서와 100% 동일.
+- 자격증·토익 자취 취준생 자연어 문장(시나리오 5) → **11.1초**, 추론 코드 `q1c.q2de.q3a.q4ad.q6b`, 추천 6개가 시나리오 3 기대 순서와 100% 동일.
+- `"사람인 자세히 알려줘"` → **7.7초**, `explain_tool` 이름 검색으로 `사람인`(`119`) 상세 반환.
 
 | 구분 | 입력 예시 | 기대 도구 호출 | 기대 상위 추천 서버 (실제 실행 확인) |
 |---|---|---|---|
@@ -104,6 +109,7 @@ flowchart LR
 
 - **고정 스냅숏 및 무결성 검증**: `data/playmcp-snapshot.json`은 **2026-12-04T09:31:04+09:00** 수집 원본(SHA-256 앞 12자리 `ce603e0686d6`)에서 서버가 쓰지 않는 사업자 정보·이미지 등을 제외한 **516개** 축약본(현재 SHA-256 앞 12자리 **`6f88f2799b9a`**)을 사용하며, 서버 시작 시 `snapshot_sha256` 일치 여부와 데이터 계약 규칙을 자동 검증한다.<!-- 출처: data/snapshot-meta.json -->
 - **결정적 동률 처리**: 1단계는 `(m(s), monthly, -int(id))`, 2단계는 `(gain, monthly, -int(id))` 순으로 정렬해 어떤 환경에서도 동일한 순서를 보장하며, 실제로 Mac(`arm64`)과 dev `linux/amd64` 컨테이너에서 코드 시나리오 3개와 인물 4명의 추천 ID 순서가 완전히 같았다.
+- **코드 vs 자연어 재현성 원칙**: `profile_code` 직접 입력은 계산 결과가 항상 100% 고정된다. 반면 자연어 입력은 에이전트 모델이 답을 추론하므로 일부 선택지가 흔들릴 수 있어, 응답 상단에 추론한 정규 `profile_code`를 함께 보여 주어 필요 시 코드로 동일 결과를 재현할 수 있게 했다. (추천 이유 문장은 모델이 서버 `note` 위주로 다듬어 표현할 수 있다.)
 - **응답 동일성 검증**: `recommend_toolbox` 응답에는 시각 등 가변 필드를 넣지 않는다(고정된 `snapshot_fetched_at`만 포함). `uv run scripts/server/smoke.py <URL> --check-determinism`으로 동일 입력 두 번 호출 시 응답 바이트와 SHA-256이 완전히 일치하는지 검증할 수 있다.
 
 ---
