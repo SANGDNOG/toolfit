@@ -53,7 +53,7 @@ PlayMCP 공개 목록(`65837158174359319`)에서 확인되는 `Find-MCP`는 `dis
 | **결과 형태** | 의도에 맞는 개별 서버 추천·설명·연결 안내 | 현재 상황 맞춤 **3~10개 도구함 한 세트** + 이유·예시 문구 |
 | **대상 범위** | 약 1,000개 MCP 서버 (PlayMCP·공식 Registry·Smithery·Glama) | 대학생·취준생 맥락으로 검수·분류한 PlayMCP **516개** |
 | **제공 도구** | `discover_tools`, `explain_tool`, `connect_guide` | `get_questions`, `recommend_toolbox`, `explain_tool`, `find_tools` |
-| **재현성** | LLM 기반 카탈로그 종합 추천 | 코드 입력 시 **100% 결정적 수식** (바이트 동일 결과) |
+| **재현성** | 공개 설명에 추천 계산 방식이 나와 있지 않음 | 코드 입력 시 **결정적 수식**으로 같은 입력에 같은 결과(라이브 8회 이름·순서 일치) |
 
 ---
 
