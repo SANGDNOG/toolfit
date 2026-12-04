@@ -1,0 +1,81 @@
+[
+  {
+    "id": "1",
+    "input": "1a 2ab 3d 4ad 6a",
+    "kind": "recommend",
+    "expect_plan": false,
+    "expect_profile_code": "q1a.q2ab.q3d.q4ad.q6a",
+    "expect_names_in_order": ["자연스러운 문장 mcp", "사람인", "OpenDART MCP Server", "한국 생활 법정 계산기 - Korea Life Calc", "카카오톡 나챗방", "kr-gov-job-mcp"]
+  },
+  {
+    "id": "2",
+    "input": "1b 2bc 3a 4ab 6b",
+    "kind": "recommend",
+    "expect_plan": false,
+    "expect_profile_code": "q1b.q2bc.q3a.q4ab.q6b",
+    "expect_names_in_order": ["금융상품 금리비교", "우리의식탁", "카카오톡 나챗방", "청년줍줍", "책잇슈", "카카오맵"]
+  },
+  {
+    "id": "3",
+    "input": "1c 2de 3a 4ad 6b",
+    "kind": "recommend",
+    "expect_plan": false,
+    "expect_profile_code": "q1c.q2de.q3a.q4ad.q6b",
+    "expect_names_in_order": ["CerToday 자격증 일정·응시자격", "무디의 영어단어장", "금융상품 금리비교", "청년줍줍", "데일리 토익", "저메추 MCP - 음식 및 가공식품 영양성분"]
+  },
+  {
+    "id": "4",
+    "input": "금요일까지 서울 신입 채용 공고를 찾고 상장기업의 공시도 보고 싶은 취준생이야.",
+    "kind": "recommend",
+    "expect_plan": true,
+    "expect_title": "준비표 (금요일까지)",
+    "expected_topics_for_review": ["공고 탐색", "기업 공시 조회"]
+  },
+  {
+    "id": "5",
+    "input": "취준생이야. 자격증 시험 접수 일정을 확인하고 영어 단어도 공부하고 싶어.",
+    "kind": "recommend",
+    "expect_plan": true,
+    "expect_title": "준비표",
+    "expected_topics_for_review": ["시험 일정", "어학 학습"]
+  },
+  {
+    "id": "6",
+    "input": "자취하는 대학생이야. 이번 주 안에 자취 요리 레시피를 찾고 생활비 아낄 예금 금리도 비교하고 싶어.",
+    "kind": "recommend",
+    "expect_plan": true,
+    "expect_title": "준비표 (이번 주 안에)",
+    "expected_topics_for_review": ["요리", "금리 비교"]
+  },
+  {
+    "id": "7",
+    "input": "나는 졸업반이야. 서울 신입 채용 공고만 찾고 싶어. 로그인 없는 도구 3개만 골라줘.",
+    "kind": "recommend",
+    "expect_plan": false,
+    "max_tools": 3,
+    "expect_count": 3,
+    "expect_auth": "NONE"
+  },
+  {
+    "id": "8",
+    "input": "내일까지 자소서 문장만 다듬고 싶어. 공채 준비 중이야.",
+    "kind": "recommend",
+    "expect_plan": false
+  },
+  {
+    "id": "9",
+    "input": "추천해줘",
+    "kind": "questions",
+    "expect_plan": false,
+    "expect_recommendations": false,
+    "expect_questions": [1, 2, 3, 4, 6]
+  },
+  {
+    "id": "10",
+    "input": "사람인 자세히 알려줘",
+    "kind": "detail",
+    "expect_plan": false,
+    "expect_name": "사람인",
+    "expect_server_id": "119"
+  }
+]
