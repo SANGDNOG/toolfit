@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>툴핏 시연 영상</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7f9; --fg: #1a1d21; --muted: #5b6470; --card: #ffffff; --line: #e2e5ea; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14171b; --fg: #e8eaed; --muted: #9aa3ad; --card: #1d2126; --line: #2c3238; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.6; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  p.lead { color: var(--muted); margin: 0 0 20px; }
+  video { width: 100%; border-radius: 10px; background: #000; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-top: 20px; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  code { font-size: .9em; word-break: break-all; }
+  ul { margin: 0; padding-left: 1.2em; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>툴핏 (ToolFit) 시연 영상</h1>
+  <p class="lead">2026 비 마이 에이전트 공모전 출품작 · 대학생·취준생의 상황 질문으로 카카오 PlayMCP 도구함을 추천하는 에이전트 · 4분 36초</p>
+  <video controls preload="metadata" playsinline>
+    <source src="toolfit-demo.mp4" type="video/mp4">
+    <track kind="subtitles" srclang="ko" label="한국어" src="toolfit-demo.vtt" default>
+    브라우저가 영상 재생을 지원하지 않습니다. <a href="toolfit-demo.mp4">영상 파일 받기</a>
+  </video>
+  <section>
+    <h2>영상에서 보여 주는 것</h2>
+    <ul>
+      <li>상황 문장 한 번으로 도구함 6개 추천(Be My Agent Builder Playground 실제 실행, 10.9초)</li>
+      <li>추론한 한 줄 코드 <code>1a 2ab 3d 4ad 6a</code>로 다시 실행해 같은 결과(7.2초)</li>
+      <li>"사람인 자세히 알려줘" 이름으로 상세 보기, "자취·주거 쪽 도구 더 보여줘" 분야 탐색</li>
+      <li>구성: 빌더 에이전트(claude-sonnet-5-5) + 툴핏 MCP 서버(도구 4개, 결정적 추천 계산)</li>
+    </ul>
+  </section>
+  <section>
+    <h2>직접 실행</h2>
+    <p>운영 엔드포인트: <code>https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run</code> (POST, <code>x-api-key</code> 헤더, 본문 <code>{"input_value": "1a 2ab 3d 4ad 6a"}</code>). 심사용 API 키는 운영사무국 안내에 따라 따로 제출합니다.</p>
+    <p>소스와 시험 시나리오: <a href="https://github.com/SANGDNOG/toolfit/tree/toolfit-v1">github.com/SANGDNOG/toolfit</a></p>
+  </section>
+</main>
+</body>
+</html>
