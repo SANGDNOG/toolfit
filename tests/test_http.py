@@ -25,6 +25,11 @@ def test_streamable_http_tools_and_health(server_url, endpoint):
                     assert [tool.name for tool in tools] == ["get_questions", "recommend_toolbox", "explain_tool", "find_tools"]
                     assert all(0 < len(tool.description or "") <= 600 for tool in tools)
                     assert all(field.get("description") for tool in tools for field in tool.inputSchema["properties"].values())
+                    assert all(tool.annotations.title and tool.annotations.readOnlyHint is True for tool in tools)
+                    assert all(
+                        "default" in field or field.get("examples")
+                        for tool in tools for field in tool.inputSchema["properties"].values()
+                    )
 
                     questions = await client.call_tool("get_questions")
                     assert not questions.isError
@@ -80,7 +85,7 @@ def test_streamable_http_tools_and_health(server_url, endpoint):
     asyncio.run(run())
 
 
-def initialize_request(server_url, origin):
+def initialize_request(server_url, host):
     body = {
         "jsonrpc": "2.0",
         "id": 1,
@@ -88,36 +93,21 @@ def initialize_request(server_url, origin):
         "params": {
             "protocolVersion": LATEST_PROTOCOL_VERSION,
             "capabilities": {},
-            "clientInfo": {"name": "origin-test", "version": "1"},
+            "clientInfo": {"name": "builder-host-test", "version": "1"},
         },
     }
-    headers = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json", "Origin": origin}
+    headers = {
+        "Accept": "application/json, text/event-stream", "Content-Type": "application/json",
+        "Host": host, "Origin": "https://builder.example",
+    }
     return Request(f"{server_url}/mcp", data=json.dumps(body).encode("utf-8"), headers=headers)
 
 
-def assert_initializes(server_url, origin):
-    with urlopen(initialize_request(server_url, origin), timeout=3) as response:
+@pytest.mark.parametrize("host", ["127.0.0.1:8000", "10.12.34.56:8000", "random.example"])
+def test_builder_hosts_are_allowed(server_url, host):
+    with urlopen(initialize_request(server_url, host), timeout=3) as response:
         assert response.status == 200
         assert json.load(response)["result"]["serverInfo"]["name"] == "toolfit"
-
-
-def test_origin_header_is_allowed_by_default(server_url):
-    assert_initializes(server_url, "https://builder.example")
-
-
-def test_empty_origin_setting_allows_origin_header(server_factory):
-    with server_factory("") as server_url:
-        assert_initializes(server_url, "https://builder.example")
-
-
-def test_configured_origins_accept_listed_value_and_reject_other_values(server_factory):
-    with server_factory("https://builder.example, https://reviewer.example") as server_url:
-        assert_initializes(server_url, "https://builder.example")
-        assert_initializes(server_url, "https://reviewer.example")
-        request = initialize_request(server_url, "https://unrecognized.example")
-        with pytest.raises(HTTPError) as error:
-            urlopen(request, timeout=3)
-        assert error.value.code == 403
 
 
 @pytest.mark.parametrize(("endpoint", "chunked"), [("/mcp", False), ("/", True)])

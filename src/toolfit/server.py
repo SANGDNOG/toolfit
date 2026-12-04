@@ -8,9 +8,10 @@ from typing import Any
 import uvicorn
 from mcp.server import Server as MCPServer
 from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
-from mcp.types import CallToolResult, TextContent, Tool
+from mcp.server.transport_security import TransportSecuritySettings
+from mcp.types import CallToolResult, TextContent, Tool, ToolAnnotations
 from starlette.applications import Starlette
-from starlette.requests import HTTPConnection, Request
+from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 from starlette.types import Receive, Scope, Send
@@ -23,6 +24,7 @@ from .models import MAX_LOOKUP_LENGTH, MAX_PROFILE_CODE_LENGTH, Catalog, InputEr
 TOOLS = (
     Tool(
         name="get_questions",
+        annotations=ToolAnnotations(title="상황 질문", readOnlyHint=True, idempotentHint=True, openWorldHint=False),
         description=(
             "도구함 추천을 받고 싶은 사용자가 아직 상황 답변이나 프로필 코드를 주지 않았을 때 호출합니다. "
             "입력은 없습니다. 질문 전체와 선택지 문자, 질문별 선택 한도를 한 번에 보여 주세요. "
@@ -32,6 +34,7 @@ TOOLS = (
     ),
     Tool(
         name="recommend_toolbox",
+        annotations=ToolAnnotations(title="도구함 추천", readOnlyHint=True, idempotentHint=True, openWorldHint=False),
         description=(
             "사용자가 한 줄 답변, 이전 프로필 코드 또는 정리된 선택지를 주고 PlayMCP 도구함 추천을 원할 때 호출합니다. "
             "한 줄 답변이나 프로필 코드는 profile_code에 그대로 넣고, 선택지 ID별 답은 answers에 넣습니다. "
@@ -43,6 +46,7 @@ TOOLS = (
             "properties": {
                 "answers": {
                     "type": "object",
+                    "examples": [{"q1": ["q1a"]}],
                     "description": (
                         '질문 ID를 키로, 고른 선택지 ID 배열을 값으로 보냅니다. 예: {"q1": ["q1a"], "q2": ["q2b", "q2c"]}. '
                         "답하지 않은 질문은 생략하세요. profile_code와 함께 보낼 수 없습니다."
@@ -52,6 +56,7 @@ TOOLS = (
                 "profile_code": {
                     "type": "string",
                     "maxLength": MAX_PROFILE_CODE_LENGTH,
+                    "examples": ["1a 2bc 3a"],
                     "description": (
                         "사용자가 입력한 한 줄 답변(예: 1a 2bc 3a)이나 이전 응답의 프로필 코드를 그대로 보냅니다. "
                         "공백, 쉼표, 마침표, 세미콜론으로 나눌 수 있습니다. answers와 함께 보낼 수 없습니다."
@@ -63,11 +68,13 @@ TOOLS = (
                 },
             },
             "oneOf": [{"required": ["answers"]}, {"required": ["profile_code"]}],
+            "examples": [{"profile_code": "1a 2bc 3a"}],
             "additionalProperties": False,
         },
     ),
     Tool(
         name="explain_tool",
+        annotations=ToolAnnotations(title="서버 상세", readOnlyHint=True, idempotentHint=True, openWorldHint=False),
         description=(
             "사용자가 PlayMCP 서버 하나의 기능, 인증 또는 사용 예시를 더 알고 싶을 때 호출합니다. "
             "서버 ID를 알면 server_id에 문자열로 넘기고, 이름만 알면 name에 서버 이름의 일부를 넣으세요. 두 입력 중 하나만 사용합니다. "
@@ -80,20 +87,24 @@ TOOLS = (
                 "server_id": {
                     "type": "string",
                     "maxLength": MAX_LOOKUP_LENGTH,
+                    "examples": ["119"],
                     "description": "추천, 태그 검색 또는 이름 검색 후보에서 받은 서버 id를 그대로 문자열로 보냅니다. name과 함께 보낼 수 없습니다.",
                 },
                 "name": {
                     "type": "string",
                     "maxLength": MAX_LOOKUP_LENGTH,
+                    "examples": ["사람인"],
                     "description": "서버 이름이나 이름의 일부를 보냅니다. 예: 사람인. 공백과 대소문자는 무시합니다. server_id와 함께 보낼 수 없습니다.",
                 },
             },
             "oneOf": [{"required": ["server_id"]}, {"required": ["name"]}],
+            "examples": [{"server_id": "119"}],
             "additionalProperties": False,
         },
     ),
     Tool(
         name="find_tools",
+        annotations=ToolAnnotations(title="태그 검색", readOnlyHint=True, idempotentHint=True, openWorldHint=False),
         description=(
             "사용자가 채용이나 일정 관리처럼 한 가지 주제의 PlayMCP 서버를 바로 찾을 때 호출합니다. "
             "해당 태그 ID를 tag에 넘기고, 원하는 결과 개수가 있으면 limit을 넣으세요. "
@@ -106,6 +117,7 @@ TOOLS = (
                 "tag": {
                     "type": "string",
                     "maxLength": MAX_LOOKUP_LENGTH,
+                    "examples": ["job_search"],
                     "description": "찾으려는 주제에 해당하는 태그 ID 하나입니다. 예: job_search. 추천 결과의 top_tags에서 id를 사용할 수 있습니다.",
                 },
                 "limit": {
@@ -159,24 +171,19 @@ def create_mcp_server(catalog: Catalog) -> MCPServer:
 
 
 class StreamableEndpoint:
-    def __init__(self, manager: StreamableHTTPSessionManager, allowed_origins: frozenset[str]):
+    def __init__(self, manager: StreamableHTTPSessionManager):
         self.manager = manager
-        self.allowed_origins = allowed_origins
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        origin = HTTPConnection(scope).headers.get("origin")
-        if self.allowed_origins and origin is not None and origin not in self.allowed_origins:
-            response = JSONResponse({"error": "허용되지 않은 Origin입니다. 서버 운영자가 설정한 주소에서 연결하세요."}, status_code=403)
-            await response(scope, receive, send)
-            return
         await self.manager.handle_request(scope, receive, send)
 
 
-def create_app(catalog: Catalog, *, allowed_origins: frozenset[str] = frozenset()) -> Starlette:
+def create_app(catalog: Catalog) -> Starlette:
     manager = StreamableHTTPSessionManager(
-        app=create_mcp_server(catalog), stateless=True, json_response=True, max_request_body_size=64 * 1024
+        app=create_mcp_server(catalog), stateless=True, json_response=True, max_request_body_size=64 * 1024,
+        security_settings=TransportSecuritySettings(enable_dns_rebinding_protection=False),
     )
-    mcp_endpoint = StreamableEndpoint(manager, allowed_origins)
+    mcp_endpoint = StreamableEndpoint(manager)
 
     @asynccontextmanager
     async def lifespan(app: Starlette):
@@ -199,13 +206,12 @@ def main() -> int:
         print(f"데이터 검증 실패: {error}", file=sys.stderr)
         return 1
     try:
-        port = int(os.environ.get("PORT", "8000"))
+        port = int(os.environ.get("TOOLFIT_PORT", "8000"))
         if not 1 <= port <= 65535:
             raise ValueError
     except ValueError:
-        print("PORT는 1~65535 범위의 정수로 설정하세요.", file=sys.stderr)
+        print("TOOLFIT_PORT는 1~65535 범위의 정수로 설정하세요.", file=sys.stderr)
         return 1
 
-    origins = frozenset(origin.strip() for origin in os.environ.get("MCP_ALLOWED_ORIGINS", "").split(",") if origin.strip())
-    uvicorn.run(create_app(catalog, allowed_origins=origins), host=os.environ.get("HOST", "0.0.0.0"), port=port)
+    uvicorn.run(create_app(catalog), host=os.environ.get("TOOLFIT_HOST", "0.0.0.0"), port=port)
     return 0

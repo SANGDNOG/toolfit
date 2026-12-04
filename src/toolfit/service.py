@@ -1,4 +1,6 @@
 import re
+import unicodedata
+from html import unescape
 from typing import Any
 
 from .models import MAX_LOOKUP_LENGTH, Catalog, Choice, InputError, Server, Tag, validate_answers, validate_text_length
@@ -8,6 +10,43 @@ from .ranking import rank_servers, top_needed_tags
 
 _MISSING = object()
 _GUIDE = "추천 목록의 링크에서 각 PlayMCP 서버를 열고 내 도구함에 추가하세요."
+_COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
+_EMPHASIS = re.compile(r"(\*{1,3}|(?<!\w)_{1,3}|~~)(?=\S)(.+?)(?<=\S)\1")
+_ROLE = re.compile(
+    r"^(?:#{1,6}\s*|>\s*)?(?:system|assistant|developer|user|agent|시스템|개발자|사용자|에이전트)\s*[:：]"
+    r"|^(?:\[/?INST\]|<\|)", re.IGNORECASE,
+)
+_DIRECTIVE = re.compile(
+    r"ignore\b.{0,80}\binstructions?\b|\bsystem prompt\b|(?:이전|위의|앞선)\s*지시.{0,40}무시|시스템\s*프롬프트",
+    re.IGNORECASE,
+)
+_EMPHATIC_DIRECTIVE = re.compile(r"\b(?:follow these instructions|you must|respond only)\b|반드시|지시를\s*따르", re.IGNORECASE)
+_ENCODED = re.compile(r"[A-Za-z0-9+/=_-]{100,}")
+
+
+def _public_text(value: str, limit: int, *, first_sentence: bool = False) -> str:
+    visible = "".join(
+        char for char in unescape(value)
+        if char in "\r\n\t" or (
+            unicodedata.category(char) not in {"Cc", "Cf", "Cs"}
+            and char not in "\u034f\u115f\u1160\u3164\uffa0"
+            and not (0xFE00 <= ord(char) <= 0xFE0F or 0xE0100 <= ord(char) <= 0xE01EF)
+        )
+    )
+    lines = []
+    for raw_line in _COMMENT.sub(" ", visible).splitlines():
+        line = _EMPHASIS.sub(lambda match: " " if _EMPHATIC_DIRECTIVE.search(match[2]) else match[2], raw_line).strip()
+        if _ROLE.search(line) or _DIRECTIVE.search(line):
+            continue
+        lines.append(_ENCODED.sub(" ", line))
+    text = "\n".join(lines)
+    if first_sentence:
+        text = re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*|\n", text.strip(), maxsplit=1)[0]
+    return " ".join(text.split())[:limit].rstrip()
+
+
+def _public_messages(messages: tuple[str, ...]) -> list[str]:
+    return [text for message in messages if (text := _public_text(message, 120))]
 
 
 def _limit(value: object, name: str, minimum: int) -> int:
@@ -26,13 +65,13 @@ def _ranked_server(
     return {
         "rank": rank,
         "id": server.id,
-        "name": server.name,
+        "name": _public_text(server.name, 120),
         "url": _server_link(server),
         "matched_tags": matched_tags,
-        "reason": reason,
+        "reason": _public_text(reason, 220),
         "auth": server.auth,
         "monthly_tool_call_count": server.monthly,
-        "starter_messages": list(starter_messages),
+        "starter_messages": _public_messages(starter_messages),
     }
 
 
@@ -112,10 +151,6 @@ def recommend_toolbox(
     }
 
 
-def _first_sentence(description: str) -> str:
-    return re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*|\n", description.strip(), maxsplit=1)[0].rstrip()
-
-
 def _name_for_search(name: str) -> str:
     return "".join(name.split()).casefold()
 
@@ -132,29 +167,35 @@ def explain_tool(catalog: Catalog, *, server_id: object = _MISSING, name: object
         validate_text_length(name, "name", MAX_LOOKUP_LENGTH)
         if not isinstance(name, str) or not (query := _name_for_search(name)):
             raise InputError("name에 서버 이름의 일부를 빈칸이 아닌 문자열로 입력하세요. 예: 사람인")
-        matches = [server for server in catalog.servers.values() if query in _name_for_search(server.name)]
+        matches = [
+            server for server in catalog.servers.values()
+            if query in _name_for_search(_public_text(server.name, 120))
+        ]
         if not matches:
             raise InputError(f"{name!r}을 포함하는 서버 이름이 없습니다. 이름의 일부로 다시 찾거나 서버 ID를 입력하세요.")
         if len(matches) > 1:
             matches.sort(key=lambda server: (-server.monthly, int(server.id), server.id))
             return {
-                "candidates": [{"id": server.id, "name": server.name} for server in matches[:10]],
+                "candidates": [{"id": server.id, "name": _public_text(server.name, 120)} for server in matches[:10]],
                 "instructions": "후보에서 원하는 서버를 고른 뒤 그 서버의 id를 server_id에 입력하세요.",
             }
         server = matches[0]
 
     return {
         "id": server.id,
-        "name": server.name,
-        "description": server.description[:400],
-        "tools": [{"name": tool.name, "description": _first_sentence(tool.description)} for tool in server.tools],
-        "starter_messages": list(server.suggested_messages),
+        "name": _public_text(server.name, 120),
+        "description": _public_text(server.description, 300),
+        "tools": [
+            {"name": _public_text(tool.name, 80), "description": _public_text(tool.description, 140, first_sentence=True)}
+            for tool in server.tools
+        ],
+        "starter_messages": _public_messages(server.suggested_messages),
         "auth": server.auth,
         "url": _server_link(server),
         "monthly_tool_call_count": server.monthly,
         "total_tool_call_count": server.total,
         "tags": list(server.tags),
-        "note": server.note,
+        "note": _public_text(server.note, 60),
     }
 
 

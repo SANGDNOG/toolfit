@@ -24,16 +24,16 @@ def catalog(fixture_dir):
 
 
 @contextmanager
-def run_server(fixture_dir, log_path, allowed_origins):
+def run_server(fixture_dir, log_path):
     with socket.socket() as port_probe:
         port_probe.bind(("127.0.0.1", 0))
         port = port_probe.getsockname()[1]
 
     url = f"http://127.0.0.1:{port}"
-    env = {**os.environ, "DATA_DIR": str(fixture_dir), "HOST": "127.0.0.1", "PORT": str(port)}
-    env.pop("MCP_ALLOWED_ORIGINS", None)
-    if allowed_origins is not None:
-        env["MCP_ALLOWED_ORIGINS"] = allowed_origins
+    env = {
+        **os.environ, "DATA_DIR": str(fixture_dir), "TOOLFIT_HOST": "127.0.0.1", "TOOLFIT_PORT": str(port),
+        "HOST": "ignored.example", "PORT": "ignored", "MCP_ALLOWED_ORIGINS": "https://ignored.example",
+    }
     with log_path.open("w") as log:
         process = subprocess.Popen([sys.executable, "-m", "toolfit"], env=env, stdout=log, stderr=log)
         try:
@@ -59,8 +59,8 @@ def run_server(fixture_dir, log_path, allowed_origins):
 
 @pytest.fixture(scope="session")
 def server_factory(fixture_dir, tmp_path_factory):
-    def start(allowed_origins=None):
-        return run_server(fixture_dir, tmp_path_factory.mktemp("server") / "toolfit.log", allowed_origins)
+    def start():
+        return run_server(fixture_dir, tmp_path_factory.mktemp("server") / "toolfit.log")
 
     return start
 
