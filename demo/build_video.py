@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""Build the Korean ToolFit demo from the supplied still captures."""
+
+import json
+import re
+import subprocess
+import tempfile
+import wave
+from dataclasses import dataclass
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+
+DEMO = Path(__file__).resolve().parent
+CAPTURES = DEMO / "captures"
+SLIDES = DEMO / "slides"
+AUDIO = DEMO / "audio"
+CHECK = DEMO / "check"
+FONT_DIR = Path.home() / "Library/Fonts"
+WIDTH, HEIGHT = 1920, 1080
+FPS, SAMPLE_RATE = 30, 48_000
+PCM_BYTES_PER_FRAME = SAMPLE_RATE // FPS * 2
+BG = "#14191e"
+PANEL, OUTLINE = "#202b33", "#364852"
+WHITE, MUTED, MINT = "#f1f6f7", "#b5c9cd", "#6df1d4"
+ENDPOINT = "https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run"
+
+
+@dataclass(frozen=True)
+class Cue:
+    text: str
+    read_as: str | None = None
+
+
+@dataclass(frozen=True)
+class Shot:
+    path: Path
+    hold: float
+    cues: tuple[Cue, ...]
+    max_seconds: float | None = None
+
+
+@dataclass(frozen=True)
+class Scene:
+    title: str
+    shots: tuple[Shot, ...]
+    check_stem: str
+
+
+def run(*args: str, data: bytes | None = None, capture: bool = False) -> bytes:
+    result = subprocess.run(args, input=data, stdout=subprocess.PIPE if capture else None, check=True)
+    return result.stdout if capture else b""
+
+
+def font(size: int, weight: str = "Regular") -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONT_DIR / f"NanumGothic-{weight}.ttf"), size)
+
+
+def title(draw: ImageDraw.ImageDraw, label: str, heading: str) -> None:
+    draw.rectangle((108, 98, 174, 104), fill=MINT)
+    draw.text((196, 84), label, font=font(36, "Bold"), fill=MINT)
+    draw.text((108, 188), heading, font=font(85, "ExtraBold"), fill=WHITE)
+
+
+def panel(draw: ImageDraw.ImageDraw, bounds: tuple[int, int, int, int]) -> None:
+    draw.rounded_rectangle(bounds, 22, fill=PANEL, outline=OUTLINE, width=2)
+
+
+def slide_canvas() -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    canvas = Image.new("RGB", (WIDTH, HEIGHT), BG)
+    return canvas, ImageDraw.Draw(canvas)
+
+
+def build_slides() -> None:
+    canvas, draw = slide_canvas()
+    title(draw, "2026 비 마이 에이전트 공모전", "툴핏 ToolFit")
+    draw.text((110, 337), "대학생·취업준비생을 위한 PlayMCP 도구함 추천", font=font(50, "Bold"), fill=WHITE)
+    draw.text((110, 420), "상황 문장 한 번으로, 지금 쓸 도구와 사용 예시까지", font=font(41), fill=MUTED)
+    panel(draw, (110, 558, 1320, 791))
+    draw.text((154, 596), "5가지 상황 질문", font=font(53, "ExtraBold"), fill=MINT)
+    draw.text((154, 687), "상황에 맞는 PlayMCP 서버 3~10개와 추천 이유", font=font(39), fill=WHITE)
+    canvas.save(SLIDES / "s1-title.png")
+
+    canvas, draw = slide_canvas()
+    title(draw, "PlayMCP 공개 목록", "내 상황에는 어떤 도구가 맞을까?")
+    for bounds, number, label in (
+        ((108, 338, 896, 711), "516개", "등록·승인된 MCP 서버"),
+        ((928, 338, 1812, 711), "347개 · 67.2%", "최근 한 달 호출 0회"),
+    ):
+        panel(draw, bounds)
+        x, y = bounds[:2]
+        draw.text((x + 43, y + 76), number, font=font(91, "ExtraBold"), fill=MINT)
+        draw.text((x + 46, y + 240), label, font=font(43, "Bold"), fill=WHITE)
+    draw.text((110, 777), "출처  2026년 12월 4일 PlayMCP 공개 목록 스냅숏", font=font(31), fill=MUTED)
+    canvas.save(SLIDES / "s1-problem.png")
+
+    canvas, draw = slide_canvas()
+    title(draw, "재현성 확인", "같은 코드, 같은 추천 순서")
+    panel(draw, (108, 343, 1812, 546))
+    draw.text((150, 382), "한 줄 코드", font=font(34, "Bold"), fill=MUTED)
+    draw.text((150, 447), "1a 2ab 3d 4ad 6a", font=font(52, "ExtraBold"), fill=WHITE)
+    draw.text((820, 382), "응답의 정규 프로필 코드", font=font(34, "Bold"), fill=MUTED)
+    draw.text((820, 447), "q1a.q2ab.q3d.q4ad.q6a", font=font(47, "Bold"), fill=WHITE)
+    draw.text((113, 628), "라이브 8회 / 8회 일치", font=font(74, "ExtraBold"), fill=MINT)
+    draw.text((118, 755), "코드 시나리오와 분야 탐색에서 서버 이름과 순서 대조", font=font(38), fill=MUTED)
+    canvas.save(SLIDES / "s3-repeat.png")
+
+    canvas, draw = slide_canvas()
+    title(draw, "시스템 구성", "상황 해석에서 도구함 추천까지")
+    blocks = [
+        ("사용자", "상황 문장\n또는 한 줄 코드"),
+        ("빌더 에이전트", "Sonnet 5.5\n선택지 해석"),
+        ("툴핏 MCP 서버", "도구 4개\n두 단계 추천 계산"),
+        ("고정 데이터", "516개 스냅숏\n5문항 · 14태그"),
+    ]
+    for index, (label, body) in enumerate(blocks):
+        x = 108 + index * 442
+        panel(draw, (x, 357, x + 378, 640))
+        draw.text((x + 28, 402), label, font=font(41, "ExtraBold"), fill=MINT)
+        draw.multiline_text((x + 28, 493), body, font=font(36), spacing=14, fill=WHITE)
+        if index < len(blocks) - 1:
+            draw.line((x + 385, 498, x + 429, 498), fill=MINT, width=4)
+            draw.line((x + 416, 485, x + 430, 498, x + 416, 511), fill=MINT, width=4)
+    draw.text((110, 743), "get_questions   ·   recommend_toolbox   ·   explain_tool   ·   find_tools",
+              font=font(32, "Bold"), fill=MUTED)
+    canvas.save(SLIDES / "s6-architecture.png")
+
+    canvas, draw = slide_canvas()
+    title(draw, "직접 재현하기", "툴핏 ToolFit")
+    draw.text((110, 315), "대학생·취업준비생을 위한 PlayMCP 도구함 추천", font=font(46, "Bold"), fill=WHITE)
+    panel(draw, (108, 437, 1812, 795))
+    draw.text((151, 485), "운영 엔드포인트", font=font(38, "Bold"), fill=MINT)
+    draw.text((151, 566), ENDPOINT, font=font(39, "Bold"), fill=WHITE)
+    draw.text((151, 688), "실행 문장과 한 줄 코드   docs/test-scenarios.md", font=font(35), fill=MUTED)
+    canvas.save(SLIDES / "s7-closing.png")
+
+
+def elapsed(prefix: str) -> str:
+    result = (CAPTURES / f"{prefix}_result.txt").read_text(encoding="utf-8")
+    match = re.search(r"완료\s*·\s*([0-9]+(?:\.[0-9]+)?)초 소요", result)
+    if match is None:
+        raise ValueError(f"소요 시간 누락: {prefix}_result.txt")
+    return match[1]
+
+
+def shot(name: str, hold: float, *cues: str | Cue) -> Shot:
+    path = SLIDES / name[1:] if name.startswith("+") else CAPTURES / name
+    return Shot(path, hold, tuple(cue if isinstance(cue, Cue) else Cue(cue) for cue in cues))
+
+
+def result_shots(prefix: str, hold: float, *texts: str) -> tuple[Shot, ...]:
+    paths = sorted(CAPTURES.glob(f"{prefix}_3_result_*.png"))
+    return tuple(Shot(path, hold, (Cue(text),), 5) for path, text in zip(paths, texts, strict=True))
+
+
+def timeline() -> tuple[Scene, ...]:
+    nl, code, saramin, housing = map(elapsed, ("s2_nl", "s3_code", "s4a_saramin", "s4b_housing"))
+    return (
+        Scene("PlayMCP 탐색 문제", (
+            shot("+s1-title.png", 7.5, "툴핏입니다. 대학생과 취업준비생의 상황을 듣고 PlayMCP 도구함을 추천합니다."),
+            shot("s1_playmcp_home.png", 8.0, "카카오 PlayMCP에 공개된 서버는 공부와 취업, 생활에 필요한 다양한 일을 돕습니다."),
+            shot("s1_playmcp_list.png", 8.0, "목록에는 이름과 설명이 보입니다. 처음 접한 사람은 무엇부터 찾아야 할지 막막할 수 있습니다."),
+            shot("+s1-problem.png", 11.5, "공개된 516개 중 최근 한 달 동안 호출이 없었던 서버는 347개, 67.2퍼센트였습니다.",
+                 "툴핏은 다섯 가지 상황 질문으로 이 목록에서 지금 쓸 도구를 골라 줍니다."),
+        ), "s1-problem"),
+        Scene("자연어 한 번으로 추천", (
+            shot("s2_nl_1_input.png", 13.5, "하반기 공채를 준비하는 4학년 학생을 예로 들겠습니다.",
+                 "본가에서 통학하며 자소서와 면접, 팀플 일정을 챙기고 인증 없이 쓸 도구를 원한다고 입력합니다."),
+            shot("s2_nl_2_running.png", float(nl), "에이전트가 1, 2, 3, 4, 6번 질문에 대한 답을 추론해 추천 도구를 호출합니다.",
+                 f"이 화면에서 응답이 돌아오기까지 {nl}초가 걸렸습니다."),
+            *result_shots("s2_nl", 4.5,
+                 "응답 상단에 추론한 답과 정규 프로필 코드가 나옵니다.",
+                 "첫 추천은 자기소개서 문장을 다듬는 도구입니다.",
+                 "사람인 채용 검색과 기업 분석 도구가 이어집니다.",
+                 "생활 계산과 할 일 관리 도구도 포함합니다.",
+                 "항목마다 추천 이유와 따라 쓸 문구가 나옵니다.",
+                 "여섯 개 모두 로그인이나 별도 인증 없이 쓸 수 있습니다."),
+        ), "s2_nl_3_result_01"),
+        Scene("한 줄 코드 재실행", (
+            shot("s3_code_1_input.png", 12.0, "추론한 답을 같은 조건으로 다시 실행할 수 있습니다.",
+                 Cue("이번에는 1a 2ab 3d 4ad 6a, 이 한 줄만 입력합니다.",
+                     "이번에는 일 에이, 이 에이비, 삼 디, 사 에이디, 육 에이. 이 한 줄만 입력합니다.")),
+            shot("s3_code_2_running.png", float(code), f"코드를 보내면 추천 도구를 바로 호출합니다. 이 실행은 {code}초가 걸렸습니다."),
+            *result_shots("s3_code", 4.5,
+                 "자연어 입력 때와 같은 정규 코드가 표시됩니다.",
+                 "상위 목록에 문장 다듬기와 사람인이 다시 나옵니다.",
+                 "기업 분석, 생활 계산, 할 일 도구 순서도 같습니다.",
+                 "여섯 번째 공공기관 채용 도구까지 순서가 같습니다."),
+            shot("+s3-repeat.png", 10.0, "앞선 결과와 도구 이름, 순서, 서버 링크가 모두 일치합니다.",
+                 "별도 운영 점검에서도 코드와 분야 탐색을 반복해 여덟 번 모두 이름과 순서가 같았습니다."),
+        ), "s3-repeat"),
+        Scene("후속 요청 · 이름으로 상세", (
+            shot("s4a_saramin_1_input.png", 5.7, "추천 목록에서 궁금한 도구가 있으면 이름으로 묻습니다."),
+            shot("s4a_saramin_2_running.png", float(saramin), f"‘사람인 자세히 알려줘’라고 입력했습니다. 상세 응답에는 {saramin}초가 걸렸습니다."),
+            *result_shots("s4a_saramin", 3.7,
+                 "서버 아이디와 링크, 인증 방식을 확인할 수 있습니다.",
+                 "직무와 지역에 맞는 채용 공고를 찾습니다.",
+                 "제공 도구는 여덟 가지입니다.",
+                 "바로 써 볼 수 있는 질문 예시도 있습니다."),
+        ), "s4a_saramin_3_result_01"),
+        Scene("후속 요청 · 분야 탐색", (
+            shot("s4b_housing_1_input.png", 5.7, "이번에는 ‘자취·주거 쪽 도구 더 보여줘’라고 입력합니다."),
+            shot("s4b_housing_2_running.png", float(housing), f"분야를 기준으로 목록을 넓혀 봅니다. 이 화면의 응답 시간은 {housing}초였습니다."),
+            *result_shots("s4b_housing", 3.7,
+                 "매물 검색과 청년 지원 정보가 나옵니다.",
+                 "계약 계산과 전세 안심 확인 도구도 보입니다.",
+                 "다섯 개의 도구 모두 링크로 열 수 있습니다."),
+        ), "s4b_housing_3_result_01"),
+        Scene("PlayMCP 상세 페이지 확인", (
+            shot("s5_playmcp_119.png", 21.0,
+                 "추천에서 제공한 사람인 링크를 열면 PlayMCP의 실제 서버 상세 페이지로 연결됩니다.",
+                 "페이지에서 서버가 제공하는 기능과 인증 방식, 호출 내역을 확인할 수 있습니다.",
+                 "필요한 도구를 내 도구함에 담고, 추천 응답에 적힌 예시 문구로 대화를 시작합니다."),
+        ), "s5_playmcp_119"),
+        Scene("시스템 구성과 운영 화면", (
+            shot("+s6-architecture.png", 14.5, "사용자 요청은 빌더의 소넷 5.5 에이전트가 받아 툴핏 서버의 도구를 호출합니다.",
+                 "툴핏 서버는 고정된 516개 스냅숏과 다섯 질문, 열네 태그를 이용해 추천을 계산합니다."),
+            shot("s6_builder_flow.png", 7.5, "빌더 흐름에는 채팅 입력, 에이전트, 채팅 출력이 있고 에이전트에 툴핏 도구를 연결합니다."),
+            shot("s6_mcp_server.png", 7.5, "원격 MCP 서버의 네 도구가 질문 조회와 추천, 상세 조회, 분야 탐색을 맡습니다."),
+            shot("s6_releases.png", 7.5, "추천 계산은 핵심 필요를 먼저 채우고 남은 자리를 배분합니다. 화면은 운영 중인 릴리즈입니다."),
+        ), "s6-architecture"),
+        Scene("재현 안내와 마무리", (
+            shot("+s7-closing.png", 24.5,
+                 "심사위원은 화면의 운영 엔드포인트와 함께 제출한 테스트 시나리오를 사용할 수 있습니다.",
+                 "시나리오의 문장이나 한 줄 코드를 그대로 보내면 추천 결과를 직접 확인할 수 있습니다.",
+                 "내 공부와 취업 상황에서 바로 쓸 도구함을 찾는 툴핏이었습니다. 감사합니다."),
+        ), "s7-closing"),
+    )
+
+
+def choose_voice() -> str:
+    voices = run("say", "-v", "?", capture=True).decode()
+    korean = [line.split("ko_KR", 1)[0].strip() for line in voices.splitlines() if "ko_KR" in line]
+    if not korean:
+        raise RuntimeError("macOS 설정에서 한국어 음성을 추가하세요.")
+    if any(name.startswith("Yuna") for name in korean):
+        return "Yuna"
+    return next((name for name in korean if name.startswith("Flo")), korean[0])
+
+
+def speech(cue: Cue, voice: str, rate: int, scratch: Path) -> bytes:
+    text = cue.read_as or cue.text.replace("PlayMCP", "플레이 엠씨피").replace("MCP", "엠씨피")
+    path = scratch / "cue.aiff"
+    run("say", "-v", voice, "-r", str(rate), "-o", str(path), text)
+    return run("ffmpeg", "-v", "error", "-i", str(path), "-ar", str(SAMPLE_RATE), "-ac", "1", "-f", "s16le", "-", capture=True)
+
+
+def lines_for(text: str, typeface: ImageFont.FreeTypeFont) -> list[str]:
+    lines: list[str] = []
+    line = ""
+    for word in text.split():
+        merged = f"{line} {word}" if line else word
+        if line and typeface.getlength(merged) > 1560:
+            lines.append(line)
+            line = word
+        else:
+            line = merged
+    lines.append(line)
+    if len(lines) > 2 or any(typeface.getlength(line) > 1560 for line in lines):
+        raise ValueError(f"자막 길이 초과: {text}")
+    return lines
+
+
+def composite(path: Path, lines: list[str], destination: Path) -> None:
+    with Image.open(path) as source:
+        if path.parent == SLIDES:
+            frame = source.convert("RGBA")
+        else:
+            resized = ImageOps.contain(source.convert("RGB"), (1888, 936), Image.Resampling.LANCZOS)
+            frame = Image.new("RGBA", (WIDTH, HEIGHT), BG)
+            frame.paste(resized, ((WIDTH - resized.width) // 2, (952 - resized.height) // 2))
+    subtitle = Image.new("RGBA", frame.size)
+    draw = ImageDraw.Draw(subtitle)
+    caption_font = font(44, "Bold")
+    widths = [caption_font.getlength(line) for line in lines]
+    box_width = round(max(widths)) + 80
+    top = 1031 - 53 * len(lines)
+    draw.rounded_rectangle(((WIDTH - box_width) // 2, top - 10, (WIDTH + box_width) // 2, 1044), 13, fill=(0, 0, 0, 210))
+    for index, line in enumerate(lines):
+        draw.text((WIDTH / 2, top + 53 * index), line, font=caption_font, fill="white", anchor="mt")
+    Image.alpha_composite(frame, subtitle).convert("RGB").save(destination)
+
+
+def stamp(frames: int, srt: bool = False) -> str:
+    milliseconds = round(frames * 1000 / FPS)
+    minutes, rest = divmod(milliseconds, 60_000)
+    seconds, millis = divmod(rest, 1000)
+    if srt:
+        return f"{minutes // 60:02d}:{minutes % 60:02d}:{seconds:02d},{millis:03d}"
+    return f"{minutes}:{seconds:02d}.{millis:03d}"
+
+
+def narrate_shot(item: Shot, voice: str, scratch: Path) -> tuple[list[bytes], list[int]]:
+    rate = 155
+    while True:
+        spoken = [speech(cue, voice, rate, scratch) for cue in item.cues]
+        required = [(len(pcm) + PCM_BYTES_PER_FRAME - 1) // PCM_BYTES_PER_FRAME + 7 for pcm in spoken]
+        frames = max(round(item.hold * FPS), sum(required))
+        if item.max_seconds is None or frames <= round(item.max_seconds * FPS):
+            break
+        rate += 12
+        if rate > 215:
+            raise ValueError(f"결과 캡처에 내레이션이 맞지 않습니다: {item.path.name}")
+    idle = frames - sum(required)
+    quotient, remainder = divmod(idle, len(required))
+    durations = [count + quotient + (index < remainder) for index, count in enumerate(required)]
+    return spoken, durations
+
+
+def ffprobe(path: Path) -> dict:
+    return json.loads(run("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path), capture=True))
+
+
+def write_readme(voice: str, starts: list[tuple[str, int, int, str]], frames: int, video: Path) -> None:
+    rows = "\n".join(
+        f"| {index:02d} | {title_} | {stamp(start)} | {stamp(end - start)} | [PNG](check/scene-{index:02d}.png) |"
+        for index, (title_, start, end, _) in enumerate(starts, 1)
+    )
+    times = ", ".join(f"{name} {elapsed(prefix)}초" for name, prefix in (
+        ("자연어 추천", "s2_nl"), ("코드 재실행", "s3_code"), ("사람인 상세", "s4a_saramin"), ("주거 탐색", "s4b_housing"),
+    ))
+    (DEMO / "README.md").write_text(f"""# 툴핏 시연 영상 초안
+
+`toolfit-demo.mp4`는 {stamp(frames)} 길이의 1920×1080 영상입니다. H.264, yuv420p, 30 fps와 AAC 음성을 사용합니다. 파일 크기는 {video.stat().st_size:,}바이트입니다. macOS `say`의 **{voice}** 목소리로 내레이션을 만들었습니다.
+
+## 다시 만들기
+
+macOS에서 `uv`, `ffmpeg`, `ffprobe`를 설치하고 `~/Library/Fonts`에 나눔고딕 Regular, Bold, ExtraBold를 두세요. 저장소 루트에서 실행하세요.
+
+```sh
+uv run --no-project --with pillow python demo/build_video.py
+```
+
+스크립트는 `demo/captures`의 PNG와 결과 텍스트를 읽고 `slides/`, `audio/`, `check/`, SRT와 MP4를 다시 만듭니다. 화면에 표시한 실측값은 {times}입니다. 시작 시각과 길이는 실제 음성에 맞춰 계산합니다.
+
+## 장면 시작 시각
+
+| 장면 | 내용 | 시작 | 길이 | 검수 프레임 |
+| --- | --- | --- | --- | --- |
+{rows}
+
+대본의 장면 4는 이름 상세와 분야 탐색을 각각 표시했습니다.
+
+## 업로드 전 확인
+
+- 영상 전체를 재생하고 음량과 자막을 확인하세요. 작은 화면에서도 프로필 코드와 결과 목록이 읽히는지 확인하세요.
+- 캡처에 계정 이메일, 키, 토큰이 보이는지 프레임별로 한 번 더 확인하세요.
+- 엔딩의 운영 주소와 `docs/test-scenarios.md` 안내가 최종 제출물과 일치하는지 확인하세요.
+- 링크 공개로 올린 뒤 로그인 없이 시청되는지 확인하세요.
+""", encoding="utf-8")
+
+
+def build() -> None:
+    for directory in (SLIDES, AUDIO, CHECK):
+        directory.mkdir(exist_ok=True)
+    build_slides()
+    voice = choose_voice()
+    current = 0
+    cues: list[str] = []
+    concat = ["ffconcat version 1.0"]
+    starts = []
+    all_pcm = bytearray()
+    typeface = font(44, "Bold")
+    with tempfile.TemporaryDirectory(prefix="render-", dir=DEMO) as temp:
+        scratch = Path(temp)
+        for index, scene in enumerate(timeline(), 1):
+            show_from = current
+            check_at = None
+            scene_pcm = bytearray()
+            for item in scene.shots:
+                spoken, durations = narrate_shot(item, voice, scratch)
+                if item.path.stem == scene.check_stem:
+                    check_at = current + min(FPS, durations[0] // 2)
+                for cue, pcm, duration in zip(item.cues, spoken, durations, strict=True):
+                    name = f"cue-{len(cues):03d}.png"
+                    text = lines_for(cue.text, typeface)
+                    composite(item.path, text, scratch / name)
+                    concat.extend((f"file {name}", "option framerate 30", f"duration {duration / FPS:.9f}"))
+                    end = current + duration
+                    cues.append(f"{len(cues)+1}\n{stamp(current, True)} --> {stamp(end, True)}\n" + "\n".join(text))
+                    scene_pcm.extend(pcm.ljust(duration * PCM_BYTES_PER_FRAME, b"\0"))
+                    current = end
+            assert check_at is not None
+            starts.append((scene.title, show_from, current, str(check_at / FPS)))
+            all_pcm.extend(scene_pcm)
+            run("ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SAMPLE_RATE), "-ac", "1", "-i", "-",
+                "-c:a", "pcm_s16be", str(AUDIO / f"scene-{index:02d}.aiff"), data=scene_pcm)
+            print(f"{index:02d} {stamp(show_from)} ~ {stamp(current)} {scene.title}", flush=True)
+
+        if not 4 * 60 * FPS <= current < 5 * 60 * FPS:
+            raise ValueError(f"영상 길이가 목표 범위를 벗어났습니다: {stamp(current)}")
+        concat.extend((f"file {name}", "option framerate 30"))
+        playlist = scratch / "frames.ffconcat"
+        playlist.write_text("\n".join(concat) + "\n", encoding="utf-8")
+        sound = scratch / "narration.wav"
+        with wave.open(str(sound), "wb") as audio:
+            audio.setparams((1, 2, SAMPLE_RATE, 0, "NONE", "not compressed"))
+            audio.writeframes(all_pcm)
+
+        video = DEMO / "toolfit-demo.mp4"
+        run("ffmpeg", "-hide_banner", "-loglevel", "warning", "-y", "-f", "concat", "-safe", "0", "-i", str(playlist),
+            "-i", str(sound), "-map", "0:v:0", "-map", "1:a:0", "-frames:v", str(current), "-vf", "fps=30",
+            "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "128k", "-ar", str(SAMPLE_RATE),
+            "-movflags", "+faststart", str(video))
+        (DEMO / "toolfit-demo.srt").write_text("\n\n".join(cues) + "\n", encoding="utf-8")
+        for index, (_, _, _, position) in enumerate(starts, 1):
+            run("ffmpeg", "-v", "error", "-y", "-ss", position, "-i", str(video), "-frames:v", "1",
+                str(CHECK / f"scene-{index:02d}.png"))
+
+    probe = ffprobe(video)
+    picture, sound = probe["streams"]
+    assert (picture["codec_name"], picture["pix_fmt"], picture["width"], picture["height"], picture["r_frame_rate"]) == (
+        "h264", "yuv420p", WIDTH, HEIGHT, "30/1"
+    )
+    assert sound["codec_name"] == "aac" and float(probe["format"]["duration"]) < 300
+    write_readme(voice, starts, current, video)
+    print(f"{video.name} | {probe['format']['duration']}초 | {video.stat().st_size:,} bytes | {voice}")
+
+
+if __name__ == "__main__":
+    build()
