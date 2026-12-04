@@ -245,6 +245,41 @@ def test_explain_tool_truncates_descriptions(catalog):
     assert details["total_tool_call_count"] == 30
 
 
+def test_explain_tool_by_partial_name_returns_same_detail_as_id(catalog):
+    details = explain_tool(catalog, name="마감 확인")
+    assert details["id"] == "10"
+    assert details == explain_tool(catalog, server_id="10")
+
+
+def test_explain_tool_name_ignores_whitespace_and_case(catalog):
+    original = catalog.servers["2"]
+    servers = {**catalog.servers, "2": replace(original, name="StartUp Labs")}
+    details = explain_tool(replace(catalog, servers=servers), name="  sTArT\tUp  lA  ")
+    assert details["id"] == "2"
+    assert details["name"] == "StartUp Labs"
+
+
+def test_explain_tool_lists_at_most_ten_candidates_in_monthly_then_id_order(catalog):
+    servers = {server.id: replace(server, name=f"공통 서버 {server.id}") for server in catalog.servers.values()}
+    payload = explain_tool(replace(catalog, servers=servers), name="공통")
+    expected = ["98", "8", "2", "10", "21", "41", "42", "43", "99", "5"]
+    assert payload["candidates"] == [{"id": server_id, "name": f"공통 서버 {server_id}"} for server_id in expected]
+    assert "server_id에 입력하세요" in payload["instructions"]
+
+
+@pytest.mark.parametrize(("arguments", "message"), [
+    ({"name": "일치하지 않는 이름"}, "이름의 일부로 다시 찾거나 서버 ID를 입력하세요"),
+    ({"name": "   \t"}, "빈칸이 아닌 문자열로 입력하세요"),
+    ({"name": None}, "빈칸이 아닌 문자열로 입력하세요"),
+    ({"server_id": "21", "name": "채용"}, "server_id와 name 중 하나만 입력하세요"),
+    ({"server_id": "21", "name": None}, "server_id와 name 중 하나만 입력하세요"),
+    ({}, "server_id와 name 중 하나만 입력하세요"),
+])
+def test_explain_tool_name_errors_show_a_correction(catalog, arguments, message):
+    with pytest.raises(InputError, match=message):
+        explain_tool(catalog, **arguments)
+
+
 def test_find_tools_runs_the_same_ranking(catalog):
     tools = find_tools(catalog, tag="job_search")["tools"]
     assert [tool["id"] for tool in tools] == ["2", "10", "21", "8", "9"]

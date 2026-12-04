@@ -116,10 +116,31 @@ def _first_sentence(description: str) -> str:
     return re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*|\n", description.strip(), maxsplit=1)[0].rstrip()
 
 
-def explain_tool(catalog: Catalog, *, server_id: object) -> dict[str, Any]:
-    if not isinstance(server_id, str) or server_id not in catalog.servers:
-        raise InputError(f"모르는 서버 ID {server_id!r}입니다. recommend_toolbox나 find_tools 결과의 id를 문자열로 입력하세요.")
-    server = catalog.servers[server_id]
+def _name_for_search(name: str) -> str:
+    return "".join(name.split()).casefold()
+
+
+def explain_tool(catalog: Catalog, *, server_id: object = _MISSING, name: object = _MISSING) -> dict[str, Any]:
+    if (server_id is _MISSING) == (name is _MISSING):
+        raise InputError("server_id와 name 중 하나만 입력하세요. 서버 ID가 없으면 name에 서버 이름을 넣으세요.")
+    if name is _MISSING:
+        if not isinstance(server_id, str) or server_id not in catalog.servers:
+            raise InputError(f"모르는 서버 ID {server_id!r}입니다. recommend_toolbox나 find_tools 결과의 id를 문자열로 입력하세요.")
+        server = catalog.servers[server_id]
+    else:
+        if not isinstance(name, str) or not (query := _name_for_search(name)):
+            raise InputError("name에 서버 이름의 일부를 빈칸이 아닌 문자열로 입력하세요. 예: 사람인")
+        matches = [server for server in catalog.servers.values() if query in _name_for_search(server.name)]
+        if not matches:
+            raise InputError(f"{name!r}을 포함하는 서버 이름이 없습니다. 이름의 일부로 다시 찾거나 서버 ID를 입력하세요.")
+        if len(matches) > 1:
+            matches.sort(key=lambda server: (-server.monthly, int(server.id), server.id))
+            return {
+                "candidates": [{"id": server.id, "name": server.name} for server in matches[:10]],
+                "instructions": "후보에서 원하는 서버를 고른 뒤 그 서버의 id를 server_id에 입력하세요.",
+            }
+        server = matches[0]
+
     return {
         "id": server.id,
         "name": server.name,

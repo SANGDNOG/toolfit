@@ -1,0 +1,25 @@
+[
+ {
+  "id": "s1",
+  "input": "1a 2ab 3d 4ad 6a",
+  "expect_names_in_order": ["자연스러운 문장 mcp", "사람인", "OpenDART MCP Server", "한국 생활 법정 계산기 - Korea Life Calc", "카카오톡 나챗방", "kr-gov-job-mcp"],
+  "expect_profile_code": "q1a.q2ab.q3d.q4ad.q6a"
+ },
+ {
+  "id": "s2",
+  "input": "1b 2bc 3a 4ab 6b",
+  "expect_names_in_order": ["금융상품 금리비교", "우리의식탁", "카카오톡 나챗방", "청년줍줍", "책잇슈", "카카오맵"],
+  "expect_profile_code": "q1b.q2bc.q3a.q4ab.q6b"
+ },
+ {
+  "id": "s3",
+  "input": "1c 2de 3a 4ad 6b",
+  "expect_names_in_order": ["CerToday 자격증 일정·응시자격", "무디의 영어단어장", "금융상품 금리비교", "청년줍줍", "데일리 토익", "저메추 MCP - 음식 및 가공식품 영양성분"],
+  "expect_profile_code": "q1c.q2de.q3a.q4ad.q6b"
+ },
+ {
+  "id": "s6",
+  "input": "자취·주거 쪽 도구 더 보여줘",
+  "expect_names_in_order": ["부동산 매물 검색", "청년줍줍", "전월세 도우미 - Lease Helper", "전세안심 체크", "집은 줍니까?"]
+ }
+]

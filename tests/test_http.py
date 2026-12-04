@@ -46,6 +46,12 @@ def test_streamable_http_tools_and_health(server_url, endpoint):
                     assert not details.isError
                     assert details.structuredContent["name"] == "공부와 채용"
                     assert details.structuredContent["starter_messages"] == recommendation.structuredContent["toolbox"][2]["starter_messages"]
+                    named_details = await client.call_tool("explain_tool", {"name": "공부 와 채용"})
+                    assert not named_details.isError
+                    assert named_details.structuredContent == details.structuredContent
+                    candidates = await client.call_tool("explain_tool", {"name": "채용"})
+                    assert not candidates.isError
+                    assert len(candidates.structuredContent["candidates"]) > 1
 
                     found = await client.call_tool("find_tools", {"tag": "job_search"})
                     assert not found.isError
@@ -59,6 +65,8 @@ def test_streamable_http_tools_and_health(server_url, endpoint):
                         ("recommend_toolbox", {"answers": {}, "profile_code": "-.-.-.-.-"}, "하나만 입력하세요"),
                         ("recommend_toolbox", {"answers": {}, "max_tools": "6"}, "정수로 입력하세요"),
                         ("explain_tool", {"server_id": "missing"}, "id를 문자열로 입력하세요"),
+                        ("explain_tool", {"name": "일치하지 않는 이름"}, "이름의 일부로 다시 찾거나"),
+                        ("explain_tool", {"server_id": "21", "name": "채용"}, "server_id와 name 중 하나만 입력하세요"),
                         ("find_tools", {"tag": "missing"}, "다음 태그 ID 중 하나를 입력하세요"),
                         ("find_tools", {}, "필수 입력 tag"),
                     ]:

@@ -69,7 +69,8 @@ TOOLS = (
         name="explain_tool",
         description=(
             "사용자가 PlayMCP 서버 하나의 기능, 인증 또는 사용 예시를 더 알고 싶을 때 호출합니다. "
-            "추천이나 태그 검색 결과에 나온 서버 ID를 server_id에 문자열로 넘기세요. "
+            "서버 ID를 알면 server_id에 문자열로 넘기고, 이름만 알면 name에 서버 이름의 일부를 넣으세요. 두 입력 중 하나만 사용합니다. "
+            "응답에 candidates가 있으면 이름과 ID를 보여 주고 어떤 서버를 원하는지 물어보세요. 선택한 ID로 다시 호출하세요. "
             "서버가 하는 일과 제공 도구를 간단히 소개하고 상세 링크, 인증 방식과 바로 쓸 수 있는 문구를 보여 주세요."
         ),
         inputSchema={
@@ -77,10 +78,14 @@ TOOLS = (
             "properties": {
                 "server_id": {
                     "type": "string",
-                    "description": "추천 또는 태그 검색 결과에 나온 PlayMCP 서버의 id를 그대로 문자열로 보냅니다.",
+                    "description": "추천, 태그 검색 또는 이름 검색 후보에서 받은 서버 id를 그대로 문자열로 보냅니다. name과 함께 보낼 수 없습니다.",
+                },
+                "name": {
+                    "type": "string",
+                    "description": "서버 이름이나 이름의 일부를 보냅니다. 예: 사람인. 공백과 대소문자는 무시합니다. server_id와 함께 보낼 수 없습니다.",
                 },
             },
-            "required": ["server_id"],
+            "oneOf": [{"required": ["server_id"]}, {"required": ["name"]}],
             "additionalProperties": False,
         },
     ),
