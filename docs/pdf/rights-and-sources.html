@@ -1,0 +1,76 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>rights-and-sources</title><style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; font-size: 10.5pt; line-height: 1.6; color: #1a1a1a; }
+h1 { font-size: 17pt; border-bottom: 2px solid #333; padding-bottom: 4px; }
+h2 { font-size: 13.5pt; margin-top: 18px; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt; }
+th, td { border: 1px solid #bbb; padding: 4px 6px; vertical-align: top; }
+th { background: #f0f0f0; }
+code { font-family: Menlo, monospace; font-size: 9pt; background: #f4f4f4; padding: 0 2px; word-break: break-all; }
+pre { background: #f6f6f6; padding: 8px; font-size: 8.5pt; white-space: pre-wrap; word-break: break-all; }
+blockquote { border-left: 3px solid #999; margin: 8px 0; padding: 2px 10px; color: #333; background: #fafafa; }
+.mermaid { text-align: center; margin: 10px 0; }
+ .mermaid svg { max-width: 120mm !important; height: auto; } blockquote ul { margin: 4px 0; }</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script></head>
+<body><h1>권리·출처 및 이용 조건 정리 (초안)</h1>
+<blockquote>
+<p><strong>문서 목적</strong>: 2026 비 마이 에이전트 공모전 제출 시 외부 데이터·오픈소스·플랫폼의 출처와 권리 관계를 명확히 밝히기 위한 참고 자료.</p>
+</blockquote>
+<hr />
+<h2>1. 독창성 및 타 공모전 출품 여부</h2>
+<ul>
+<li><strong>작품 독창성</strong>: 툴핏(ToolFit)은 본 공모전을 위해 새롭게 설계·구현한 작품이며, 다른 공모전에 출품한 이력이 없습니다.</li>
+<li>⚠️ <strong>[사용자 확인 필요]</strong>: 제출 전 참가자(팀) 기준 타 공모전 중복 출품·수상 이력이 없음을 최종 확인한 뒤 서명·제출하세요.</li>
+</ul>
+<hr />
+<h2>2. PlayMCP 공개 목록 데이터</h2>
+<ul>
+<li><strong>수집 출처 및 방법</strong>: 카카오 PlayMCP 공개 목록 API(<code>https://playmcp.kakao.com/api/v1/mcps?page={page}&amp;sortBy=FEATURED_LEVEL&amp;pageSize=12</code>)를 통해 로그인 없이 공개 응답되는 데이터를 수집했다(<code>data/snapshot-meta.json</code> 기록).</li>
+<li><strong>수집 시각 및 규모</strong>: <strong>2026-12-04T09:31:04+09:00</strong>, 총 <strong>516개</strong>(<code>APPROVED</code> 상태) 서버, 현재 축약본 SHA-256 <code>6f88f2799b9a1ab61f738f2869c966ea29d27f4c285cae1e65cc6a603b0413b9</code> (수집 원본 <code>original_sha256</code>: <code>ce603e0686d69dedfe14da74edb0074ec4c93aa98bf27c2a72f747ad44f0da6c</code>).</li>
+<li><strong>사용 범위</strong>: 수집 원본에서 <code>teamProfile.classification</code>의 사업자 정보·이미지 등 서버가 쓰지 않는 필드를 제거한 축약 스냅숏을 사용하며, 공개 메타데이터(<code>id</code>, <code>name</code>, <code>description</code>, <code>status</code>, <code>starterMessages</code>, <code>formattedTools</code>, <code>monthlyToolCallCount</code>, <code>totalToolCallCount</code>, <code>authConfigSummary</code>, <code>teamProfile.name</code>)만 로컬에 저장해 <strong>분류·점수 계산·추천 안내</strong>에 활용하고 실제 도구 실행은 하지 않는다.</li>
+<li><strong>원 서비스 연결</strong>: 추천 결과마다 PlayMCP 공식 상세 페이지 링크(<code>https://playmcp.kakao.com/mcp/{id}</code>)를 제공해 사용자가 원 서비스로 직접 이동해 도구함에 담도록 안내한다.</li>
+<li><strong>각 MCP 서버의 권리</strong>: 스냅숏에 포함된 516개 MCP 서버의 지식재산권·운영권·콘텐츠 권리는 모두 각 서버 제공자(<code>teamProfile.name</code> 등 원 저작자)에게 있다.</li>
+<li><strong>공개 API 문서 부재 및 확인 계획</strong>: 해당 목록 API는 PlayMCP 사이트 내부 공개 목록 API로 별도의 공식 개발자 문서가 공개되어 있지 않다. 공모전 운영 과정에서 데이터 활용 범위와 공개 목록 스냅숏 사용에 대한 운영사(카카오 / 공모전 운영사무국) 확인·안내를 거쳐 최종 제출한다.</li>
+</ul>
+<hr />
+<h2>3. 오픈소스 라이브러리 (<code>pyproject.toml</code> · <code>uv.lock</code> 기준)</h2>
+<p><code>pyproject.toml</code>에 명시된 직접 의존성과 <code>uv.lock</code>·설치된 패키지 메타데이터에서 확인한 버전 및 라이선스는 다음과 같다. (런타임: Python 3.12)</p>
+<table>
+<thead>
+<tr>
+<th>패키지명</th>
+<th>설치 버전 (<code>uv.lock</code>)</th>
+<th>라이선스</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mcp</code></td>
+<td><code>1.30.0</code></td>
+<td>MIT</td>
+<td>공식 Python MCP SDK (Streamable HTTP 서버 및 도구 정의)</td>
+</tr>
+<tr>
+<td><code>starlette</code></td>
+<td><code>1.10.0</code></td>
+<td>BSD-3-Clause</td>
+<td>ASGI 웹 프레임워크 (<code>/mcp</code>, <code>/</code>, <code>/healthz</code> 라우팅)</td>
+</tr>
+<tr>
+<td><code>uvicorn</code></td>
+<td><code>0.55.0</code></td>
+<td>BSD-3-Clause</td>
+<td>ASGI HTTP 서버 실행</td>
+</tr>
+</tbody>
+</table>
+<p><em>(개발·테스트 도구로 <code>pytest&gt;=8,&lt;10</code> 사용, 프로덕션 런타임 이미지에는 직접 의존성 중심 실행 구성)</em></p>
+<hr />
+<h2>4. AI 모델 및 실행 플랫폼</h2>
+<ul>
+<li><strong>에이전트 빌더 플랫폼</strong>: Be My Agent Builder (Agent <code>'툴핏'</code>/<code>toolfit</code> v1.1 운영 엔드포인트 <code>https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run</code> + 원격 MCP 서버 <code>'툴핏 서버'</code>/<code>toolfit-server</code> v1.0 · 커밋 <code>49ab76a</code> · Git 소스 빌드·1 vCPU·2GB·포트 8000 연결)</li>
+<li><strong>에이전트 모델</strong>: <code>claude-sonnet-5-5</code> (빌더 운영자 제공 Anthropic Claude)</li>
+<li><strong>역할 분리</strong>: 에이전트 모델은 자연어 이해·도구 호출·한국어 응답 정리만 담당하며, 추천 순위와 점수는 툴핏 MCP 서버의 결정적 알고리즘이 계산한다.</li>
+</ul><script>if (window.mermaid) { mermaid.initialize({ startOnLoad: true, theme: 'neutral', flowchart: { useMaxWidth: true } }); }</script></body></html>

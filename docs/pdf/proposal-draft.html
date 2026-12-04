@@ -1,0 +1,197 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>proposal-draft</title><style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; font-size: 10.5pt; line-height: 1.6; color: #1a1a1a; }
+h1 { font-size: 17pt; border-bottom: 2px solid #333; padding-bottom: 4px; }
+h2 { font-size: 13.5pt; margin-top: 18px; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt; }
+th, td { border: 1px solid #bbb; padding: 4px 6px; vertical-align: top; }
+th { background: #f0f0f0; }
+code { font-family: Menlo, monospace; font-size: 9pt; background: #f4f4f4; padding: 0 2px; word-break: break-all; }
+pre { background: #f6f6f6; padding: 8px; font-size: 8.5pt; white-space: pre-wrap; word-break: break-all; }
+blockquote { border-left: 3px solid #999; margin: 8px 0; padding: 2px 10px; color: #333; background: #fafafa; }
+.mermaid { text-align: center; margin: 10px 0; }
+ .mermaid svg { max-width: 120mm !important; height: auto; } blockquote ul { margin: 4px 0; }</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script></head>
+<body><h1>2026 비 마이 에이전트 공모전 기획(제안)서 본문 초안</h1>
+<blockquote>
+<p><strong>제출 메타 정보</strong>
+- <strong>작품명</strong>: 툴핏 (ToolFit, 가칭)
+  - <strong>다른 이름 후보</strong>: ① 캠퍼스툴박스 (CampusToolbox) ② 딱맞춤MCP (FitMCP)
+- <strong>한 줄 소개</strong>: 대학생·취업준비생에게 5가지 상황 질문을 던져, 카카오 PlayMCP 서버 516개 중 지금 당장 쓸 3~10개 도구함 세트를 이유·예시 문구와 함께 결정적으로 처방하는 원격 MCP 서버.
+- <strong>운영 엔드포인트</strong>: <code>https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run</code> (릴리즈 주소 <code>https://toolfit-3957fe.agent.be-myagent.ai</code>, 에이전트 <code>'툴핏'</code> v1.1 · 심사용 API 키는 운영사무국 안내에 따라 별도 제출)
+- <strong>시연 영상 링크</strong>: <code>{{TBD}}</code>
+- <strong>에이전트 모델 확정값</strong>: <code>claude-sonnet-5-5</code> (빌더 운영자 제공 Anthropic Claude)</p>
+</blockquote>
+<hr />
+<h2>1. 문제 정의 (Problem Definition)</h2>
+<h3>1.1 PlayMCP 도구는 많지만, 학생들은 '무엇을 물어야 할지' 모른다</h3>
+<p>2026년 12월 4일 수집한 PlayMCP 공개 목록 스냅숏(<code>data/playmcp-snapshot.json</code>) 기준, 등록·승인된 MCP 서버는 총 <strong>516개</strong>다. 그러나 이 가운데 최근 한 달간 호출 수가 0회인 서버가 <strong>347개(67.2%)</strong>에 달하며, 누적 호출 10회 미만의 휴면 상태 서버도 <strong>89개</strong>다.</p>
+<p>유용한 공공·생활·취업 MCP가 이미 많음에도 대학생과 취업준비생이 이를 도구함에 담지 못하는 이유는 두 가지다.</p>
+<ol>
+<li><strong>탐색의 막막함</strong>: 이미 PlayMCP에는 한 줄 의도로 도구를 찾는 검색형 서버(<code>Find-MCP</code>)가 존재한다. 하지만 "자취방 전세 계약할 때 뭘 확인해야 하지?", "공채 준비할 때 어떤 도구를 같이 묶어 써야 하지?"처럼 <strong>자신에게 필요한 도구의 이름이나 분야 자체를 모르는 초보자</strong>는 검색어부터 떠올리기 어렵다.</li>
+<li><strong>조합의 부재</strong>: 대학생·취준생의 하루는 학업·취업·주거·교통·식사가 얽혀 있다. 단일 도구를 하나씩 검색해 연결하기보다, 현재 상황에 맞는 <strong>3~10개 도구함 한 세트</strong>를 한 번에 구성해 주는 '진단형 큐레이션'이 필요하다.</li>
+</ol>
+<h3>1.2 핵심 이용 대상과 대표 상황 3가지</h3>
+<ul>
+<li><strong>상황 ① 하반기 공채를 준비하는 4학년 (본가 통학, 로그인 연동 비선호)</strong></li>
+<li>자소서 문장 다듬기, 채용 공고 탐색, 기업 재무·공시 분석, 면접장 이동 시간 계산이 동시에 필요하지만 인증 과정이 복잡한 도구는 부담스럽다.</li>
+<li><strong>상황 ② 학기 중 원룸에서 자취하는 2학년 (과제·팀플·식비·생활비 관리)</strong></li>
+<li>냉장고 재료로 한 끼를 해결하고, 생활비·청년 지원금을 챙기며, 팀플·할 일 메모와 전공 도서 대출까지 한꺼번에 관리하고 싶다.</li>
+<li><strong>상황 ③ 자격증과 어학 시험을 함께 준비하는 취준생 (OAuth 연동 허용)</strong></li>
+<li>국가기술자격증 시험 일정과 응시자격 확인, 내일배움카드 훈련과정 탐색, 매일 어휘·토익 복습을 병행해야 한다.</li>
+</ul>
+<hr />
+<h2>2. 해결 방법과 차별점 (Solution &amp; Differentiation)</h2>
+<h3>2.1 검색이 아니라 '상황 진단 + 도구함 묶음 처방'</h3>
+<p>툴핏은 사용자가 도구를 검색하게 하지 않는다. 대신 도구의 이름이나 기능을 전혀 몰라도 답할 수 있는 <strong>5개의 일상 상황 질문</strong>(<code>data/questions.json</code>, 선택지 총 24개)을 제시하고, 답변을 14개 학생·취준생 핵심 필요 태그로 환산해 <strong>가장 잘 맞는 도구함 한 세트(기본 6개, 3~10개 지정 가능)</strong>를 추천한다.</p>
+<h3>2.2 두 단계 결정적 추천 계산 (<code>docs/contract.md</code> 3장)</h3>
+<p>공모전 배점의 핵심인 <strong>"기획서대로 동작하는가"</strong>와 <strong>"같은 시나리오를 다시 실행하면 같은 결과가 나오는가"</strong>를 보장하기 위해, 추천 계산은 LLM 추론이 아닌 <strong>100% 결정적 수식</strong>으로 수행한다.</p>
+<ol>
+<li><strong>후보 필터링</strong>: 스냅숏 516개 중 대학생·취준생 적합도 <code>fit ≥ 1</code>(<strong>415개</strong>)이면서 사행성·데모 전용 등 제외 사유(<code>excluded_reason</code>, <strong>6개</strong>)가 없는 서버만 남긴다. <code>q6a</code>("로그인 없이 바로 쓸 수 있는 도구만") 선택 시 <code>OAUTH</code>(23개)·<code>TOKEN</code>(18개) 총 <strong>41개</strong>를 제외하고 <code>NONE</code>(<strong>475개</strong> 중 조건 충족 서버)만 남긴다.</li>
+<li><strong>서버 기본 점수 <code>m(s)</code></strong>: <code>act(s) = log10(1 + monthly)</code>, <code>q(s) = (1 + fit) × (1 + 0.3 × act(s))</code>, 인증 계수(<code>NONE</code> 또는 <code>login_ok</code>이면 <code>1.0</code>, 그 외 <code>0.7</code>), 휴면 계수(<code>monthly == 0</code>이고 <code>total &lt; 10</code>이면 <code>0.5</code>, 아니면 <code>1.0</code>)를 곱한다.</li>
+<li><strong>두 단계 선택 (핵심 채우기 + 나머지 탐욕 선택)</strong>:
+   - <strong>1단계 (핵심 채우기)</strong>: 필요도(<code>need[t]</code>) 상위 최대 3개 태그 각각에 대해, 해당 태그를 <strong>주 태그(<code>tags[0]</code>)</strong>로 가진 미선택 후보 중 <code>m(s)</code>가 가장 큰 서버 1개씩을 먼저 고른다. 넓은 범용 서버가 핵심 도구를 밀어내는 현상을 막기 위한 설계다.
+   - <strong>2단계 (나머지 채우기)</strong>: 남은 자리는 매 단계 <code>gain(s) = round(Σ_{t∈s.tags} rem[t] × m(s), 4)</code>가 가장 큰 서버를 고르고, 선택된 서버의 태그마다 남은 필요도 <code>rem[t]</code>를 절반(<code>rem[t] / 2</code>)으로 줄여 다양한 영역이 고르게 담기도록 한다.</li>
+<li><strong>이유와 학생 맞춤 사용 문구(<code>try_saying</code>)</strong>: 추천된 서버마다 기여도가 높은 사용자 답변을 최대 2개 인용해 이유를 만들고, <code>fit ≥ 2</code>·미제외 서버 <strong>237개</strong> 전부에 대해 실제 도구(<code>formattedTools</code>)로 실행 가능한 대학생·취준생 상황 문장 2개씩을 제공한다.</li>
+</ol>
+<hr />
+<h2>3. 시스템 구성 (Architecture)</h2>
+<p>툴핏은 Be My Agent Builder에서 <strong>Agent <code>'툴핏'</code>(<code>toolfit</code>)</strong>(카드 3장: 채팅 입력 → 에이전트(<code>claude-sonnet-5-5</code>) ← MCP 도구 → 채팅 출력)에 <strong>원격 MCP 서버 <code>'툴핏 서버'</code>(<code>toolfit-server</code>)</strong>의 도구 4개를 모두 연결한 구조다.</p>
+<div class="mermaid">flowchart TD
+    U["사용자 (대학생·취준생)"] -->|"상황 문장 또는 한 줄 코드 (예: 1a 2ab 3d 4ad 6a)"| B["빌더 Agent '툴핏' (toolfit)\n채팅 입력 → 에이전트(claude-sonnet-5-5) → 채팅 출력"]
+    B -->|"MCP Streamable HTTP (/mcp, /, 포트 8000)"| S["원격 MCP '툴핏 서버' (toolfit-server, v1.0)\n1 vCPU·2GB 컨테이너 1개 (Git 소스 빌드)"]
+    S -->|"초기화 시 SHA-256·규칙 검증"| D["고정 데이터 (data/)\n516개 축약 스냅숏·분류·질문·페르소나"]
+    S -->|"결정적 JSON 응답"| B
+    B -->|"순위·링크·이유·사용 문구 정리"| U
+</div>
+<h3>3.1 빌더 에이전트 카드 (<code>docs/agent-instructions.md</code>)</h3>
+<ul>
+<li><strong>빌더 구성</strong>: Agent <code>'툴핏'</code>(slug <code>toolfit</code>, 릴리즈 <code>v1.1</code> 운영 중), 플로우 <code>채팅 입력 → 에이전트(claude-sonnet-5-5) ← MCP 도구('툴핏 서버' v1.0, 도구 4개 모두) → 채팅 출력</code></li>
+<li><strong>모델</strong>: <code>claude-sonnet-5-5</code> (빌더 운영자 제공 Anthropic Claude)</li>
+<li><strong>지시문 설계(공백 포함 1,511자, <code>docs/agent-instructions.current.txt</code>)</strong>:</li>
+<li>웹 화면이 앞 대화를 기억하지 못하는 특성(Stateless)을 고려해, 상황 문장이 들어오면 되묻지 않고 <code>get_questions</code> → <code>recommend_toolbox(profile_code=...)</code>를 한 번에 연쇄 호출하고 추론한 <code>profile_code</code>를 상단에 공개한다(<code>answers</code> 객체 인자 대신 문자열 <code>profile_code</code>만 사용).</li>
+<li>서버 이름·URL·예시 문구를 모델이 지어내지 않고 도구 반환값만 출력하도록 엄격히 제한하며, <code>explain_tool</code>은 ID를 모를 때 <code>name</code> 검색을 호출한다.</li>
+</ul>
+<h3>3.2 원격 MCP 도구 카드 (<code>src/toolfit/</code>, Git 소스 빌드 배포)</h3>
+<p>루트 <code>Dockerfile</code>을 통해 Be My Agent Builder의 <strong>MCP Server 리소스(Git 소스 빌드, 서버 <code>'툴핏 서버'</code>, slug <code>toolfit-server</code>, 릴리즈 <code>v1.0</code> · 커밋 <code>49ab76a</code> 운영 중)</strong>로 배포하며, <strong>1 vCPU·2GB 컨테이너 1개</strong>, <strong>포트 8000</strong>에서 <code>GET /healthz</code> 상태 확인과 <code>/mcp</code>·<code>/</code> Streamable HTTP 엔드포인트를 제공한다. <code>recommend_toolbox</code>와 <code>find_tools</code> 모두 학생 맞춤 문구(<code>try_saying</code>)를 우선 반환하며, 원격 안정성을 위해 입력 상한(<code>profile_code</code> 200자, 이름·태그·ID 100자, HTTP 요청 본문 64KiB)을 적용한다. (질문 목록 표시 시 5번 문항 제거 후 기존 ID를 유지해 질문 번호가 <code>1·2·3·4·6</code>으로 노출되며 답 코드도 <code>6a</code>/<code>6b</code>를 사용한다.)</p>
+<table>
+<thead>
+<tr>
+<th>도구 이름</th>
+<th>역할</th>
+<th>입력</th>
+<th>주요 출력</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_questions</code></td>
+<td>상황 질문 5개와 선택지 코드 제공</td>
+<td>없음</td>
+<td>질문·선택지(id, label, type, max_select), 한 줄 답 안내</td>
+</tr>
+<tr>
+<td><code>recommend_toolbox</code></td>
+<td>결정적 추천 계산 수행</td>
+<td><code>profile_code</code>(에이전트 기본) 또는 <code>answers</code>, <code>max_tools?</code></td>
+<td>정규 <code>profile_code</code>, 상위 태그, 도구함(순위·링크·이유·사용 문구)</td>
+</tr>
+<tr>
+<td><code>explain_tool</code></td>
+<td>특정 PlayMCP 서버 상세 설명</td>
+<td><code>server_id</code> 또는 <code>name</code></td>
+<td>설명(400자), 도구 목록, 인증 방식, 호출 수, 태그·note</td>
+</tr>
+<tr>
+<td><code>find_tools</code></td>
+<td>특정 분야(태그) 도구 추가 탐색</td>
+<td><code>tag</code>, <code>limit?</code></td>
+<td>해당 태그 단일 필요 기준 상위 서버 목록(<code>try_saying</code> 우선 포함)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. 사용법 (Usage)</h2>
+<ol>
+<li><strong>상황 문장 입력</strong>: <em>"이번 하반기 공채를 준비하는 4학년이에요. 자소서랑 면접 준비가 급하고 로그인 없는 도구만 원해요."</em> → 에이전트가 질문을 확인해 답을 추론하고, 상단에 정규 <code>profile_code</code>와 함께 도구함 6개를 즉시 출력한다.</li>
+<li><strong>한 줄 코드 입력</strong>: <em>"1b 2bc 3a 4ab 6b"</em> → 질문 목록을 본 뒤 번호·문자 코드를 한 줄(공백·쉼표·마침표·세미콜론 구분)로 입력하면 <code>recommend_toolbox</code>가 즉시 같은 결과를 반환한다.</li>
+<li><strong>후속 요청</strong>: <em>"자취·주거·계약 관련 도구 더 보여줘"</em> (<code>find_tools</code>) 또는 <em>"사람인 자세히 알려줘"</em> (<code>explain_tool</code>)로 원하는 도구를 더 파고들 수 있다.</li>
+</ol>
+<hr />
+<h2>5. 테스트 시나리오 요약 (<code>docs/test-scenarios.md</code>)</h2>
+<p><code>docs/test-scenarios.md</code>(질문 SHA-256 <code>4ecc3d2cf092253170924ca349ca3614f2eebfcc4aea49272a4173168e928124</code>)에 심사위원이 그대로 복사해 실행할 수 있는 시나리오와 <code>curl</code> 호출 예시를 정리했으며(심사용 API 키는 운영사무국 안내에 따라 별도 제출), 배포 후 <code>scripts/endpoint/check_endpoint.py</code>로 운영 엔드포인트(<code>https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run</code>)를 자동 점검했다.</p>
+<p>운영 엔드포인트(<code>v1.1</code> → <code>'툴핏 서버' v1.0</code>) 라이브 점검 결과는 다음과 같다(2026-12-04 실측):</p>
+<ul>
+<li><strong>결정성·정확성 반복 검증 (<code>scripts/endpoint/check_endpoint.py --repeat 2</code>)</strong>: 코드 시나리오 <code>s1</code>·<code>s2</code>·<code>s3</code>와 분야 탐색 <code>s6</code>을 2회씩 <strong>총 8회</strong> 호출한 결과 <strong>8회 모두 추천 서버 이름과 순서가 기대와 100% 일치</strong>했고, 응답 시간은 <strong>6.5~9.6초</strong>였다(<code>v1.0</code> 시험에서도 동일 결과).</li>
+<li><strong>라이브 자연어·대화 기능 검증</strong>:</li>
+<li>공채 4학년 자연어(<em>"하반기 공채 준비하는 4학년이야. 본가에서 지하철로 통학하고, 자소서랑 면접 준비가 급해. 로그인 필요한 건 빼줘."</em>) → <strong>8.6초</strong>, 추론 코드 <code>q1a.q2a.q3d.q4c.q6a</code>, <code>1위 자연스러운 문장 mcp</code>, <code>2위 사람인</code>, <code>3위 카카오맵</code> 등 출력.</li>
+<li><em>"추천해줘"</em> → <strong>6.7초</strong>, 질문 5개(<code>1·2·3·4·6</code>번)를 코드와 함께 표시.</li>
+<li><em>"사람인 자세히 알려줘"</em> → <strong>6.8초</strong>, <code>explain_tool</code> 이름 검색 동작.</li>
+<li><em>"안녕"</em> → <strong>2.1초</strong>, 도구 호출 없이 역할 안내.</li>
+<li><strong>빌더 Playground 사전 실측</strong>: 코드 <code>1a 2ab 3d 4ad 6a</code> <strong>25.3초</strong>(시나리오 1 동일), 자격증·토익 자취 문장(시나리오 5) <strong>11.1초</strong>(추론 코드 <code>q1c.q2de.q3a.q4ad.q6b</code>, 시나리오 3 동일), <code>"사람인 자세히 알려줘"</code> <strong>7.7초</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>입력 예시</th>
+<th>기대 도구 호출</th>
+<th>기대 상위 추천 서버 (실제 실행 확인)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>코드 1 (<code>p1</code>)</td>
+<td><code>1a 2ab 3d 4ad 6a</code></td>
+<td><code>recommend_toolbox</code></td>
+<td>자연스러운 문장 mcp, 사람인, OpenDART MCP Server, 한국 생활 법정 계산기, 카카오톡 나챗방, kr-gov-job-mcp</td>
+</tr>
+<tr>
+<td>코드 2 (<code>p2</code>)</td>
+<td><code>1b 2bc 3a 4ab 6b</code></td>
+<td><code>recommend_toolbox</code></td>
+<td>금융상품 금리비교, 우리의식탁, 카카오톡 나챗방, 청년줍줍, 책잇슈, 카카오맵</td>
+</tr>
+<tr>
+<td>코드 3 (<code>p3</code>)</td>
+<td><code>1c 2de 3a 4ad 6b</code></td>
+<td><code>recommend_toolbox</code></td>
+<td>CerToday 자격증 일정·응시자격, 무디의 영어단어장, 금융상품 금리비교, 청년줍줍, 데일리 토익, 저메추 MCP</td>
+</tr>
+<tr>
+<td>자연어 1</td>
+<td>하반기 공채 4학년 상황 문장</td>
+<td><code>get_questions</code> → <code>recommend_toolbox</code></td>
+<td>추론 코드가 <code>q1a.q2ab.q3d.q4ad.q6a</code>이면 코드 1과 동일 (모든 추천 <code>auth=NONE</code>)</td>
+</tr>
+<tr>
+<td>자연어 2</td>
+<td>자격증·어학 취준생 상황 문장</td>
+<td><code>get_questions</code> → <code>recommend_toolbox</code></td>
+<td>추론 코드가 <code>q1c.q2de.q3a.q4ad.q6b</code>이면 코드 3과 동일</td>
+</tr>
+<tr>
+<td>후속 요청</td>
+<td><code>자취·주거·계약 관련 도구 더 보여줘</code></td>
+<td><code>find_tools(tag="housing_living")</code></td>
+<td>부동산 매물 검색, 청년줍줍, 전월세 도우미, 전세안심 체크, 집은 줍니까?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. 재현성 설계 (Reproducibility)</h2>
+<ul>
+<li><strong>고정 스냅숏 및 무결성 검증</strong>: <code>data/playmcp-snapshot.json</code>은 <strong>2026-12-04T09:31:04+09:00</strong> 수집 원본(SHA-256 앞 12자리 <code>ce603e0686d6</code>)에서 서버가 쓰지 않는 사업자 정보·이미지 등을 제외한 <strong>516개</strong> 축약본(현재 SHA-256 앞 12자리 <strong><code>6f88f2799b9a</code></strong>)을 사용하며, 서버 시작 시 <code>snapshot_sha256</code> 일치 여부와 데이터 계약 규칙을 자동 검증한다.</li>
+<li><strong>결정적 동률 처리</strong>: 1단계는 <code>(m(s), monthly, -int(id))</code>, 2단계는 <code>(gain, monthly, -int(id))</code> 순으로 정렬해 어떤 환경에서도 동일한 순서를 보장하며, 실제로 Mac(<code>arm64</code>)과 dev <code>linux/amd64</code> 컨테이너에서 코드 시나리오 3개와 인물 4명의 추천 ID 순서가 완전히 같았다.</li>
+<li><strong>코드 vs 자연어 재현성 원칙</strong>: <code>profile_code</code> 직접 입력은 계산 결과가 항상 100% 고정된다. 반면 자연어 입력은 에이전트 모델이 답을 추론하므로 일부 선택지가 흔들릴 수 있어, 응답 상단에 추론한 정규 <code>profile_code</code>를 함께 보여 주어 필요 시 코드로 동일 결과를 재현할 수 있게 했다. (추천 이유 문장은 모델이 서버 <code>note</code> 위주로 다듬어 표현할 수 있다.)</li>
+<li><strong>응답 동일성 검증</strong>: <code>recommend_toolbox</code> 응답에는 시각 등 가변 필드를 넣지 않는다(고정된 <code>snapshot_fetched_at</code>만 포함). <code>uv run scripts/server/smoke.py &lt;URL&gt; --check-determinism</code>으로 동일 입력 두 번 호출 시 응답 바이트와 SHA-256이 완전히 일치하는지 검증할 수 있다.</li>
+</ul>
+<hr />
+<h2>7. 한계와 향후 계획 (Limitations &amp; Future Work)</h2>
+<ul>
+<li><strong>스냅숏 이후 변경 미반영</strong>: 2026-12-04 스냅숏 고정 데이터를 쓰므로 이후 PlayMCP에 신규 등록되거나 내려간 서버는 반영되지 않는다(공모전 마감 후 결과 발표까지 무수정 원칙 준수).</li>
+<li><strong>자연어 해석의 변동성</strong>: 자연어 상황 설명은 에이전트 모델이 선택지로 변환하므로 표현에 따라 일부 하위 선택지가 달라질 수 있다. 반면 <code>profile_code</code> 직접 입력은 항상 100% 동일한 결과를 보장하며, 응답 상단에 노출된 정규 코드를 수정해 재실행할 수 있다.</li>
+<li><strong>개별 서버 동작 품질 미보장</strong>: 추천 목록에 포함된 516개 외부 MCP 서버의 실시간 가동 상태나 응답 품질은 각 제공자에 의존한다.</li>
+<li><strong>웹 화면의 단기 기억 부재</strong>: 마켓플레이스 웹 UI는 이전 턴을 기억하지 못하므로, 한 줄 코드 입력과 원샷 연쇄 호출 지시문으로 UX를 보완했다. 향후 세션 ID 연동 환경에서는 대화형 단계 질문 모드를 확장할 수 있다.</li>
+</ul><script>if (window.mermaid) { mermaid.initialize({ startOnLoad: true, theme: 'neutral', flowchart: { useMaxWidth: true } }); }</script></body></html>
