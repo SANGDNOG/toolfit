@@ -10,7 +10,7 @@
 | 번호 | 항목 | 세부 내용 | 담당 | 관련 파일 | 상태 |
 |---|---|---|---|---|---|
 | 1 | **기획(제안)서 PDF 작성·제출** | 대회 제공 양식으로 옮겨 PDF 변환 후 AIFactory 로그인하여 제출 (시연 영상 링크 반영) | 사용자 | `docs/proposal-draft.md`, `docs/test-scenarios.md` | [ ] |
-| 2 | **시연 영상 녹화 및 업로드** | 5분 이내(4분 30초 목표) 녹화, **링크 공개** 범위로 업로드 후 URL을 기획서에 기입 (`{{TBD}}` 자리 대체) | 사용자 | `docs/demo-script.md` | [ ] |
+| 2 | **시연 영상 확인** | 초안 `demo/toolfit-demo.mp4`(4분 36초, 기계 음성)를 재생 페이지 https://sangdnog.github.io/toolfit/ 에 공개함. 재생해 보고 그대로 쓸지, 직접 녹음해 유튜브 등에 올려 링크를 바꿀지 결정 | 사용자 (초안·페이지는 루트 완료) | `demo/README.md`, `docs/demo-script.md` | [ ] 사용자 확인 |
 | 3 | **운영 엔드포인트 입력 확인** | 에이전트 `'툴핏'` v1.1 호출 주소 `https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run` 제출 양식 기입 확인 | 루트 / 사용자 | `docs/proposal-draft.md`, `docs/test-scenarios.md` | [x] 문서 반영 완료 (`[ ]` 제출 양식 기입) |
 | 4 | **심사용 API 키 전달 방법 확인** | 심사용 API 키는 운영사무국 안내에 따라 별도 제출 (문서·Git 저장소에 키 값 저장 금지) | 사용자 / 루트 | `docs/proposal-draft.md`, `docs/test-scenarios.md` | [ ] 운영사무국 안내 대기 |
 | 5 | **기타 증빙 PDF 작성 (권리·출처)** | PlayMCP 공개 목록 출처, 오픈소스 라이선스, AI 모델 정보 정리본을 PDF로 변환해 첨부 | 사용자 | `docs/rights-and-sources.md` | [ ] |

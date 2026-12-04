@@ -5,7 +5,7 @@
 >   - **다른 이름 후보**: ① 캠퍼스툴박스 (CampusToolbox) ② 딱맞춤MCP (FitMCP)
 > - **한 줄 소개**: 대학생·취업준비생에게 5가지 상황 질문을 던져, 카카오 PlayMCP 서버 516개 중 지금 당장 쓸 3~10개 도구함 세트를 이유·예시 문구와 함께 결정적으로 처방하는 원격 MCP 서버.
 > - **운영 엔드포인트**: `https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run` (릴리즈 주소 `https://toolfit-3957fe.agent.be-myagent.ai`, 에이전트 `'툴핏'` v1.1 · 심사용 API 키는 운영사무국 안내에 따라 별도 제출)
-> - **시연 영상 링크**: `{{TBD}}`
+> - **시연 영상 링크**: https://sangdnog.github.io/toolfit/ (초안, 유튜브 등으로 바꾸면 갱신)
 > - **에이전트 모델 확정값**: `claude-sonnet-5-5` (빌더 운영자 제공 Anthropic Claude)
 
 ---
