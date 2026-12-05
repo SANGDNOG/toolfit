@@ -24,7 +24,8 @@ PCM_BYTES_PER_FRAME = SAMPLE_RATE // FPS * 2
 BG = "#14191e"
 PANEL, OUTLINE = "#202b33", "#364852"
 WHITE, MUTED, MINT = "#f1f6f7", "#b5c9cd", "#6df1d4"
-ENDPOINT = "https://toolfit-3957fe.agent.be-myagent.ai/agent/v1/run"
+ENDPOINT = "https://toolfit-b1d58e.agent.be-myagent.ai/agent/v1/run"
+CAPTURE_CSS_SIZE = (1500, 860)
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,8 @@ class Shot:
     hold: float
     cues: tuple[Cue, ...]
     max_seconds: float | None = None
+    crop: tuple[int, int, int, int] | None = None
+    badge: str | None = None
 
 
 @dataclass(frozen=True)
@@ -102,12 +105,12 @@ def build_slides() -> None:
     draw.text((150, 447), "1a 2ab 3d 4ad 6a", font=font(52, "ExtraBold"), fill=WHITE)
     draw.text((820, 382), "응답의 정규 프로필 코드", font=font(34, "Bold"), fill=MUTED)
     draw.text((820, 447), "q1a.q2ab.q3d.q4ad.q6a", font=font(47, "Bold"), fill=WHITE)
-    draw.text((113, 628), "라이브 8회 / 8회 일치", font=font(74, "ExtraBold"), fill=MINT)
+    draw.text((113, 628), "v1.1 운영 점검 8회 / 8회 일치", font=font(70, "ExtraBold"), fill=MINT)
     draw.text((118, 755), "코드 시나리오와 분야 탐색에서 서버 이름과 순서 대조", font=font(38), fill=MUTED)
     canvas.save(SLIDES / "s3-repeat.png")
 
     canvas, draw = slide_canvas()
-    title(draw, "시스템 구성", "상황 해석에서 도구함 추천까지")
+    title(draw, "시스템 구성 · v1.2", "상황 해석에서 도구함 추천까지")
     blocks = [
         ("사용자", "상황 문장\n또는 한 줄 코드"),
         ("빌더 에이전트", "Sonnet 5.5\n선택지 해석"),
@@ -122,15 +125,17 @@ def build_slides() -> None:
         if index < len(blocks) - 1:
             draw.line((x + 385, 498, x + 429, 498), fill=MINT, width=4)
             draw.line((x + 416, 485, x + 430, 498, x + 416, 511), fill=MINT, width=4)
-    draw.text((110, 743), "get_questions   ·   recommend_toolbox   ·   explain_tool   ·   find_tools",
+    draw.text((110, 708), "get_questions   ·   recommend_toolbox   ·   explain_tool   ·   find_tools",
               font=font(32, "Bold"), fill=MUTED)
+    draw.text((110, 795), "준비표  ·  에이전트가 추천 목록의 예문으로 두 단계 정리",
+              font=font(39, "Bold"), fill=MINT)
     canvas.save(SLIDES / "s6-architecture.png")
 
     canvas, draw = slide_canvas()
     title(draw, "직접 재현하기", "툴핏 ToolFit")
     draw.text((110, 315), "대학생·취업준비생을 위한 PlayMCP 도구함 추천", font=font(46, "Bold"), fill=WHITE)
     panel(draw, (108, 437, 1812, 795))
-    draw.text((151, 485), "운영 엔드포인트", font=font(38, "Bold"), fill=MINT)
+    draw.text((151, 485), "운영 엔드포인트 · v1.2", font=font(38, "Bold"), fill=MINT)
     draw.text((151, 566), ENDPOINT, font=font(39, "Bold"), fill=WHITE)
     draw.text((151, 688), "실행 문장과 한 줄 코드   docs/test-scenarios.md", font=font(35), fill=MUTED)
     canvas.save(SLIDES / "s7-closing.png")
@@ -144,9 +149,15 @@ def elapsed(prefix: str) -> str:
     return match[1]
 
 
-def shot(name: str, hold: float, *cues: str | Cue) -> Shot:
+def shot(
+    name: str,
+    hold: float,
+    *cues: str | Cue,
+    crop: tuple[int, int, int, int] | None = None,
+    badge: str | None = None,
+) -> Shot:
     path = SLIDES / name[1:] if name.startswith("+") else CAPTURES / name
-    return Shot(path, hold, tuple(cue if isinstance(cue, Cue) else Cue(cue) for cue in cues))
+    return Shot(path, hold, tuple(cue if isinstance(cue, Cue) else Cue(cue) for cue in cues), crop=crop, badge=badge)
 
 
 def result_shots(prefix: str, hold: float, *texts: str) -> tuple[Shot, ...]:
@@ -156,6 +167,7 @@ def result_shots(prefix: str, hold: float, *texts: str) -> tuple[Shot, ...]:
 
 def timeline() -> tuple[Scene, ...]:
     nl, code, saramin, housing = map(elapsed, ("s2_nl", "s3_code", "s4a_saramin", "s4b_housing"))
+    plan = elapsed("s7_plan")
     return (
         Scene("PlayMCP 탐색 문제", (
             shot("+s1-title.png", 7.5, "툴핏입니다. 대학생과 취업준비생의 상황을 듣고 PlayMCP 도구함을 추천합니다."),
@@ -165,11 +177,11 @@ def timeline() -> tuple[Scene, ...]:
                  "툴핏은 다섯 가지 상황 질문으로 이 목록에서 지금 쓸 도구를 골라 줍니다."),
         ), "s1-problem"),
         Scene("자연어 한 번으로 추천", (
-            shot("s2_nl_1_input.png", 13.5, "하반기 공채를 준비하는 4학년 학생을 예로 들겠습니다.",
-                 "본가에서 통학하며 자소서와 면접, 팀플 일정을 챙기고 인증 없이 쓸 도구를 원한다고 입력합니다."),
+            shot("s2_nl_1_input.png", 8.5,
+                 "공채를 준비하는 4학년 학생이 자소서와 면접, 팀플에 쓸 도구를 한 문장으로 요청합니다."),
             shot("s2_nl_2_running.png", float(nl), "에이전트가 1, 2, 3, 4, 6번 질문에 대한 답을 추론해 추천 도구를 호출합니다.",
                  f"이 화면에서 응답이 돌아오기까지 {nl}초가 걸렸습니다."),
-            *result_shots("s2_nl", 4.5,
+            *result_shots("s2_nl", 3.6,
                  "응답 상단에 추론한 답과 정규 프로필 코드가 나옵니다.",
                  "첫 추천은 자기소개서 문장을 다듬는 도구입니다.",
                  "사람인 채용 검색과 기업 분석 도구가 이어집니다.",
@@ -178,18 +190,32 @@ def timeline() -> tuple[Scene, ...]:
                  "여섯 개 모두 로그인이나 별도 인증 없이 쓸 수 있습니다."),
         ), "s2_nl_3_result_01"),
         Scene("한 줄 코드 재실행", (
-            shot("s3_code_1_input.png", 12.0, "추론한 답을 같은 조건으로 다시 실행할 수 있습니다.",
+            shot("s3_code_1_input.png", 9.5, "추론한 답을 그대로 다시 실행할 수 있습니다.",
                  Cue("이번에는 1a 2ab 3d 4ad 6a, 이 한 줄만 입력합니다.",
                      "이번에는 일 에이, 이 에이비, 삼 디, 사 에이디, 육 에이. 이 한 줄만 입력합니다.")),
             shot("s3_code_2_running.png", float(code), f"코드를 보내면 추천 도구를 바로 호출합니다. 이 실행은 {code}초가 걸렸습니다."),
-            *result_shots("s3_code", 4.5,
+            *result_shots("s3_code", 3.6,
                  "자연어 입력 때와 같은 정규 코드가 표시됩니다.",
                  "상위 목록에 문장 다듬기와 사람인이 다시 나옵니다.",
                  "기업 분석, 생활 계산, 할 일 도구 순서도 같습니다.",
                  "여섯 번째 공공기관 채용 도구까지 순서가 같습니다."),
             shot("+s3-repeat.png", 10.0, "앞선 결과와 도구 이름, 순서, 서버 링크가 모두 일치합니다.",
-                 "별도 운영 점검에서도 코드와 분야 탐색을 반복해 여덟 번 모두 이름과 순서가 같았습니다."),
+                 Cue("별도 v1.1 운영 점검에서도 여덟 번 모두 이름과 순서가 같았습니다.",
+                     "별도 버전 일 점 일 운영 점검에서도 여덟 번 모두 이름과 순서가 같았습니다.")),
         ), "s3-repeat"),
+        Scene("v1.2 준비표", (
+            shot("s7_plan_1_input.png", 6.0, "금요일까지 서울 신입 공고를 찾고 상장기업 공시도 보고 싶다고 입력합니다."),
+            shot("s7_plan_2_running.png", 4.5, f"플레이그라운드 실측 응답 시간은 {plan}초였습니다.",
+                 badge=f"Playground 실측 {plan}초 · 대기 구간 단축"),
+            shot("s7_plan_3_result_01.png", 3.2, "한 문장에 서로 다른 목표 두 가지를 담았습니다."),
+            shot("s7_plan_3_result_02.png", 3.2, "먼저 추천 목록과 사용 예문을 보여 줍니다."),
+            shot("s7_plan_3_result_03.png", 3.2, "각 목표에 맞는 예문을 하나씩 고릅니다."),
+            shot("s7_plan_3_result_04.png", 3.8, "추천 목록 아래에 이번 주에 직접 해 볼 두 단계를 붙입니다."),
+            shot("s7_plan_3_result_05.png", 13.0,
+                 "사람인과 오픈 다트의 두 줄입니다. 각 줄에 할 일, 완료 조건, ‘이렇게 말해 보세요’를 적습니다.",
+                 "제목에는 사용자가 말한 ‘금요일까지’만 표시합니다. 날짜는 덧붙이지 않습니다.",
+                 crop=(906, 542, 1422, 746), badge=f"Playground 실측 {plan}초"),
+        ), "s7_plan_3_result_05"),
         Scene("후속 요청 · 이름으로 상세", (
             shot("s4a_saramin_1_input.png", 5.7, "추천 목록에서 궁금한 도구가 있으면 이름으로 묻습니다."),
             shot("s4a_saramin_2_running.png", float(saramin), f"‘사람인 자세히 알려줘’라고 입력했습니다. 상세 응답에는 {saramin}초가 걸렸습니다."),
@@ -208,23 +234,21 @@ def timeline() -> tuple[Scene, ...]:
                  "다섯 개의 도구 모두 링크로 열 수 있습니다."),
         ), "s4b_housing_3_result_01"),
         Scene("PlayMCP 상세 페이지 확인", (
-            shot("s5_playmcp_119.png", 21.0,
+            shot("s5_playmcp_119.png", 15.0,
                  "추천에서 제공한 사람인 링크를 열면 PlayMCP의 실제 서버 상세 페이지로 연결됩니다.",
-                 "페이지에서 서버가 제공하는 기능과 인증 방식, 호출 내역을 확인할 수 있습니다.",
-                 "필요한 도구를 내 도구함에 담고, 추천 응답에 적힌 예시 문구로 대화를 시작합니다."),
+                 "제공 기능과 인증 방식을 확인한 뒤 도구함에 담을 수 있습니다."),
         ), "s5_playmcp_119"),
-        Scene("시스템 구성과 운영 화면", (
+        Scene("시스템 구성과 빌더 화면", (
             shot("+s6-architecture.png", 14.5, "사용자 요청은 빌더의 소넷 5.5 에이전트가 받아 툴핏 서버의 도구를 호출합니다.",
                  "툴핏 서버는 고정된 516개 스냅숏과 다섯 질문, 열네 태그를 이용해 추천을 계산합니다."),
             shot("s6_builder_flow.png", 7.5, "빌더 흐름에는 채팅 입력, 에이전트, 채팅 출력이 있고 에이전트에 툴핏 도구를 연결합니다."),
             shot("s6_mcp_server.png", 7.5, "원격 MCP 서버의 네 도구가 질문 조회와 추천, 상세 조회, 분야 탐색을 맡습니다."),
-            shot("s6_releases.png", 7.5, "추천 계산은 핵심 필요를 먼저 채우고 남은 자리를 배분합니다. 화면은 운영 중인 릴리즈입니다."),
+            shot("s6_releases.png", 6.0, "빌더 릴리즈 화면에서 검수와 배포 상태를 확인합니다."),
         ), "s6-architecture"),
         Scene("재현 안내와 마무리", (
-            shot("+s7-closing.png", 24.5,
-                 "심사위원은 화면의 운영 엔드포인트와 함께 제출한 테스트 시나리오를 사용할 수 있습니다.",
-                 "시나리오의 문장이나 한 줄 코드를 그대로 보내면 추천 결과를 직접 확인할 수 있습니다.",
-                 "내 공부와 취업 상황에서 바로 쓸 도구함을 찾는 툴핏이었습니다. 감사합니다."),
+            shot("+s7-closing.png", 15.0,
+                 "제출한 시나리오의 문장이나 한 줄 코드를 화면의 운영 주소에 보내면, 추천 결과를 확인할 수 있습니다.",
+                 "대학생과 취업준비생을 위한 도구함 추천, 툴핏이었습니다."),
         ), "s7-closing"),
     )
 
@@ -262,14 +286,29 @@ def lines_for(text: str, typeface: ImageFont.FreeTypeFont) -> list[str]:
     return lines
 
 
-def composite(path: Path, lines: list[str], destination: Path) -> None:
-    with Image.open(path) as source:
-        if path.parent == SLIDES:
+def composite(item: Shot, lines: list[str], destination: Path) -> None:
+    with Image.open(item.path) as source:
+        if item.path.parent == SLIDES:
             frame = source.convert("RGBA")
         else:
-            resized = ImageOps.contain(source.convert("RGB"), (1888, 936), Image.Resampling.LANCZOS)
+            picture = source.convert("RGB")
+            if item.crop:
+                scale_x = picture.width / CAPTURE_CSS_SIZE[0]
+                scale_y = picture.height / CAPTURE_CSS_SIZE[1]
+                left, top, right, bottom = item.crop
+                picture = picture.crop((round(left * scale_x), round(top * scale_y),
+                                        round(right * scale_x), round(bottom * scale_y)))
+            bounds = (1760, 760) if item.crop else (1888, 936)
+            resized = ImageOps.contain(picture, bounds, Image.Resampling.LANCZOS)
             frame = Image.new("RGBA", (WIDTH, HEIGHT), BG)
             frame.paste(resized, ((WIDTH - resized.width) // 2, (952 - resized.height) // 2))
+    if item.badge:
+        draw = ImageDraw.Draw(frame)
+        badge_font = font(33, "Bold")
+        width = round(badge_font.getlength(item.badge))
+        left = 80 if item.crop else 155
+        draw.rounded_rectangle((left, 49, left + width + 48, 109), 12, fill=BG, outline=OUTLINE, width=2)
+        draw.text((left + 24, 63), item.badge, font=badge_font, fill=MINT)
     subtitle = Image.new("RGBA", frame.size)
     draw = ImageDraw.Draw(subtitle)
     caption_font = font(44, "Bold")
@@ -318,7 +357,8 @@ def write_readme(voice: str, starts: list[tuple[str, int, int, str]], frames: in
         for index, (title_, start, end, _) in enumerate(starts, 1)
     )
     times = ", ".join(f"{name} {elapsed(prefix)}초" for name, prefix in (
-        ("자연어 추천", "s2_nl"), ("코드 재실행", "s3_code"), ("사람인 상세", "s4a_saramin"), ("주거 탐색", "s4b_housing"),
+        ("자연어 추천", "s2_nl"), ("코드 재실행", "s3_code"), ("준비표", "s7_plan"),
+        ("사람인 상세", "s4a_saramin"), ("주거 탐색", "s4b_housing"),
     ))
     (DEMO / "README.md").write_text(f"""# 툴핏 시연 영상 초안
 
@@ -340,7 +380,7 @@ uv run --no-project --with pillow python demo/build_video.py
 | --- | --- | --- | --- | --- |
 {rows}
 
-대본의 장면 4는 이름 상세와 분야 탐색을 각각 표시했습니다.
+기존 v1.1 캡처로 자연어 추천과 코드 재실행을 보여 줍니다. 준비표는 v1.2 Playground 캡처입니다. 준비표 실행의 대기 구간은 편집으로 줄였으며 실측 시간은 화면에 표시합니다.
 
 ## 업로드 전 확인
 
@@ -375,7 +415,7 @@ def build() -> None:
                 for cue, pcm, duration in zip(item.cues, spoken, durations, strict=True):
                     name = f"cue-{len(cues):03d}.png"
                     text = lines_for(cue.text, typeface)
-                    composite(item.path, text, scratch / name)
+                    composite(item, text, scratch / name)
                     concat.extend((f"file {name}", "option framerate 30", f"duration {duration / FPS:.9f}"))
                     end = current + duration
                     cues.append(f"{len(cues)+1}\n{stamp(current, True)} --> {stamp(end, True)}\n" + "\n".join(text))
