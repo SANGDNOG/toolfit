@@ -174,7 +174,7 @@ def card_name(header: str, rank_emphasis: str) -> str:
     if not lines:
         return ""
     name = lines[0].strip()
-    name = re.sub(r"[ \t]*(?:[—–|]|링크[ \t]*[:：])[ \t]*(?:\[.*?\]\()?[ \t]*<?$", "", name)
+    name = re.sub(r"[ \t]*(?:[—–|:：]|링크[ \t]*[:：])[ \t]*(?:\[.*?\]\()?[ \t]*<?$", "", name)
     name = name.removesuffix("(").rstrip().removesuffix("<").rstrip()
     name = re.sub(r"^(?:\*{1,3}|_{1,3})(?=\[)", "", name)
     if rank_emphasis:
