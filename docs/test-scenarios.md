@@ -3,7 +3,7 @@
 - **문서 생성 시각**: 2026-12-04 14:58 KST (2026-12-05 v1.2 운영 엔드포인트 실측 반영)
 - **운영 엔드포인트**: `https://toolfit-b1d58e.agent.be-myagent.ai/agent/v1/run` (에이전트 `'툴핏'` **v1.2** → `'툴핏 서버'` v1.0). 이전 v1.1 주소(`toolfit-3957fe`)는 2026-12-05에 중지했다.
 - **기획서 표와의 대응**: 기획서(`docs/proposal-final.md`) 5번 표의 1)~5)는 이 문서의 시나리오 1·8·7·9·6이다.
-- **심사용 API 키**: 심사용 API 키는 운영사무국 안내에 따라 별도 제출한다.
+- **심사용 API 키**: 심사용 키(Agent 툴핏 전용, 2027-03-07 만료)는 제출 화면 '테스트 계정·접근 방법' 칸에만 적었다(2026-12-07). 이 문서와 저장소에는 키 값을 두지 않는다.
 - **`data/questions.json` SHA-256**: `4ecc3d2cf092253170924ca349ca3614f2eebfcc4aea49272a4173168e928124`
 - **질문 번호 표시 참고**: 5번 문항 제거 후 기존 ID를 유지해 질문 번호가 `1·2·3·4·6`으로 표시되며, 답 코드도 `6a`/`6b`를 사용한다.
 - **로컬 검증 명령**: `uv run --locked python`으로 `toolfit.data.load_catalog("data")` 및 `toolfit.service.recommend_toolbox`·`find_tools` 직접 호출 결과 반영
