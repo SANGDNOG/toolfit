@@ -240,7 +240,7 @@
           <td class="section-block">
             <p><strong>주요 기능:</strong> ① 5문항(<code>1·2·3·4·6</code>번, 24선택지)·14개 태그로 요청한 개수(3~10개, 기본 6개) 도구함 결정적 추천 + 정규 <code>profile_code</code> 재현 ② 서로 다른 목표 2개를 추천 도구 예문으로 수행할 수 있을 때만 하단 2줄 <strong>준비표</strong> 생성(사용자 기한만 유지, 날짜 미생성) ③ 분야 탐색(<code>find_tools</code>)·상세 조회(<code>explain_tool</code> ID·이름)</p>
             <p><strong>사용한 에이전트 · MCP:</strong> Be My Agent Builder '툴핏'(<strong>v1.2</strong>, <code>https://toolfit-b1d58e.agent.be-myagent.ai/agent/v1/run</code>) + 원격 MCP '툴핏 서버'(<code>toolfit-server</code> <strong>v1.0</strong>, 2026-12-04 PlayMCP 516개 스냅숏)</p>
-            <p><strong>사용한 모델 · 도구:</strong> <code>claude-sonnet-5-5</code> (빌더 제공 Anthropic Claude) / MCP 도구 4종(<code>get_questions</code>, <code>recommend_toolbox</code>, <code>explain_tool</code>, <code>find_tools</code>) · 시연 영상 <code>https://sangdnog.github.io/toolfit/</code> (4분 44초)</p>
+            <p><strong>사용한 모델 · 도구:</strong> <code>claude-sonnet-5-5</code> (빌더 제공 Anthropic Claude) / MCP 도구 4종(<code>get_questions</code>, <code>recommend_toolbox</code>, <code>explain_tool</code>, <code>find_tools</code>) · 시연 영상 <code>https://sangdnog.github.io/toolfit/</code> (4분 42초)</p>
           </td>
         </tr>
         <tr>
@@ -362,7 +362,7 @@
         <li><strong>v1.2 라이브 실측 (<code>check_plan.py</code> 20회 + 추가):</strong> 코드 입력 3종 <strong>6회</strong> 모두 v1.1과 동일한 추천 이름·순서·링크(준비표 없음). '금요일까지 서울 신입 채용 공고를 찾고 상장기업의 공시도 보고 싶은 취준생이야.' <strong>3회</strong> 모두 <code>준비표 (금요일까지)</code> 사람인·OpenDART 생성. '자격증 시험 접수 일정을 확인하고 영어 단어도 공부하고 싶어' <strong>3회</strong> 모두 준비표 CerToday·데일리 토익 생성.</li>
         <li><strong>응답 시간 실측:</strong> 준비표가 붙는 응답은 2026-12-05 실측 <strong>12~15초</strong>(1회 15.3초), 2026-12-07 검토 중 최대 <strong>17.0초</strong>(영어·오타가 섞인 준비표 요청)를 관찰했다. 그 밖의 응답은 <strong>5~11초</strong>였다.</li>
         <li><strong>기획서 시나리오 최종 실행 (2026-12-05, v1.2 운영 엔드포인트):</strong> 표 5번의 입력 5개를 그대로 보내 모두 기대 결과와 일치했다. 1) 7.8초 6개 이름·순서 일치 2) 14.8초 <code>준비표 (금요일까지)</code> 사람인·OpenDART 3) 6.1·7.1초 사람인 상세 4) 6.9초 질문 5개 5) 7.7·8.2초 5개 순서 일치. '더 보여줘'처럼 개수를 말하지 않으면 모델이 5개 대신 10개를 보여 줄 수 있어(같은 날 1회 관찰, 앞 5개 순서는 같음) 시나리오 문장에 개수를 넣었다.</li>
-        <li><strong>시연 영상:</strong> <code>https://sangdnog.github.io/toolfit/</code> (4분 44초, 1920×1080). 준비표 장면은 2:04부터이며 빌더 Playground 실측 25.8초를 화면에 표시한다.</li>
+        <li><strong>시연 영상:</strong> <code>https://sangdnog.github.io/toolfit/</code> (4분 42초, 1920×1080, 내레이션 Google Gemini 음성 합성). 준비표 장면은 2:05부터이며 빌더 Playground 실측 25.8초를 화면에 표시한다.</li>
       </ul>
 
       <h2>부록 4. 한계와 운영 원칙</h2>

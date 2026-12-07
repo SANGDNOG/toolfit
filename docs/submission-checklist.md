@@ -10,7 +10,7 @@
 | 번호 | 항목 | 세부 내용 | 담당 | 관련 파일 | 상태 |
 |---|---|---|---|---|---|
 | 1 | **기획(제안)서 PDF 제출** | 대회 양식(한 쪽 표 + 부록) 최종본. 표 5번 시나리오 5개를 2026-12-05 v1.2 운영 엔드포인트에서 실행해 기대 결과와 일치 확인 | 루트 작성 / 사용자 검토·제출 | `docs/pdf/proposal-final.pdf`, `docs/proposal-final.md` | [x] 작성 [ ] 사용자 검토·제출 |
-| 2 | **시연 영상 확인** | `demo/toolfit-demo.mp4`(4분 44초, Yuna 음성, 준비표 장면 2:04부터)를 재생 페이지 https://sangdnog.github.io/toolfit/ 에 공개. 재생해 보고 그대로 쓸지 결정 | 사용자 (영상·페이지는 루트 완료) | `demo/README.md` | [ ] 사용자 재생 확인 |
+| 2 | **시연 영상 확인** | `demo/toolfit-demo.mp4`(4분 42초, Google Gemini 음성 Charon, 준비표 장면 2:05부터)를 재생 페이지 https://sangdnog.github.io/toolfit/ 에 공개. 재생해 보고 그대로 쓸지 결정 | 사용자 (영상·페이지는 루트 완료) | `demo/README.md` | [ ] 사용자 재생 확인 |
 | 3 | **운영 엔드포인트 입력** | 에이전트 `'툴핏'` **v1.2** 호출 주소 `https://toolfit-b1d58e.agent.be-myagent.ai/agent/v1/run`을 제출 양식에 기입 | 사용자 | `docs/test-scenarios.md` | [x] 문서 반영 [ ] 제출 양식 기입 |
 | 4 | **심사용 API 키 전달** | 제출 화면의 '테스트 계정·접근 방법' 칸에 키와 호출 방법을 적는다. 문서·Git 저장소에는 키 값을 저장하지 않는다 | 사용자 | `docs/test-scenarios.md` | [ ] |
 | 5 | **권리·출처 PDF 첨부** | PlayMCP 공개 목록 출처, 오픈소스 라이선스, AI 모델·플랫폼(v1.2) 정리본 | 루트 작성 / 사용자 제출 | `docs/pdf/rights-and-sources.pdf` | [x] 작성 [ ] 제출 |

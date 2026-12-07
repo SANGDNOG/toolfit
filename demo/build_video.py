@@ -4,10 +4,13 @@
 import argparse
 import base64
 import hashlib
+import io
 import json
 import re
 import subprocess
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import wave
 from dataclasses import dataclass
@@ -32,7 +35,9 @@ ENDPOINT = "https://toolfit-b1d58e.agent.be-myagent.ai/agent/v1/run"
 CAPTURE_CSS_SIZE = (1500, 860)
 TTS_CACHE = DEMO / "tts-cache"
 ELEVEN_KEY_FILE = Path.home() / ".config/toolfit/elevenlabs_key"
+SPED_UP: list[str] = []  # shots whose narration had to be sped up to fit
 GOOGLE_KEY_FILE = Path.home() / ".config/toolfit/google_tts_key"
+GEMINI_KEY_FILE = Path.home() / ".config/toolfit/gemini_api_key"
 
 
 @dataclass(frozen=True)
@@ -291,7 +296,7 @@ def timeline() -> tuple[Scene, ...]:
 
 @dataclass(frozen=True)
 class Voice:
-    engine: str  # "say", "elevenlabs" or "google"
+    engine: str  # "say", "elevenlabs", "google" or "gemini"
     name: str  # macOS voice name, ElevenLabs voice id, or Google voice name
     model: str = ""
     label: str = ""
@@ -355,6 +360,109 @@ def google_audio(text: str, voice: Voice) -> Path:
     return path
 
 
+def gemini_body(text: str, voice: Voice) -> dict:
+    return {"contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice.name}}}}}
+
+
+def gemini_cache_path(text: str, voice: Voice) -> Path:
+    digest = hashlib.sha256(json.dumps(["gemini", voice.model, gemini_body(text, voice)], ensure_ascii=False,
+                                       sort_keys=True).encode()).hexdigest()
+    return TTS_CACHE / f"m-{digest[:24]}.wav"
+
+
+def gemini_audio(text: str, voice: Voice) -> Path:
+    """Return the cached Gemini TTS WAV for this text, fetching it once if missing."""
+    path = gemini_cache_path(text, voice)
+    if not path.exists():
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(gemini_request(text, voice))
+    return path
+
+
+def gemini_request(text: str, voice: Voice) -> bytes:
+    """One Gemini TTS call; returns WAV bytes (24 kHz, 16-bit, mono)."""
+    body = gemini_body(text, voice)
+    key = GEMINI_KEY_FILE.read_text().strip()
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{voice.model}:generateContent"
+    for attempt in range(8):
+        request = urllib.request.Request(url, data=json.dumps(body).encode(),
+                                         headers={"x-goog-api-key": key, "Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                part = json.loads(response.read())["candidates"][0]["content"]["parts"][0]["inlineData"]
+            break
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode(errors="replace")
+            if error.code not in (429, 500, 503) or attempt == 7 or "per day" in detail:
+                raise RuntimeError(f"Gemini TTS HTTP {error.code}: {detail[:400]}") from None
+            wait = 20 * (attempt + 1)
+            print(f"  Gemini TTS {error.code}, {wait}초 뒤 다시 시도", flush=True)
+            time.sleep(wait)
+    audio = base64.b64decode(part["data"])
+    if audio[:4] != b"RIFF":  # raw 24 kHz 16-bit mono PCM
+        buffer = io.BytesIO()
+        with wave.open(buffer, "wb") as out:
+            out.setparams((1, 2, 24_000, 0, "NONE", "not compressed"))
+            out.writeframes(audio)
+        audio = buffer.getvalue()
+    return audio
+
+
+def silences(path: Path) -> list[tuple[float, float]]:
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "silencedetect=noise=-38dB:d=0.12",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", log)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", log)]
+    return list(zip(starts, ends))
+
+
+def split_scene_audio(audio: bytes, texts: list[str], scratch: Path) -> list[bytes]:
+    """Cut one scene recording into one WAV per sentence at the longest pauses, then sanity-check the lengths."""
+    source = scratch / "scene.wav"
+    source.write_bytes(audio)
+    with wave.open(str(source)) as reader:
+        rate, frames = reader.getframerate(), reader.readframes(reader.getnframes())
+    total = len(frames) / 2 / rate
+    gaps = silences(source)
+    inner = [(a, b) for a, b in gaps if a > 0.05 and b < total - 0.05]
+    cuts = sorted(sorted(inner, key=lambda gap: gap[1] - gap[0], reverse=True)[:len(texts) - 1])
+    if len(cuts) != len(texts) - 1:
+        raise ValueError(f"문장 사이 쉼을 {len(texts) - 1}개 찾지 못했습니다(찾은 쉼 {len(inner)}개).")
+    head = next((b for a, b in gaps if a <= 0.05), 0.0)
+    tail = next((a for a, b in gaps if b >= total - 0.05), total)
+    bounds = [max(0.0, head - 0.05)] + [x for a, b in cuts for x in (a + 0.08, b - 0.05)] + [min(total, tail + 0.08)]
+    pieces = [(bounds[2 * i], bounds[2 * i + 1]) for i in range(len(texts))]
+    spoken = [end - start for start, end in pieces]
+    for text, seconds in zip(texts, spoken, strict=True):
+        share, expected = seconds / sum(spoken), len(text) / sum(map(len, texts))
+        if not 0.5 <= share / expected <= 2.0:
+            raise ValueError(f"잘린 길이가 문장 길이와 맞지 않습니다: {text[:20]}… ({seconds:.1f}초)")
+    out = []
+    for start, end in pieces:
+        buffer = io.BytesIO()
+        with wave.open(buffer, "wb") as writer:
+            writer.setparams((1, 2, rate, 0, "NONE", "not compressed"))
+            writer.writeframes(frames[int(start * rate) * 2:int(end * rate) * 2])
+        out.append(buffer.getvalue())
+    return out
+
+
+def prefetch_gemini(scenes: tuple[Scene, ...], voice: Voice, scratch: Path) -> None:
+    """Fetch narration one scene per request (free tier allows few requests a day) and cache each sentence."""
+    for scene in scenes:
+        texts = [spoken_text(cue) for item in scene.shots for cue in item.cues]
+        if all(gemini_cache_path(text, voice).exists() for text in texts):
+            continue
+        audio = gemini_request("\n\n".join(texts), voice)
+        (scratch / f"scene-{scene.check_stem}.wav").write_bytes(audio)
+        TTS_CACHE.mkdir(exist_ok=True)
+        for text, piece in zip(texts, split_scene_audio(audio, texts, scratch), strict=True):
+            gemini_cache_path(text, voice).write_bytes(piece)
+        print(f"  음성 받음: {scene.title} ({len(texts)}문장)", flush=True)
+
+
 def speech(cue: Cue, voice: Voice, level: int, scratch: Path) -> bytes:
     """PCM for one cue. Higher levels speak faster so the cue fits its shot."""
     text = spoken_text(cue)
@@ -363,7 +471,7 @@ def speech(cue: Cue, voice: Voice, level: int, scratch: Path) -> bytes:
         run("say", "-v", voice.name, "-r", str(155 + 12 * level), "-o", str(source), text)
         tempo = []
     else:
-        source = eleven_audio(text, voice) if voice.engine == "elevenlabs" else google_audio(text, voice)
+        source = {"elevenlabs": eleven_audio, "google": google_audio, "gemini": gemini_audio}[voice.engine](text, voice)
         tempo = ["-af", f"atempo={1 + 0.05 * level:.2f}"] if level else []
     return run("ffmpeg", "-v", "error", "-i", str(source), *tempo, "-ar", str(SAMPLE_RATE), "-ac", "1", "-f", "s16le", "-",
                capture=True)
@@ -438,6 +546,7 @@ def narrate_shot(item: Shot, voice: Voice, scratch: Path) -> tuple[list[bytes], 
         if item.max_seconds is None or frames <= round(item.max_seconds * FPS):
             break
         level += 1
+        SPED_UP.append(item.path.name)
         if level > 5:
             raise ValueError(f"결과 캡처에 내레이션이 맞지 않습니다: {item.path.name}")
     idle = frames - sum(required)
@@ -471,7 +580,7 @@ macOS에서 `uv`, `ffmpeg`, `ffprobe`를 설치하고 `~/Library/Fonts`에 나�
 uv run --no-project --with pillow python demo/build_video.py {build_args(voice)}
 ```
 
-클라우드 음성은 문장별로 `demo/tts-cache/`에 저장되어 있어, 대본을 바꾸지 않으면 키 없이 다시 만들 수 있습니다. 바뀐 문장만 새로 받으며, 이때 키는 `~/.config/toolfit/google_tts_key`(Google) 또는 `~/.config/toolfit/elevenlabs_key`(ElevenLabs)에서 읽습니다.
+클라우드 음성은 문장별로 `demo/tts-cache/`에 저장되어 있어, 대본을 바꾸지 않으면 키 없이 다시 만들 수 있습니다. 바뀐 문장만 새로 받으며, 이때 키는 `~/.config/toolfit/gemini_api_key`(Gemini), `~/.config/toolfit/google_tts_key`(Google Cloud) 또는 `~/.config/toolfit/elevenlabs_key`(ElevenLabs)에서 읽습니다.
 
 스크립트는 `demo/captures`의 PNG와 결과 텍스트를 읽고 `slides/`, `audio/`, `check/`, SRT와 MP4를 다시 만듭니다. 화면에 표시한 실측값은 {times}입니다. 시작 시각과 길이는 실제 음성에 맞춰 계산합니다.
 
@@ -495,9 +604,14 @@ uv run --no-project --with pillow python demo/build_video.py {build_args(voice)}
 def narration_note(voice: Voice) -> str:
     if voice.engine == "say":
         return f"macOS `say`의 **{voice.label}** 목소리로 내레이션을 만들었습니다."
-    source = (f"ElevenLabs `{voice.model}` 모델의 **{voice.label}** 목소리(voice id `{voice.name}`)"
-              if voice.engine == "elevenlabs" else f"Google Cloud Text-to-Speech의 **{voice.name}** 목소리")
-    return f"내레이션은 {source}로 만들었습니다. 장면에 맞추려고 일부 문장은 ffmpeg `atempo`로 최대 1.25배까지 빠르게 했습니다."
+    source = {
+        "elevenlabs": f"ElevenLabs `{voice.model}` 모델의 **{voice.label}** 목소리(voice id `{voice.name}`)",
+        "google": f"Google Cloud Text-to-Speech의 **{voice.name}** 목소리",
+        "gemini": f"Google Gemini API `{voice.model}` 모델의 **{voice.name}** 목소리",
+    }[voice.engine]
+    if voice.engine != "say" and SPED_UP:
+        return f"내레이션은 {source}로 만들었습니다. 장면에 맞추려고 {len(set(SPED_UP))}개 화면의 문장을 ffmpeg `atempo`로 빠르게 했습니다."
+    return f"내레이션은 {source}로 만들었고, 속도는 바꾸지 않았습니다."
 
 
 def build_args(voice: Voice) -> str:
@@ -505,12 +619,14 @@ def build_args(voice: Voice) -> str:
         return ""
     if voice.engine == "google":
         return f"--tts google --voice-id {voice.name}"
+    if voice.engine == "gemini":
+        return f"--tts gemini --voice-id {voice.name} --model {voice.model}"
     return f"--tts elevenlabs --voice-id {voice.name} --model {voice.model} --voice-label '{voice.label}'"
 
 
 def parse_voice() -> Voice:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tts", choices=("say", "elevenlabs", "google"), default="say")
+    parser.add_argument("--tts", choices=("say", "elevenlabs", "google", "gemini"), default="say")
     parser.add_argument("--voice-id")
     parser.add_argument("--model", default="eleven_multilingual_v2")
     parser.add_argument("--voice-label", default="")
@@ -521,6 +637,9 @@ def parse_voice() -> Voice:
         parser.error(f"--tts {args.tts}에는 --voice-id가 필요합니다.")
     if args.tts == "google":
         return Voice("google", args.voice_id, label=args.voice_label or args.voice_id)
+    if args.tts == "gemini":
+        model = args.model if args.model != "eleven_multilingual_v2" else "gemini-3.8-flash-tts"
+        return Voice("gemini", args.voice_id, model, args.voice_label or args.voice_id)
     return Voice("elevenlabs", args.voice_id, args.model, args.voice_label or args.voice_id)
 
 
@@ -537,6 +656,8 @@ def build() -> None:
     typeface = font(44, "Bold")
     with tempfile.TemporaryDirectory(prefix="render-", dir=DEMO) as temp:
         scratch = Path(temp)
+        if voice.engine == "gemini":
+            prefetch_gemini(timeline(), voice, scratch)
         for index, scene in enumerate(timeline(), 1):
             show_from = current
             check_at = None
