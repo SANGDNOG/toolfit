@@ -25,7 +25,7 @@
   <p class="lead">2026 비 마이 에이전트 공모전 출품작 · 대학생·취준생의 상황 질문으로 카카오 PlayMCP 도구함을 추천하는 에이전트 · 4분 44초</p>
   <video controls preload="metadata" playsinline>
     <source src="toolfit-demo.mp4" type="video/mp4">
-    <track kind="subtitles" srclang="ko" label="한국어" src="toolfit-demo.vtt" default>
+    <track kind="subtitles" srclang="ko" label="한국어 (영상에 이미 자막이 있음)" src="toolfit-demo.vtt">
     브라우저가 영상 재생을 지원하지 않습니다. <a href="toolfit-demo.mp4">영상 파일 받기</a>
   </video>
   <section>
@@ -33,13 +33,15 @@
     <ul>
       <li>상황 문장 한 번으로 도구함 6개 추천(Be My Agent Builder Playground 실제 실행, 10.9초)</li>
       <li>추론한 한 줄 코드 <code>1a 2ab 3d 4ad 6a</code>로 다시 실행해 같은 결과(7.2초)</li>
-      <li>"사람인 자세히 알려줘" 이름으로 상세 보기, "자취·주거 쪽 도구 더 보여줘" 분야 탐색</li>
+      <li>v1.2 준비표: 목표가 두 개인 문장("금요일까지 … 공고를 찾고 … 공시도 보고 싶어")에 추천 아래 두 단계(할 일 · 완료 · 이렇게 말해 보세요)를 붙이고, 사용자가 말한 기한만 제목에 씀</li>
+      <li>"사람인 자세히 알려줘" 이름으로 상세 보기, 주거 분야 탐색(기획서 시나리오는 "자취·주거 쪽 도구 5개 보여줘")</li>
       <li>구성: 빌더 에이전트(claude-sonnet-5-5) + 툴핏 MCP 서버(도구 4개, 결정적 추천 계산)</li>
     </ul>
+    <p>자연어 추천과 코드 재실행 장면은 v1.1 때 찍은 화면입니다. 같은 코드 입력은 제출판 v1.2에서도 이름·순서·링크가 같습니다(2026-12-05, 12-07 확인).</p>
   </section>
   <section>
     <h2>직접 실행</h2>
-    <p>운영 엔드포인트: <code>https://toolfit-b1d58e.agent.be-myagent.ai/agent/v1/run</code> (POST, <code>x-api-key</code> 헤더, 본문 <code>{"input_value": "1a 2ab 3d 4ad 6a"}</code>). 심사용 API 키는 제출 화면의 '테스트 계정·접근 방법' 칸으로 따로 전달합니다.</p>
+    <p>운영 엔드포인트: <code>https://toolfit-b1d58e.agent.be-myagent.ai/agent/v1/run</code> (POST, <code>x-api-key</code> 헤더, 본문 <code>{"input_value": "1a 2ab 3d 4ad 6a"}</code>). 응답 글은 <code>outputs[0].outputs[0].results.message.text</code>에 있습니다. 심사용 API 키는 제출 화면의 '테스트 계정·접근 방법' 칸으로 따로 전달합니다.</p>
     <p>소스와 시험 시나리오: <a href="https://github.com/SANGDNOG/toolfit/tree/toolfit-v1">github.com/SANGDNOG/toolfit</a></p>
   </section>
 </main>
