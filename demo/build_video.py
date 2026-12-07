@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Build the Korean ToolFit demo from the supplied still captures."""
 
+import argparse
+import hashlib
 import json
 import re
 import subprocess
 import tempfile
+import urllib.request
 import wave
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,6 +29,8 @@ PANEL, OUTLINE = "#202b33", "#364852"
 WHITE, MUTED, MINT = "#f1f6f7", "#b5c9cd", "#6df1d4"
 ENDPOINT = "https://toolfit-b1d58e.agent.be-myagent.ai/agent/v1/run"
 CAPTURE_CSS_SIZE = (1500, 860)
+TTS_CACHE = DEMO / "tts-cache"
+ELEVEN_KEY_FILE = Path.home() / ".config/toolfit/elevenlabs_key"
 
 
 @dataclass(frozen=True)
@@ -187,7 +192,7 @@ def timeline() -> tuple[Scene, ...]:
                  "사람인 채용 검색과 기업 분석 도구가 이어집니다.",
                  "생활 계산과 할 일 관리 도구도 포함합니다.",
                  "항목마다 추천 이유와 따라 쓸 문구가 나옵니다.",
-                 "여섯 개 모두 로그인이나 별도 인증 없이 쓸 수 있습니다."),
+                 "여섯 개 모두 도구마다 따로 인증을 연결하지 않아도 됩니다."),
         ), "s2_nl_3_result_01"),
         Scene("한 줄 코드 재실행", (
             shot("s3_code_1_input.png", 9.5, "추론한 답을 그대로 다시 실행할 수 있습니다.",
@@ -243,7 +248,7 @@ def timeline() -> tuple[Scene, ...]:
                  "툴핏 서버는 고정된 516개 스냅숏과 다섯 질문, 열네 태그를 이용해 추천을 계산합니다."),
             shot("s6_builder_flow.png", 7.5, "빌더 흐름에는 채팅 입력, 에이전트, 채팅 출력이 있고 에이전트에 툴핏 도구를 연결합니다."),
             shot("s6_mcp_server.png", 7.5, "원격 MCP 서버의 네 도구가 질문 조회와 추천, 상세 조회, 분야 탐색을 맡습니다."),
-            shot("s6_releases.png", 6.0, "빌더 릴리즈 화면에서 검수와 배포 상태를 확인합니다."),
+            shot("s6_releases.png", 6.0, "빌더 릴리즈 화면에서 제출판 v1.2가 운영 중인 것을 확인합니다."),
         ), "s6-architecture"),
         Scene("재현 안내와 마무리", (
             shot("+s7-closing.png", 15.0,
@@ -253,21 +258,62 @@ def timeline() -> tuple[Scene, ...]:
     )
 
 
-def choose_voice() -> str:
+@dataclass(frozen=True)
+class Voice:
+    engine: str  # "say" or "elevenlabs"
+    name: str  # macOS voice name, or ElevenLabs voice id
+    model: str = ""
+    label: str = ""
+
+
+def choose_voice() -> Voice:
     voices = run("say", "-v", "?", capture=True).decode()
     korean = [line.split("ko_KR", 1)[0].strip() for line in voices.splitlines() if "ko_KR" in line]
     if not korean:
         raise RuntimeError("macOS 설정에서 한국어 음성을 추가하세요.")
     if any(name.startswith("Yuna") for name in korean):
-        return "Yuna"
-    return next((name for name in korean if name.startswith("Flo")), korean[0])
+        return Voice("say", "Yuna", label="Yuna")
+    name = next((name for name in korean if name.startswith("Flo")), korean[0])
+    return Voice("say", name, label=name)
 
 
-def speech(cue: Cue, voice: str, rate: int, scratch: Path) -> bytes:
-    text = cue.read_as or cue.text.replace("PlayMCP", "플레이 엠씨피").replace("MCP", "엠씨피")
-    path = scratch / "cue.aiff"
-    run("say", "-v", voice, "-r", str(rate), "-o", str(path), text)
-    return run("ffmpeg", "-v", "error", "-i", str(path), "-ar", str(SAMPLE_RATE), "-ac", "1", "-f", "s16le", "-", capture=True)
+def spoken_text(cue: Cue) -> str:
+    return cue.read_as or cue.text.replace("PlayMCP", "플레이 엠씨피").replace("MCP", "엠씨피")
+
+
+def eleven_audio(text: str, voice: Voice) -> Path:
+    """Return the cached ElevenLabs MP3 for this text, fetching it once if missing."""
+    settings = {"stability": 0.5, "similarity_boost": 0.75}
+    digest = hashlib.sha256(json.dumps([voice.model, voice.name, settings, text], ensure_ascii=False).encode()).hexdigest()
+    path = TTS_CACHE / f"{digest[:24]}.mp3"
+    if path.exists():
+        return path
+    key = ELEVEN_KEY_FILE.read_text().strip()
+    request = urllib.request.Request(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice.name}?output_format=mp3_44100_128",
+        data=json.dumps({"text": text, "model_id": voice.model, "voice_settings": settings}).encode(),
+        headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=120) as response:
+        audio = response.read()
+    TTS_CACHE.mkdir(exist_ok=True)
+    path.write_bytes(audio)
+    return path
+
+
+def speech(cue: Cue, voice: Voice, level: int, scratch: Path) -> bytes:
+    """PCM for one cue. Higher levels speak faster so the cue fits its shot."""
+    text = spoken_text(cue)
+    if voice.engine == "say":
+        source = scratch / "cue.aiff"
+        run("say", "-v", voice.name, "-r", str(155 + 12 * level), "-o", str(source), text)
+        tempo = []
+    else:
+        source = eleven_audio(text, voice)
+        tempo = ["-af", f"atempo={1 + 0.05 * level:.2f}"] if level else []
+    return run("ffmpeg", "-v", "error", "-i", str(source), *tempo, "-ar", str(SAMPLE_RATE), "-ac", "1", "-f", "s16le", "-",
+               capture=True)
 
 
 def lines_for(text: str, typeface: ImageFont.FreeTypeFont) -> list[str]:
@@ -330,16 +376,16 @@ def stamp(frames: int, srt: bool = False) -> str:
     return f"{minutes}:{seconds:02d}.{millis:03d}"
 
 
-def narrate_shot(item: Shot, voice: str, scratch: Path) -> tuple[list[bytes], list[int]]:
-    rate = 155
+def narrate_shot(item: Shot, voice: Voice, scratch: Path) -> tuple[list[bytes], list[int]]:
+    level = 0
     while True:
-        spoken = [speech(cue, voice, rate, scratch) for cue in item.cues]
+        spoken = [speech(cue, voice, level, scratch) for cue in item.cues]
         required = [(len(pcm) + PCM_BYTES_PER_FRAME - 1) // PCM_BYTES_PER_FRAME + 7 for pcm in spoken]
         frames = max(round(item.hold * FPS), sum(required))
         if item.max_seconds is None or frames <= round(item.max_seconds * FPS):
             break
-        rate += 12
-        if rate > 215:
+        level += 1
+        if level > 5:
             raise ValueError(f"결과 캡처에 내레이션이 맞지 않습니다: {item.path.name}")
     idle = frames - sum(required)
     quotient, remainder = divmod(idle, len(required))
@@ -351,7 +397,7 @@ def ffprobe(path: Path) -> dict:
     return json.loads(run("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path), capture=True))
 
 
-def write_readme(voice: str, starts: list[tuple[str, int, int, str]], frames: int, video: Path) -> None:
+def write_readme(voice: Voice, starts: list[tuple[str, int, int, str]], frames: int, video: Path) -> None:
     rows = "\n".join(
         f"| {index:02d} | {title_} | {stamp(start)} | {stamp(end - start)} | [PNG](check/scene-{index:02d}.png) |"
         for index, (title_, start, end, _) in enumerate(starts, 1)
@@ -362,15 +408,17 @@ def write_readme(voice: str, starts: list[tuple[str, int, int, str]], frames: in
     ))
     (DEMO / "README.md").write_text(f"""# 툴핏 시연 영상 초안
 
-`toolfit-demo.mp4`는 {stamp(frames)} 길이의 1920×1080 영상입니다. H.264, yuv420p, 30 fps와 AAC 음성을 사용합니다. 파일 크기는 {video.stat().st_size:,}바이트입니다. macOS `say`의 **{voice}** 목소리로 내레이션을 만들었습니다.
+`toolfit-demo.mp4`는 {stamp(frames)} 길이의 1920×1080 영상입니다. H.264, yuv420p, 30 fps와 AAC 음성을 사용합니다. 파일 크기는 {video.stat().st_size:,}바이트입니다. {narration_note(voice)}
 
 ## 다시 만들기
 
 macOS에서 `uv`, `ffmpeg`, `ffprobe`를 설치하고 `~/Library/Fonts`에 나눔고딕 Regular, Bold, ExtraBold를 두세요. 저장소 루트에서 실행하세요.
 
 ```sh
-uv run --no-project --with pillow python demo/build_video.py
+uv run --no-project --with pillow python demo/build_video.py {build_args(voice)}
 ```
+
+ElevenLabs 음성은 문장별로 `demo/tts-cache/`에 저장되어 있어, 대본을 바꾸지 않으면 키 없이 다시 만들 수 있습니다. 바뀐 문장만 새로 받으며, 이때 키는 `~/.config/toolfit/elevenlabs_key`에서 읽습니다.
 
 스크립트는 `demo/captures`의 PNG와 결과 텍스트를 읽고 `slides/`, `audio/`, `check/`, SRT와 MP4를 다시 만듭니다. 화면에 표시한 실측값은 {times}입니다. 시작 시각과 길이는 실제 음성에 맞춰 계산합니다.
 
@@ -391,11 +439,38 @@ uv run --no-project --with pillow python demo/build_video.py
 """, encoding="utf-8")
 
 
+def narration_note(voice: Voice) -> str:
+    if voice.engine == "say":
+        return f"macOS `say`의 **{voice.label}** 목소리로 내레이션을 만들었습니다."
+    return (f"내레이션은 ElevenLabs `{voice.model}` 모델의 **{voice.label}** 목소리(voice id `{voice.name}`)로 만들었습니다. "
+            "장면에 맞추려고 일부 문장은 ffmpeg `atempo`로 최대 1.25배까지 빠르게 했습니다.")
+
+
+def build_args(voice: Voice) -> str:
+    if voice.engine == "say":
+        return ""
+    return f"--tts elevenlabs --voice-id {voice.name} --model {voice.model} --voice-label '{voice.label}'"
+
+
+def parse_voice() -> Voice:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tts", choices=("say", "elevenlabs"), default="say")
+    parser.add_argument("--voice-id")
+    parser.add_argument("--model", default="eleven_multilingual_v2")
+    parser.add_argument("--voice-label", default="")
+    args = parser.parse_args()
+    if args.tts == "say":
+        return choose_voice()
+    if not args.voice_id:
+        parser.error("--tts elevenlabs에는 --voice-id가 필요합니다.")
+    return Voice("elevenlabs", args.voice_id, args.model, args.voice_label or args.voice_id)
+
+
 def build() -> None:
+    voice = parse_voice()
     for directory in (SLIDES, AUDIO, CHECK):
         directory.mkdir(exist_ok=True)
     build_slides()
-    voice = choose_voice()
     current = 0
     cues: list[str] = []
     concat = ["ffconcat version 1.0"]
@@ -456,7 +531,7 @@ def build() -> None:
     )
     assert sound["codec_name"] == "aac" and float(probe["format"]["duration"]) < 300
     write_readme(voice, starts, current, video)
-    print(f"{video.name} | {probe['format']['duration']}초 | {video.stat().st_size:,} bytes | {voice}")
+    print(f"{video.name} | {probe['format']['duration']}초 | {video.stat().st_size:,} bytes | {voice.label}")
 
 
 if __name__ == "__main__":
