@@ -14,7 +14,7 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: "NanumGothic", "나눔고딕", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      font-family: "NanumGothic", "나눔고딕", "Noto Sans KR", sans-serif;
       color: #111111;
       font-size: 8.9pt;
       line-height: 1.42;
@@ -86,7 +86,7 @@
       margin-bottom: 0;
     }
     code {
-      font-family: Menlo, "SFMono-Regular", Consolas, "Liberation Mono", "NanumGothic", "Apple SD Gothic Neo", "Noto Sans KR", monospace;
+      font-family: "D2Coding", "NanumGothic", monospace;
       font-size: 8pt;
       background-color: #f4f5f7;
       padding: 0 3px;
@@ -123,7 +123,7 @@
       border-radius: 3px;
       padding: 6px 8px;
       margin: 4px 0 6px 0;
-      font-family: Menlo, "SFMono-Regular", Consolas, "Liberation Mono", "NanumGothic", "Apple SD Gothic Neo", "Noto Sans KR", monospace;
+      font-family: "D2Coding", "NanumGothic", monospace;
       font-size: 7.8pt;
       line-height: 1.4;
       white-space: pre-wrap;
@@ -356,7 +356,7 @@
   -d '{"input_value":"1a 2ab 3d 4ad 6a"}'</pre>
           응답 본문 텍스트 경로는 <code>outputs[0].outputs[0].results.message.text</code>다.
         </li>
-        <li><strong>코드 입력 결정성과 개수 재실행:</strong> <code>profile_code</code> 입력은 MCP 서버의 결정적 수식만 사용하므로 같은 입력에 같은 결과를 반환한다. 코드만 다시 보내면 개수는 기본 6개로 돌아가지만, 코드 뒤에 개수를 붙이면 지켜진다(2026-12-07 실측: <code>q1a.q2-.q3-.q4-.q6a 3개</code> → <code>사람인</code>, <code>OpenDART MCP Server</code>, <code>자연스러운 문장 mcp</code> 3개, 6.7초). 자연어 입력은 모델이 선택지를 추론하므로 회차마다 일부 하위 선택지가 달라질 수 있으나, 응답 첫머리에 공개된 정규 코드로 재실행하면 결과를 고정할 수 있다.</li>
+        <li><strong>코드 입력 결정성과 개수 재실행:</strong> <code>profile_code</code> 입력은 MCP 서버의 결정적 수식으로 추천을 계산하므로, 같은 스냅숏·코드·요청 개수에서 추천 서버 이름·순위·링크가 같다(응답 문장과 예문 선택은 달라질 수 있다). 코드만 다시 보내면 개수는 기본 6개로 돌아가지만, 코드 뒤에 개수를 붙이면 지켜진다(2026-12-07 실측: <code>q1a.q2-.q3-.q4-.q6a 3개</code> → <code>사람인</code>, <code>OpenDART MCP Server</code>, <code>자연스러운 문장 mcp</code> 3개, 6.7초). 자연어 입력은 모델이 선택지를 추론하므로 회차마다 일부 하위 선택지가 달라질 수 있으나, 응답 첫머리에 공개된 정규 코드로 재실행하면 결과를 고정할 수 있다.</li>
         <li><strong>교차 환경 검증:</strong> Mac(<code>arm64</code>)과 dev <code>linux/amd64</code> 컨테이너에서 코드 시나리오 3종과 시험 인물 4명의 추천 ID 순서가 모두 같았다.</li>
         <li><strong>v1.1 라이브 점검 (<code>check_endpoint.py --repeat 2</code>):</strong> 코드 3종 + 분야 탐색 1종을 2회씩 <strong>총 8회</strong> 호출해 모두 추천 이름·순서 일치(6.5~9.6초). 경계 입력 7종(중복 선택지 자동 복구·질문 중복 거부·고등학생 범위 안내·영어 입력·<code>max_tools=10</code> 등) 및 첫 화면 문장 3회 반복(7.8~9.1초, <code>q1a.q2-.q3-.q4-.q6a</code>, 사람인→OpenDART→자연스러운 문장 mcp)도 모두 통과했다.</li>
         <li><strong>v1.2 라이브 실측 (<code>check_plan.py</code> 20회 + 추가):</strong> 코드 입력 3종 <strong>6회</strong> 모두 v1.1과 동일한 추천 이름·순서·링크(준비표 없음). '금요일까지 서울 신입 채용 공고를 찾고 상장기업의 공시도 보고 싶은 취준생이야.' <strong>3회</strong> 모두 <code>준비표 (금요일까지)</code> 사람인·OpenDART 생성. '자격증 시험 접수 일정을 확인하고 영어 단어도 공부하고 싶어' <strong>3회</strong> 모두 준비표 CerToday·데일리 토익 생성.</li>

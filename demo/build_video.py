@@ -2,6 +2,7 @@
 """Build the Korean ToolFit demo from the supplied still captures."""
 
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -31,6 +32,7 @@ ENDPOINT = "https://toolfit-b1d58e.agent.be-myagent.ai/agent/v1/run"
 CAPTURE_CSS_SIZE = (1500, 860)
 TTS_CACHE = DEMO / "tts-cache"
 ELEVEN_KEY_FILE = Path.home() / ".config/toolfit/elevenlabs_key"
+GOOGLE_KEY_FILE = Path.home() / ".config/toolfit/google_tts_key"
 
 
 @dataclass(frozen=True)
@@ -87,7 +89,7 @@ def build_slides() -> None:
     draw.text((110, 420), "상황 문장 한 번으로, 지금 쓸 도구와 사용 예시까지", font=font(41), fill=MUTED)
     panel(draw, (110, 558, 1320, 791))
     draw.text((154, 596), "5가지 상황 질문", font=font(53, "ExtraBold"), fill=MINT)
-    draw.text((154, 687), "상황에 맞는 PlayMCP 서버 3~10개와 추천 이유", font=font(39), fill=WHITE)
+    draw.text((154, 687), "상황에 맞는 PlayMCP 서버 최대 10개(기본 6개)와 추천 이유", font=font(39), fill=WHITE)
     canvas.save(SLIDES / "s1-title.png")
 
     canvas, draw = slide_canvas()
@@ -104,7 +106,7 @@ def build_slides() -> None:
     canvas.save(SLIDES / "s1-problem.png")
 
     canvas, draw = slide_canvas()
-    title(draw, "재현성 확인", "같은 코드, 같은 추천 순서")
+    title(draw, "재현성 확인", "같은 코드·개수, 같은 추천 순서")
     panel(draw, (108, 343, 1812, 546))
     draw.text((150, 382), "한 줄 코드", font=font(34, "Bold"), fill=MUTED)
     draw.text((150, 447), "1a 2ab 3d 4ad 6a", font=font(52, "ExtraBold"), fill=WHITE)
@@ -120,7 +122,7 @@ def build_slides() -> None:
         ("사용자", "상황 문장\n또는 한 줄 코드"),
         ("빌더 에이전트", "Sonnet 5.5\n선택지 해석"),
         ("툴핏 MCP 서버", "도구 4개\n두 단계 추천 계산"),
-        ("고정 데이터", "516개 스냅숏\n5문항 · 14태그"),
+        ("고정 데이터", "서버 516개 고정 목록\n5문항 · 14태그"),
     ]
     for index, (label, body) in enumerate(blocks):
         x = 108 + index * 442
@@ -142,7 +144,7 @@ def build_slides() -> None:
     panel(draw, (108, 437, 1812, 795))
     draw.text((151, 485), "운영 엔드포인트 · v1.2", font=font(38, "Bold"), fill=MINT)
     draw.text((151, 566), ENDPOINT, font=font(39, "Bold"), fill=WHITE)
-    draw.text((151, 688), "실행 문장과 한 줄 코드   docs/test-scenarios.md", font=font(35), fill=MUTED)
+    draw.text((151, 688), "호출 방법과 시나리오   기획서 · 재생 페이지", font=font(35), fill=MUTED)
     canvas.save(SLIDES / "s7-closing.png")
 
 
@@ -165,9 +167,29 @@ def shot(
     return Shot(path, hold, tuple(cue if isinstance(cue, Cue) else Cue(cue) for cue in cues), crop=crop, badge=badge)
 
 
-def result_shots(prefix: str, hold: float, *texts: str) -> tuple[Shot, ...]:
+def result_shots(prefix: str, hold: float, *texts: str | Cue, first_badge: str | None = None) -> tuple[Shot, ...]:
     paths = sorted(CAPTURES.glob(f"{prefix}_3_result_*.png"))
-    return tuple(Shot(path, hold, (Cue(text),), 5) for path, text in zip(paths, texts, strict=True))
+    return tuple(
+        Shot(path, hold, (text if isinstance(text, Cue) else Cue(text),), 5, badge=first_badge if index == 0 else None)
+        for index, (path, text) in enumerate(zip(paths, texts, strict=True))
+    )
+
+
+def ko_seconds(value: str) -> str:
+    """Read a short decimal such as '10.9' the Korean way: '십 점 구'."""
+    digits = "영일이삼사오육칠팔구"
+    whole, _, fraction = value.partition(".")
+    tens, ones = divmod(int(whole), 10)
+    spoken = ("" if tens == 0 else ("" if tens == 1 else digits[tens]) + "십") + ("" if ones == 0 else digits[ones])
+    spoken = spoken or "영"
+    if fraction and fraction.strip("0"):
+        spoken += " 점 " + " ".join(digits[int(d)] for d in fraction.rstrip("0"))
+    return spoken
+
+
+def timed(text: str, value: str) -> Cue:
+    """Subtitle with the measured seconds; speech reads the number in Korean."""
+    return Cue(text.format(t=f"{value}초"), text.format(t=f"{ko_seconds(value)} 초"))
 
 
 def timeline() -> tuple[Scene, ...]:
@@ -178,81 +200,90 @@ def timeline() -> tuple[Scene, ...]:
             shot("+s1-title.png", 7.5, "툴핏입니다. 대학생과 취업준비생의 상황을 듣고 PlayMCP 도구함을 추천합니다."),
             shot("s1_playmcp_home.png", 8.0, "카카오 PlayMCP에 공개된 서버는 공부와 취업, 생활에 필요한 다양한 일을 돕습니다."),
             shot("s1_playmcp_list.png", 8.0, "목록에는 이름과 설명이 보입니다. 처음 접한 사람은 무엇부터 찾아야 할지 막막할 수 있습니다."),
-            shot("+s1-problem.png", 11.5, "공개된 516개 중 최근 한 달 동안 호출이 없었던 서버는 347개, 67.2퍼센트였습니다.",
-                 "툴핏은 다섯 가지 상황 질문으로 이 목록에서 지금 쓸 도구를 골라 줍니다."),
+            shot("+s1-problem.png", 11.5, Cue("공개된 516개 중 최근 한 달 동안 호출이 없었던 서버는 347개, 67.2퍼센트였습니다.",
+                 "공개된 오백십육 개 중 최근 한 달 동안 호출이 없었던 서버는 삼백사십칠 개, 육십칠 점 이 퍼센트였습니다."),
+                 "툴핏은 다섯 가지 상황 질문으로 내 상황에 맞는 도구를 추천합니다."),
         ), "s1-problem"),
         Scene("자연어 한 번으로 추천", (
             shot("s2_nl_1_input.png", 8.5,
-                 "공채를 준비하는 4학년 학생이 자소서와 면접, 팀플에 쓸 도구를 한 문장으로 요청합니다."),
-            shot("s2_nl_2_running.png", float(nl), "에이전트가 1, 2, 3, 4, 6번 질문에 대한 답을 추론해 추천 도구를 호출합니다.",
-                 f"이 화면에서 응답이 돌아오기까지 {nl}초가 걸렸습니다."),
+                 Cue("v1.1 화면에서 4학년 학생이 자소서와 면접, 팀플에 쓸 도구를 요청합니다.",
+                     "버전 일 점 일 화면에서 사 학년 학생이 자소서와 면접, 팀플에 쓸 도구를 요청합니다.")),
+            shot("s2_nl_2_running.png", float(nl), "다섯 질문의 답을 추론해 추천 도구를 호출합니다.",
+                 timed("이 화면에서는 {t}가 걸렸습니다.", nl)),
             *result_shots("s2_nl", 3.6,
                  "응답 상단에 추론한 답과 정규 프로필 코드가 나옵니다.",
                  "첫 추천은 자기소개서 문장을 다듬는 도구입니다.",
                  "사람인 채용 검색과 기업 분석 도구가 이어집니다.",
                  "생활 계산과 할 일 관리 도구도 포함합니다.",
                  "항목마다 추천 이유와 따라 쓸 문구가 나옵니다.",
-                 "여섯 개 모두 도구마다 따로 인증을 연결하지 않아도 됩니다."),
+                 "여섯 도구 모두 별도 연동 인증이 없습니다."),
         ), "s2_nl_3_result_01"),
         Scene("한 줄 코드 재실행", (
-            shot("s3_code_1_input.png", 9.5, "추론한 답을 그대로 다시 실행할 수 있습니다.",
+            shot("s3_code_1_input.png", 9.5, "추론한 코드를 다시 보냅니다. 개수를 정했다면 함께 적습니다.",
                  Cue("이번에는 1a 2ab 3d 4ad 6a, 이 한 줄만 입력합니다.",
                      "이번에는 일 에이, 이 에이비, 삼 디, 사 에이디, 육 에이. 이 한 줄만 입력합니다.")),
-            shot("s3_code_2_running.png", float(code), f"코드를 보내면 추천 도구를 바로 호출합니다. 이 실행은 {code}초가 걸렸습니다."),
+            shot("s3_code_2_running.png", float(code), timed("코드 실행에 {t}가 걸렸습니다.", code)),
             *result_shots("s3_code", 3.6,
                  "자연어 입력 때와 같은 정규 코드가 표시됩니다.",
                  "상위 목록에 문장 다듬기와 사람인이 다시 나옵니다.",
                  "기업 분석, 생활 계산, 할 일 도구 순서도 같습니다.",
                  "여섯 번째 공공기관 채용 도구까지 순서가 같습니다."),
-            shot("+s3-repeat.png", 10.0, "앞선 결과와 도구 이름, 순서, 서버 링크가 모두 일치합니다.",
-                 Cue("별도 v1.1 운영 점검에서도 여덟 번 모두 이름과 순서가 같았습니다.",
-                     "별도 버전 일 점 일 운영 점검에서도 여덟 번 모두 이름과 순서가 같았습니다.")),
+            shot("+s3-repeat.png", 10.0, "이름과 순서, 링크가 앞선 결과와 같습니다.",
+                 Cue("v1.1에서도 네 사례를 두 번씩 실행해 이름과 순서가 같았습니다.",
+                     "버전 일 점 일에서도 네 사례를 두 번씩 실행해 이름과 순서가 같았습니다.")),
         ), "s3-repeat"),
         Scene("v1.2 준비표", (
             shot("s7_plan_1_input.png", 6.0, "금요일까지 서울 신입 공고를 찾고 상장기업 공시도 보고 싶다고 입력합니다."),
-            shot("s7_plan_2_running.png", 4.5, f"플레이그라운드 실측 응답 시간은 {plan}초였습니다.",
+            shot("s7_plan_2_running.png", 4.5, timed("플레이그라운드에서는 {t}가 걸렸습니다.", plan),
                  badge=f"Playground 실측 {plan}초 · 대기 구간 단축"),
-            shot("s7_plan_3_result_01.png", 3.2, "한 문장에 서로 다른 목표 두 가지를 담았습니다."),
+            shot("s7_plan_3_result_01.png", 3.2, Cue("제출판 v1.2의 준비표입니다.", "제출판 버전 일 점 이의 준비표입니다.")),
             shot("s7_plan_3_result_02.png", 3.2, "먼저 추천 목록과 사용 예문을 보여 줍니다."),
             shot("s7_plan_3_result_03.png", 3.2, "각 목표에 맞는 예문을 하나씩 고릅니다."),
-            shot("s7_plan_3_result_04.png", 3.8, "추천 목록 아래에 이번 주에 직접 해 볼 두 단계를 붙입니다."),
+            shot("s7_plan_3_result_04.png", 3.8, "두 목표에 맞는 예문이 있으면 준비표를 붙입니다."),
             shot("s7_plan_3_result_05.png", 13.0,
-                 "사람인과 오픈 다트의 두 줄입니다. 각 줄에 할 일, 완료 조건, ‘이렇게 말해 보세요’를 적습니다.",
-                 "제목에는 사용자가 말한 ‘금요일까지’만 표시합니다. 날짜는 덧붙이지 않습니다.",
+                 "사람인은 채용 공고, 오픈다트는 재무 추이 예시입니다. 직무와 회사는 바꿔 말할 수 있습니다.",
+                 "기한은 사용자가 말한 ‘금요일까지’ 그대로입니다.",
                  crop=(906, 542, 1422, 746), badge=f"Playground 실측 {plan}초"),
         ), "s7_plan_3_result_05"),
         Scene("후속 요청 · 이름으로 상세", (
             shot("s4a_saramin_1_input.png", 5.7, "추천 목록에서 궁금한 도구가 있으면 이름으로 묻습니다."),
-            shot("s4a_saramin_2_running.png", float(saramin), f"‘사람인 자세히 알려줘’라고 입력했습니다. 상세 응답에는 {saramin}초가 걸렸습니다."),
+            shot("s4a_saramin_2_running.png", float(saramin), Cue(f"‘사람인 자세히 알려줘’에 {saramin}초 만에 응답했습니다.",
+                 f"사람인 자세히 알려줘. {ko_seconds(saramin)} 초 만에 응답했습니다.")),
             *result_shots("s4a_saramin", 3.7,
                  "서버 아이디와 링크, 인증 방식을 확인할 수 있습니다.",
                  "직무와 지역에 맞는 채용 공고를 찾습니다.",
                  "제공 도구는 여덟 가지입니다.",
-                 "바로 써 볼 수 있는 질문 예시도 있습니다."),
+                 "바로 써 볼 수 있는 질문 예시도 있습니다.",
+                 first_badge="별도 MCP 인증 없음 · 도구함 담기는 카카오 로그인 필요"),
         ), "s4a_saramin_3_result_01"),
         Scene("후속 요청 · 분야 탐색", (
-            shot("s4b_housing_1_input.png", 5.7, "이번에는 ‘자취·주거 쪽 도구 더 보여줘’라고 입력합니다."),
-            shot("s4b_housing_2_running.png", float(housing), f"분야를 기준으로 목록을 넓혀 봅니다. 이 화면의 응답 시간은 {housing}초였습니다."),
+            shot("s4b_housing_1_input.png", 5.7, Cue("이번에는 ‘자취·주거 쪽 도구 더 보여줘’라고 입력합니다.",
+                 "이번에는 자취, 주거 쪽 도구 더 보여 줘, 라고 입력합니다.")),
+            shot("s4b_housing_2_running.png", float(housing), timed("이 화면에서는 {t}가 걸렸습니다.", housing)),
             *result_shots("s4b_housing", 3.7,
                  "매물 검색과 청년 지원 정보가 나옵니다.",
                  "계약 계산과 전세 안심 확인 도구도 보입니다.",
-                 "다섯 개의 도구 모두 링크로 열 수 있습니다."),
+                 "이번 실행에서는 다섯 개가 나왔습니다."),
         ), "s4b_housing_3_result_01"),
         Scene("PlayMCP 상세 페이지 확인", (
             shot("s5_playmcp_119.png", 15.0,
                  "추천에서 제공한 사람인 링크를 열면 PlayMCP의 실제 서버 상세 페이지로 연결됩니다.",
-                 "제공 기능과 인증 방식을 확인한 뒤 도구함에 담을 수 있습니다."),
+                 Cue("도구함에 담고 AI 채팅에서 쓰려면 카카오 계정으로 로그인합니다.",
+                     "도구함에 담고 에이아이 채팅에서 쓰려면 카카오 계정으로 로그인합니다.")),
         ), "s5_playmcp_119"),
         Scene("시스템 구성과 빌더 화면", (
-            shot("+s6-architecture.png", 14.5, "사용자 요청은 빌더의 소넷 5.5 에이전트가 받아 툴핏 서버의 도구를 호출합니다.",
-                 "툴핏 서버는 고정된 516개 스냅숏과 다섯 질문, 열네 태그를 이용해 추천을 계산합니다."),
+            shot("+s6-architecture.png", 14.5,
+                 Cue("빌더의 소넷 5.5가 요청을 해석하고 툴핏 서버를 호출합니다.",
+                     "빌더의 소넷 오 점 오가 요청을 해석하고 툴핏 서버를 호출합니다."),
+                 Cue("서버 516개와 질문 5개, 태그 14개로 추천 순서를 정합니다.",
+                     "서버 오백십육 개와 질문 다섯 개, 태그 열네 개로 추천 순서를 정합니다.")),
             shot("s6_builder_flow.png", 7.5, "빌더 흐름에는 채팅 입력, 에이전트, 채팅 출력이 있고 에이전트에 툴핏 도구를 연결합니다."),
             shot("s6_mcp_server.png", 7.5, "원격 MCP 서버의 네 도구가 질문 조회와 추천, 상세 조회, 분야 탐색을 맡습니다."),
-            shot("s6_releases.png", 6.0, "빌더 릴리즈 화면에서 제출판 v1.2가 운영 중인 것을 확인합니다."),
+            shot("s6_releases.png", 6.0, Cue("빌더에서 제출판 v1.2가 운영 중입니다.", "빌더에서 제출판 버전 일 점 이가 운영 중입니다.")),
         ), "s6-architecture"),
         Scene("재현 안내와 마무리", (
             shot("+s7-closing.png", 15.0,
-                 "제출한 시나리오의 문장이나 한 줄 코드를 화면의 운영 주소에 보내면, 추천 결과를 확인할 수 있습니다.",
+                 "화면의 운영 주소에 기획서의 호출 방법대로 입력을 보냅니다.",
                  "대학생과 취업준비생을 위한 도구함 추천, 툴핏이었습니다."),
         ), "s7-closing"),
     )
@@ -260,8 +291,8 @@ def timeline() -> tuple[Scene, ...]:
 
 @dataclass(frozen=True)
 class Voice:
-    engine: str  # "say" or "elevenlabs"
-    name: str  # macOS voice name, or ElevenLabs voice id
+    engine: str  # "say", "elevenlabs" or "google"
+    name: str  # macOS voice name, ElevenLabs voice id, or Google voice name
     model: str = ""
     label: str = ""
 
@@ -302,6 +333,28 @@ def eleven_audio(text: str, voice: Voice) -> Path:
     return path
 
 
+def google_audio(text: str, voice: Voice) -> Path:
+    """Return the cached Google Cloud TTS WAV for this text, fetching it once if missing."""
+    body = {"input": {"text": text}, "voice": {"languageCode": "ko-KR", "name": voice.name},
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SAMPLE_RATE}}
+    digest = hashlib.sha256(json.dumps(["google", body], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    path = TTS_CACHE / f"g-{digest[:24]}.wav"
+    if path.exists():
+        return path
+    key = GOOGLE_KEY_FILE.read_text().strip()
+    request = urllib.request.Request(
+        "https://texttospeech.googleapis.com/v1/text:synthesize",
+        data=json.dumps(body).encode(),
+        headers={"X-Goog-Api-Key": key, "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=120) as response:
+        audio = base64.b64decode(json.loads(response.read())["audioContent"])
+    TTS_CACHE.mkdir(exist_ok=True)
+    path.write_bytes(audio)
+    return path
+
+
 def speech(cue: Cue, voice: Voice, level: int, scratch: Path) -> bytes:
     """PCM for one cue. Higher levels speak faster so the cue fits its shot."""
     text = spoken_text(cue)
@@ -310,7 +363,7 @@ def speech(cue: Cue, voice: Voice, level: int, scratch: Path) -> bytes:
         run("say", "-v", voice.name, "-r", str(155 + 12 * level), "-o", str(source), text)
         tempo = []
     else:
-        source = eleven_audio(text, voice)
+        source = eleven_audio(text, voice) if voice.engine == "elevenlabs" else google_audio(text, voice)
         tempo = ["-af", f"atempo={1 + 0.05 * level:.2f}"] if level else []
     return run("ffmpeg", "-v", "error", "-i", str(source), *tempo, "-ar", str(SAMPLE_RATE), "-ac", "1", "-f", "s16le", "-",
                capture=True)
@@ -418,7 +471,7 @@ macOS에서 `uv`, `ffmpeg`, `ffprobe`를 설치하고 `~/Library/Fonts`에 나�
 uv run --no-project --with pillow python demo/build_video.py {build_args(voice)}
 ```
 
-ElevenLabs 음성은 문장별로 `demo/tts-cache/`에 저장되어 있어, 대본을 바꾸지 않으면 키 없이 다시 만들 수 있습니다. 바뀐 문장만 새로 받으며, 이때 키는 `~/.config/toolfit/elevenlabs_key`에서 읽습니다.
+클라우드 음성은 문장별로 `demo/tts-cache/`에 저장되어 있어, 대본을 바꾸지 않으면 키 없이 다시 만들 수 있습니다. 바뀐 문장만 새로 받으며, 이때 키는 `~/.config/toolfit/google_tts_key`(Google) 또는 `~/.config/toolfit/elevenlabs_key`(ElevenLabs)에서 읽습니다.
 
 스크립트는 `demo/captures`의 PNG와 결과 텍스트를 읽고 `slides/`, `audio/`, `check/`, SRT와 MP4를 다시 만듭니다. 화면에 표시한 실측값은 {times}입니다. 시작 시각과 길이는 실제 음성에 맞춰 계산합니다.
 
@@ -442,19 +495,22 @@ ElevenLabs 음성은 문장별로 `demo/tts-cache/`에 저장되어 있어, 대�
 def narration_note(voice: Voice) -> str:
     if voice.engine == "say":
         return f"macOS `say`의 **{voice.label}** 목소리로 내레이션을 만들었습니다."
-    return (f"내레이션은 ElevenLabs `{voice.model}` 모델의 **{voice.label}** 목소리(voice id `{voice.name}`)로 만들었습니다. "
-            "장면에 맞추려고 일부 문장은 ffmpeg `atempo`로 최대 1.25배까지 빠르게 했습니다.")
+    source = (f"ElevenLabs `{voice.model}` 모델의 **{voice.label}** 목소리(voice id `{voice.name}`)"
+              if voice.engine == "elevenlabs" else f"Google Cloud Text-to-Speech의 **{voice.name}** 목소리")
+    return f"내레이션은 {source}로 만들었습니다. 장면에 맞추려고 일부 문장은 ffmpeg `atempo`로 최대 1.25배까지 빠르게 했습니다."
 
 
 def build_args(voice: Voice) -> str:
     if voice.engine == "say":
         return ""
+    if voice.engine == "google":
+        return f"--tts google --voice-id {voice.name}"
     return f"--tts elevenlabs --voice-id {voice.name} --model {voice.model} --voice-label '{voice.label}'"
 
 
 def parse_voice() -> Voice:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tts", choices=("say", "elevenlabs"), default="say")
+    parser.add_argument("--tts", choices=("say", "elevenlabs", "google"), default="say")
     parser.add_argument("--voice-id")
     parser.add_argument("--model", default="eleven_multilingual_v2")
     parser.add_argument("--voice-label", default="")
@@ -462,7 +518,9 @@ def parse_voice() -> Voice:
     if args.tts == "say":
         return choose_voice()
     if not args.voice_id:
-        parser.error("--tts elevenlabs에는 --voice-id가 필요합니다.")
+        parser.error(f"--tts {args.tts}에는 --voice-id가 필요합니다.")
+    if args.tts == "google":
+        return Voice("google", args.voice_id, label=args.voice_label or args.voice_id)
     return Voice("elevenlabs", args.voice_id, args.model, args.voice_label or args.voice_id)
 
 
