@@ -246,7 +246,7 @@
             </div>
             <div class="scenario-item">
               <strong>2) 입력:</strong> <code>금요일까지 서울 신입 채용 공고를 찾고 상장기업의 공시도 보고 싶은 취준생이야.</code><br>
-              <strong>기대 결과:</strong> 첫머리에 추론 코드 표시, <code>사람인</code>·<code>OpenDART MCP Server</code> 포함 추천, 하단 <code>준비표 (금요일까지)</code> 2줄(<code>[사람인]</code> 채용 공고 찾기, <code>[OpenDART MCP Server]</code> 기업 재무·공시 확인). 각 줄은 할 일 | 완료 | 이렇게 말해 보세요(그 도구의 예문 원문). 응답 12~15초.
+              <strong>기대 결과:</strong> 첫머리에 추론 코드 표시, <code>사람인</code>·<code>OpenDART MCP Server</code> 포함 추천, 하단 <code>준비표 (금요일까지)</code> 2줄(<code>[사람인]</code> 채용 공고 찾기, <code>[OpenDART MCP Server]</code> 기업 재무·공시 확인). 예문은 도구 예문 원문이라 입력에 없던 '백엔드'·'삼성전자'가 들어갈 수 있다(바꿔 말하면 됨). 응답 12~15초.
             </div>
             <div class="scenario-item">
               <strong>3) 입력:</strong> <code>사람인 자세히 알려줘</code><br>
@@ -258,7 +258,7 @@
             </div>
             <div class="scenario-item">
               <strong>5) 입력:</strong> <code>자취·주거 쪽 도구 5개 보여줘</code><br>
-              <strong>기대 결과:</strong> <code>find_tools(tag="housing_living", limit=5)</code>로 <code>부동산 매물 검색</code> → <code>청년줍줍</code> → <code>전월세 도우미 - Lease Helper</code> → <code>전세안심 체크</code> → <code>집은 줍니까?</code> 5개와 각 링크·예문.
+              <strong>기대 결과:</strong> <code>find_tools(tag="housing_living", limit=5)</code>로 <code>부동산 매물 검색</code> → <code>청년줍줍</code> → <code>전월세 도우미 - Lease Helper</code> → <code>전세안심 체크</code> → <code>집은 줍니까?</code> 5개.
             </div>
           </td>
         </tr>
@@ -325,6 +325,7 @@
       <h3>2.2 v1.2 준비표 규칙 및 안전 생략</h3>
       <ul>
         <li><strong>적용 조건:</strong> 상황 문장에 사용자가 직접 말한 <strong>서로 다른 목표 두 개</strong>가 있고, 각 목표를 서로 다른 추천 도구의 표시 예문(<code>starter_messages</code>)으로 수행할 수 있을 때만 추천 목록 아래·담기 안내 앞에 2줄 준비표(<code>- [도구 이름] 할 일 | 완료: 눈으로 확인할 결과 하나 | 이렇게 말해 보세요: 예문 그대로</code>)를 붙인다.</li>
+        <li><strong>예문은 원문 그대로:</strong> '이렇게 말해 보세요'에는 추천 목록에서 그 도구에 표시한 예문을 바꾸지 않고 쓰며, 할 일·완료 조건도 그 예문이 요청하는 범위로 한정한다. 도구가 하지 못하는 작업이나 결과를 지어내지 않기 위해서다. 그래서 '서울 신입 공고'라고 말해도 사람인 줄에는 '서울 지역 신입 백엔드 개발자 채용 공고 찾아줘'처럼 입력에 없던 직무·회사가 들어갈 수 있고, 사용자는 직무·회사만 자기 상황으로 바꿔 말하면 된다.</li>
         <li><strong>환각·과장 방지:</strong> 사용자가 말한 기한 표현만 제목(<code>준비표 (금요일까지)</code>)에 그대로 쓰고 임의 날짜를 만들지 않는다. 코드 입력, 목표 1개, 예문이 목표와 맞지 않으면 생략한다(실측: '예금 금리' 요청 시 <code>금융상품 금리비교</code> 예문이 '청년 적금'이라 안전하게 생략했고, '청년 적금'으로 말하면 준비표가 정상 생성됨).</li>
       </ul>
 
